@@ -51,8 +51,6 @@
             {%- endif -%}
             {%- render 'sq-cuotas',
               precio: precio,
-              n_cuotas: section.settings.n_cuotas,
-              proveedor: section.settings.proveedor,
               uid: section.id
             -%}
             {%- render 'sq-ofertas-cantidad',
@@ -156,8 +154,25 @@
     {
       "type": "product",
       "id": "regalo_producto",
-      "label": "Regalo con 3 unidades",
-      "info": "Se agrega solo al carrito. Necesita un descuento automático 'Compra X, lleva Y' que lo deje gratis."
+      "label": "Extra con 3 unidades (producto)",
+      "info": "Regalo, libro u otro producto: entra solo al carrito como una línea propia del pedido. Necesita un descuento automático 'Compra X, lleva Y' con el mismo %."
+    },
+    {
+      "type": "range",
+      "id": "regalo_pct",
+      "label": "Descuento del extra",
+      "info": "100 % = de regalo. Menos de 100 = el producto con ese %, sumado al total de la opción.",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "regalo_etiqueta",
+      "label": "Texto del extra en el carrito y el pedido",
+      "default": "Por llevar 3 unidades"
     },
     { "type": "text", "id": "cinta_texto", "label": "Cinta: texto", "default": "La más conveniente" },
     {
@@ -170,18 +185,10 @@
       ],
       "default": "3"
     },
-    { "type": "header", "content": "Cuotas" },
     {
-      "type": "range",
-      "id": "n_cuotas",
-      "label": "Número de cuotas sin interés",
-      "info": "0 = no se muestra. Tiene que ser real en el medio de pago.",
-      "min": 0,
-      "max": 12,
-      "step": 1,
-      "default": 0
+      "type": "paragraph",
+      "content": "Cuotas sin interés: se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés."
     },
-    { "type": "text", "id": "proveedor", "label": "Medio de pago", "default": "Mercado Pago" },
     { "type": "header", "content": "Espaciado" },
     {
       "type": "range",

@@ -35,8 +35,6 @@
         {%- assign sq_precio = product.selected_or_first_available_variant.price | divided_by: 100 -%}
         {%- render 'sq-cuotas',
           precio: sq_precio,
-          n_cuotas: block.settings.n_cuotas,
-          proveedor: block.settings.proveedor,
           uid: block.id
         -%}
       </div>

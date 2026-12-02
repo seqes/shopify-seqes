@@ -355,10 +355,7 @@
         },
         "sq_cuotas": {
           "type": "sq_cuotas",
-          "settings": {
-            "n_cuotas": 0,
-            "proveedor": "Mercado Pago"
-          }
+          "settings": {}
         },
         "sq_ofertas": {
           "type": "sq_ofertas",

@@ -1,6 +1,7 @@
 /* Ofertas por cantidad y cuotas (Seqes, 2026-12). Paleta: vault/company/raw/seqes/identidad-visual.md */
 .sq-of,
-.sq-cuotas {
+.sq-cuotas,
+.sq-cu-seccion {
   --sq-petroleo: #0a363c;
   --sq-verde: #6dc6ae;
   --sq-verde-suave: #c1e4d7;
@@ -220,6 +221,89 @@
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.sq-cuotas__letra {
+  margin: 0 0 6px;
+  color: #6b6b6b;
+  font-size: 1.2rem;
+}
+
+/* Extra del nivel 3 (regalo o producto con descuento) */
+.sq-of__extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 1.3rem;
+  color: var(--sq-verde-oscuro);
+}
+.sq-of__extra-img {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #fff;
+}
+.sq-of__extra-pct {
+  color: var(--sq-gris);
+}
+
+/* Aviso en el editor cuando las cuotas están en 0 */
+.sq-cuotas--apagado {
+  display: block;
+  border: 1px dashed currentColor;
+  background: transparent;
+  font-size: 1.3rem;
+}
+
+/* Sección "Seqes cuotas sin interés" */
+.sq-cu-seccion__caja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(10, 54, 60, 0.06);
+  color: var(--sq-petroleo);
+}
+.sq-cu-seccion__icono {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sq-cu-seccion__texto {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.sq-cu-seccion__titulo {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sq-cu-seccion__bajada {
+  margin-top: 4px;
+  font-size: 1.4rem;
+}
+.sq-cu-seccion__bajada p {
+  margin: 0;
+}
+.sq-cu-seccion__letra {
+  margin: 6px 0 0;
+  color: var(--sq-gris);
+  font-size: 1.2rem;
+}
+.sq-cu-seccion__medios {
+  flex: 0 1 auto;
+  margin: 0;
 }
 
 /* Sección independiente */

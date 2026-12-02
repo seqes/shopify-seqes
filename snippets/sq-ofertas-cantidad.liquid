@@ -14,7 +14,13 @@
   Por producto (metacampos del producto, namespace seqes; vacíos = manda el bloque):
   - ofertas_cantidad (Sí/No): mostrar u ocultar en la ficha. Con el bloque en "Solo productos marcados",
     se muestra solo con Sí. No aplica a la sección independiente (ahí el producto se elige a mano).
-  - ofertas_titulo, ofertas_n2_pct, ofertas_n3_pct, ofertas_regalo: reemplazan a los del bloque.
+  - ofertas_titulo, ofertas_n2_pct, ofertas_n3_pct, ofertas_regalo, ofertas_regalo_pct: reemplazan a los
+    del bloque.
+
+  Extra del nivel 3: un producto (regalo, libro, otro producto con descuento) que entra al carrito como
+  una línea propia, con la propiedad visible "Oferta" para que se lea en el pedido. regalo_pct = 100 es
+  gratis; menos de 100 es el producto con ese % (se suma al total de la opción). El cobro lo hace un
+  descuento automático "Compra X, lleva Y" con el mismo %.
 
   Precio: Shopify descuenta el % por unidad y redondea hacia abajo al peso; aquí se calcula igual.
 {%- endcomment -%}
@@ -47,6 +53,15 @@
   if sq_regalo == blank or regalo_variant.available == false
     assign regalo_variant = null
   endif
+  assign extra_pct = mf.ofertas_regalo_pct.value | default: cfg.regalo_pct | default: 100 | round | at_least: 1 | at_most: 100
+  assign extra_lista = 0
+  assign extra_cobro = 0
+  if regalo_variant
+    assign extra_lista = regalo_variant.price | divided_by: 100
+    assign extra_desc = extra_lista | times: extra_pct | divided_by: 100
+    assign extra_cobro = extra_lista | minus: extra_desc
+  endif
+  assign extra_etiqueta = cfg.regalo_etiqueta | default: 'Por llevar 3 unidades'
 -%}
 {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
 <sq-ofertas
@@ -60,6 +75,7 @@
   {%- if regalo_variant %}
     data-regalo="{{ regalo_variant.id }}"
     data-regalo-desde="3"
+    data-regalo-etiqueta="{{ extra_etiqueta | escape }}"
     data-ocultar-comprar-ahora="{{ cfg.ocultar_comprar_ahora }}"
   {%- endif %}
 >
@@ -83,9 +99,17 @@
             assign imagen = cfg.n3_imagen
             assign beneficio = cfg.n3_beneficio
         endcase
+        assign con_extra = false
+        if n == 3 and regalo_variant
+          assign con_extra = true
+        endif
         assign desc_unidad = precio | times: pct | divided_by: 100
         assign total = precio | minus: desc_unidad | times: n
         assign sin_desc = precio | times: n
+        if con_extra
+          assign total = total | plus: extra_cobro
+          assign sin_desc = sin_desc | plus: extra_lista
+        endif
         assign ahorro = sin_desc | minus: total
         if n == 1 and lista > precio
           assign tachado = lista
@@ -106,6 +130,10 @@
           value="{{ n }}"
           data-total="{{ total }}"
           data-pct="{{ pct }}"
+          {% if con_extra %}
+            data-extra="{{ extra_cobro }}"
+            data-extra-lista="{{ extra_lista }}"
+          {% endif %}
           {% if n == inicial %}
             checked
           {% endif %}
@@ -136,6 +164,26 @@
           {%- endif -%}
           {%- if beneficio != blank -%}
             <span class="sq-of__beneficio">{{ beneficio }}</span>
+          {%- endif -%}
+          {%- if con_extra -%}
+            <span class="sq-of__extra">
+              {%- if sq_regalo.featured_image != blank -%}
+                {{-
+                  sq_regalo.featured_image
+                  | image_url: width: 80
+                  | image_tag: loading: 'lazy', widths: '40, 80', sizes: '32px', alt: '', class: 'sq-of__extra-img'
+                -}}
+              {%- endif -%}
+              <span class="sq-of__extra-txt">
+                + {{ sq_regalo.title | escape }}
+                {% if extra_cobro == 0 -%}
+                  <b>de regalo</b>
+                {%- else -%}
+                  <b>a {{ extra_cobro | times: 100 | money }}</b>
+                  <span class="sq-of__extra-pct">({{ extra_pct }}% dcto.)</span>
+                {%- endif -%}
+              </span>
+            </span>
           {%- endif -%}
         </span>
         <span class="sq-of__precio">

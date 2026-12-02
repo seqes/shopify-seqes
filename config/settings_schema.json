@@ -1093,5 +1093,36 @@
         "info": "Will be scaled down to 32 x 32px"
       }
     ]
+  },
+  {
+    "name": "Seqes cuotas sin interés",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Un solo número para toda la tienda: lo usan la ficha, la sección de ofertas y la sección 'Seqes cuotas sin interés'. Con 0 no se muestra en ninguna parte (en el editor queda un aviso para ubicarla)."
+      },
+      {
+        "type": "range",
+        "id": "sq_cuotas_n",
+        "label": "Número de cuotas sin interés",
+        "info": "Tiene que ser real en el medio de pago: es una promesa comercial.",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "sq_cuotas_proveedor",
+        "label": "Medio de pago",
+        "default": "Mercado Pago"
+      },
+      {
+        "type": "text",
+        "id": "sq_cuotas_condiciones",
+        "label": "Condiciones (letra chica)",
+        "info": "Por ejemplo: Desde $20.000, con tarjetas de crédito seleccionadas. Vacío = no se muestra."
+      }
+    ]
   }
 ]

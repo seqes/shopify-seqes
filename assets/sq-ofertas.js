@@ -5,7 +5,9 @@
      - Modo 'ficha': escribe la cantidad en el formulario de compra del tema (Agregar al carrito y
        Comprar ahora usan el mismo campo), así que no cambia el flujo del tema ni la atribución.
      - Modo 'seccion': tiene su propio botón; agrega al carrito y lleva al carrito.
-     - Si el nivel elegido trae regalo, lo agrega al carrito con una propiedad privada (_sq_regalo).
+     - Si el carrito llega a 3 unidades y el bloque trae extra (regalo o producto con descuento), lo
+       agrega como línea propia con una propiedad privada (_sq_regalo) y una visible (Oferta), que se
+       lee en el pedido. Si se sube a 3 desde el carrito (no desde la ficha), el extra no entra solo.
   2. Guardián del carrito (en todas las páginas): si las unidades del producto bajan del mínimo, saca
      el regalo, para que no quede cobrado a precio completo.
 
@@ -17,6 +19,8 @@
 
   var PROP_REGALO = '_sq_regalo';
   var PROP_DESDE = '_sq_regalo_desde';
+  /* Propiedad visible (sin guion bajo): se lee en el carrito, el pago y el pedido del admin. */
+  var PROP_OFERTA = 'Oferta';
 
   function fmt(pesos) {
     return '$' + String(Math.round(pesos)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -69,7 +73,7 @@
   }
 
   /* Agrega el regalo si el carrito tiene al menos `desde` unidades del producto y aún no lo tiene. */
-  function asegurarRegalo(regaloId, productoId, desde) {
+  function asegurarRegalo(regaloId, productoId, desde, etiqueta) {
     var R = rutas();
     return json(R.cart).then(function (cart) {
       var unidades = 0;
@@ -86,6 +90,7 @@
       var props = {};
       props[PROP_REGALO] = String(productoId);
       props[PROP_DESDE] = String(desde);
+      if (etiqueta) props[PROP_OFERTA] = etiqueta;
       return json(R.add, { items: [{ id: Number(regaloId), quantity: 1, properties: props }] }).then(function () {
         return true;
       });
@@ -171,7 +176,9 @@
           function (e) {
             if (e.target === self.form) {
               self.aplicar();
-              self.pendienteRegalo = !!self.dataset.regalo && self.unidades() >= self.desde();
+              /* Siempre que haya regalo: asegurarRegalo mira el carrito, así que también entra si el
+                 cliente llega a 3 en varias veces (2 y después 1). */
+              self.pendienteRegalo = !!self.dataset.regalo;
             }
           },
           true
@@ -196,7 +203,7 @@
           if (!self.pendienteRegalo) return;
           self.pendienteRegalo = false;
           enCola(function () {
-            return asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde());
+            return asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde(), self.dataset.regaloEtiqueta);
           }).then(function (agregado) {
             if (agregado) refrescarCarrito();
           });
@@ -249,8 +256,11 @@
       this.querySelectorAll('input[type="radio"]').forEach(function (r) {
         var n = parseInt(r.value, 10);
         var pct = parseInt(r.getAttribute('data-pct') || '0', 10);
-        var total = (precio - Math.floor((precio * pct) / 100)) * n;
-        var sinDesc = precio * n;
+        /* Extra del nivel 3: su precio no cambia con la variante de la crema. */
+        var extra = parseInt(r.getAttribute('data-extra') || '0', 10);
+        var extraLista = parseInt(r.getAttribute('data-extra-lista') || '0', 10);
+        var total = (precio - Math.floor((precio * pct) / 100)) * n + extra;
+        var sinDesc = precio * n + extraLista;
         var ahorro = sinDesc - total;
         var tachado = n === 1 && lista > precio ? lista : ahorro > 0 ? sinDesc : 0;
         r.setAttribute('data-total', total);
@@ -301,7 +311,12 @@
         .then(function () {
           /* Si el regalo falla (por ejemplo, agotado), las unidades ya entraron: se va igual al carrito. */
           if (!self.dataset.regalo) return;
-          return asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde()).catch(function () {});
+          return asegurarRegalo(
+            self.dataset.regalo,
+            self.dataset.producto,
+            self.desde(),
+            self.dataset.regaloEtiqueta
+          ).catch(function () {});
         })
         .then(function () {
           window.location.href = R.cartUrl;

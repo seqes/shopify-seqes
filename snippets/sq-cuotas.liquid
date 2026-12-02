@@ -1,15 +1,19 @@
 {%- comment -%}
   Línea "Paga en N cuotas sin interés de $X con <proveedor>". Seqes, 2026-12.
-  Solo se muestra si n_cuotas > 0: es una promesa comercial y tiene que ser real en el medio de pago.
-  Si en la página hay un selector de ofertas (sq-ofertas), se actualiza con el total elegido.
+  N, proveedor y condiciones vienen de la configuración del tema (Seqes cuotas sin interés): un solo
+  número para toda la tienda. Con N = 0 no se muestra: es una promesa comercial y tiene que ser real
+  en el medio de pago. En el editor queda un aviso para poder ubicar el bloque desde ya.
+  Si en la página hay un selector de ofertas (sq-ofertas), la cuota se actualiza con el total elegido.
 
-  Parámetros: precio (en pesos, entero), n_cuotas, proveedor, uid
+  Parámetros: precio (en pesos, entero; vacío = sin monto), uid
 {%- endcomment -%}
-{%- assign n_cuotas = n_cuotas | default: 0 | plus: 0 -%}
+{%- liquid
+  assign n_cuotas = settings.sq_cuotas_n | default: 0 | plus: 0
+  assign proveedor = settings.sq_cuotas_proveedor
+  assign precio = precio | default: 0 | plus: 0
+-%}
 {%- if n_cuotas > 1 -%}
-  {%- liquid
-    assign cuota = precio | plus: n_cuotas | minus: 1 | divided_by: n_cuotas
-  -%}
+  {%- assign cuota = precio | plus: n_cuotas | minus: 1 | divided_by: n_cuotas -%}
   {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
   <p class="sq-cuotas" data-sq-cuotas="{{ n_cuotas }}" id="sq-cuotas-{{ uid }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -18,10 +22,20 @@
     <span>
       Paga en
       <b>
-        {{- n_cuotas }} cuotas sin interés de <span data-sq-cuota>{{ cuota | times: 100 | money }}</span></b
-      >
+        {{- n_cuotas }} cuotas sin interés
+        {%- if precio > 0 %} de <span data-sq-cuota>{{ cuota | times: 100 | money }}</span>{% endif -%}
+      </b>
       {%- if proveedor != blank %} con {{ proveedor | escape }}{% endif -%}
     </span>
   </p>
+  {%- if settings.sq_cuotas_condiciones != blank -%}
+    <p class="sq-cuotas__letra">{{ settings.sq_cuotas_condiciones | escape }}</p>
+  {%- endif -%}
   <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+{%- elsif request.design_mode -%}
+  {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+  <p class="sq-cuotas sq-cuotas--apagado">
+    Cuotas sin interés apagadas: se encienden en Configuración del tema → Seqes cuotas sin interés. Este
+    aviso solo se ve en el editor.
+  </p>
 {%- endif -%}
