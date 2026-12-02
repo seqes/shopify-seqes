@@ -352,12 +352,35 @@
         "4fd23485-293f-46a0-8a4c-34d0e25ea41b": {
           "type": "share",
           "settings": {}
+        },
+        "sq_cuotas": {
+          "type": "sq_cuotas",
+          "settings": {
+            "n_cuotas": 0,
+            "proveedor": "Mercado Pago"
+          }
+        },
+        "sq_ofertas": {
+          "type": "sq_ofertas",
+          "settings": {
+            "titulo": "¿Cuántas cremas quieres llevar?",
+            "nota": "El descuento se aplica en el carrito.",
+            "seleccion_inicial": "1",
+            "ocultar_cantidad": true,
+            "n1_texto": "1 unidad",
+            "n2_pct": 10,
+            "n3_pct": 15,
+            "ocultar_comprar_ahora": true,
+            "cinta_texto": "La más conveniente",
+            "cinta_nivel": "3"
+          }
         }
       },
       "block_order": [
         "sku_ghdKTc",
         "rating_stars_KGbTcc",
         "title",
+        "sq_cuotas",
         "urgency_text_bk4yJw",
         "text_nkpTCr",
         "seqes_it_skin_badge",
@@ -372,6 +395,7 @@
         "reviews_slideshow_qrrpKE",
         "klaviyo_email_marketing_sms_form_embed_block_YHdU6T",
         "variant_picker",
+        "sq_ofertas",
         "buy_buttons",
         "95b7e00a-0453-4eb0-9cf0-1dae84d8b822",
         "seqes_it_guarantee",

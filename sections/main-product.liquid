@@ -2077,6 +2077,114 @@
       "settings": []
     },
     {
+      "type": "sq_ofertas",
+      "name": "Seqes ofertas cantidad",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Los % son solo para mostrar: el descuento lo cobra Shopify con los descuentos automáticos. Si cambias un %, cambia también el descuento (platform/shopify/analisis/2026-12-02/ofertas-por-cantidad.md)."
+        },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuántas cremas quieres llevar?" },
+        {
+          "type": "text",
+          "id": "nota",
+          "label": "Nota bajo las opciones",
+          "default": "El descuento se aplica en el carrito."
+        },
+        {
+          "type": "select",
+          "id": "seleccion_inicial",
+          "label": "Opción marcada al cargar",
+          "options": [
+            { "value": "1", "label": "1 unidad" },
+            { "value": "2", "label": "2 unidades" },
+            { "value": "3", "label": "3 unidades" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "checkbox",
+          "id": "ocultar_cantidad",
+          "label": "Ocultar la caja de cantidad del tema",
+          "default": true
+        },
+        { "type": "header", "content": "1 unidad" },
+        { "type": "text", "id": "n1_texto", "label": "Texto", "default": "1 unidad" },
+        { "type": "inline_richtext", "id": "n1_beneficio", "label": "Beneficio" },
+        { "type": "image_picker", "id": "n1_imagen", "label": "Foto" },
+        { "type": "header", "content": "2 unidades" },
+        {
+          "type": "range",
+          "id": "n2_pct",
+          "label": "Descuento",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "default": 10
+        },
+        { "type": "inline_richtext", "id": "n2_beneficio", "label": "Beneficio" },
+        { "type": "image_picker", "id": "n2_imagen", "label": "Foto" },
+        { "type": "header", "content": "3 unidades" },
+        {
+          "type": "range",
+          "id": "n3_pct",
+          "label": "Descuento",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "default": 15
+        },
+        { "type": "inline_richtext", "id": "n3_beneficio", "label": "Beneficio (por ejemplo, el regalo)" },
+        { "type": "image_picker", "id": "n3_imagen", "label": "Foto" },
+        {
+          "type": "product",
+          "id": "regalo_producto",
+          "label": "Regalo con 3 unidades",
+          "info": "Se agrega solo al carrito. Necesita un descuento automático 'Compra X, lleva Y' que lo deje gratis."
+        },
+        {
+          "type": "checkbox",
+          "id": "ocultar_comprar_ahora",
+          "label": "Ocultar 'Comprar ahora' cuando la opción trae regalo",
+          "info": "'Comprar ahora' va directo al pago sin pasar por el carrito: el regalo no alcanzaría a entrar.",
+          "default": true
+        },
+        { "type": "header", "content": "Cinta" },
+        { "type": "text", "id": "cinta_texto", "label": "Texto", "default": "La más conveniente" },
+        {
+          "type": "select",
+          "id": "cinta_nivel",
+          "label": "Opción con cinta",
+          "options": [
+            { "value": "2", "label": "2 unidades" },
+            { "value": "3", "label": "3 unidades" }
+          ],
+          "default": "3"
+        }
+      ]
+    },
+    {
+      "type": "sq_cuotas",
+      "name": "Seqes cuotas sin interés",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "n_cuotas",
+          "label": "Número de cuotas sin interés",
+          "info": "0 = no se muestra. Tiene que ser real en el medio de pago.",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 0
+        },
+        { "type": "text", "id": "proveedor", "label": "Medio de pago", "default": "Mercado Pago" }
+      ]
+    },
+    {
       "type": "seqes_icon_text",
       "name": "Seqes icon + text",
       "settings": [

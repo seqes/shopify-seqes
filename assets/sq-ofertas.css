@@ -1,0 +1,240 @@
+/* Ofertas por cantidad y cuotas (Seqes, 2026-12). Paleta: vault/company/raw/seqes/identidad-visual.md */
+.sq-of,
+.sq-cuotas {
+  --sq-petroleo: #0a363c;
+  --sq-verde: #6dc6ae;
+  --sq-verde-suave: #c1e4d7;
+  --sq-verde-oscuro: #1f7a5f;
+  --sq-gris: #6b6b6b;
+}
+
+.sq-of {
+  display: block;
+  margin: 18px 0 14px;
+  color: var(--sq-petroleo);
+  line-height: 1.3;
+}
+.sq-of__titulo {
+  margin: 0 0 10px;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+.sq-of__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sq-of__opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  background: #fff;
+  border: 1.5px solid #cfd8d8;
+  border-radius: 12px;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.sq-of__opt:hover {
+  border-color: var(--sq-petroleo);
+}
+.sq-of__opt.is-selected {
+  border-color: var(--sq-petroleo);
+  background: #f1f8f6;
+  box-shadow: 0 0 0 1px var(--sq-petroleo);
+}
+.sq-of__opt--cinta {
+  margin-top: 10px;
+}
+.sq-of__opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.sq-of__opt input:focus-visible ~ .sq-of__radio {
+  outline: 2px solid var(--sq-petroleo);
+  outline-offset: 3px;
+}
+.sq-of__radio {
+  position: relative;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #8a9a9a;
+  border-radius: 50%;
+  background: #fff;
+}
+.sq-of__opt.is-selected .sq-of__radio {
+  border-color: var(--sq-petroleo);
+}
+.sq-of__opt.is-selected .sq-of__radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--sq-petroleo);
+}
+.sq-of__img {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f3;
+}
+.sq-of__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sq-of__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.sq-of__unidades {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.sq-of__badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sq-verde-suave);
+  color: var(--sq-petroleo);
+  font-size: 1.2rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.sq-of__ahorro {
+  color: var(--sq-verde-oscuro);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.sq-of__beneficio {
+  font-size: 1.3rem;
+  color: var(--sq-petroleo);
+}
+.sq-of__beneficio p {
+  margin: 0;
+}
+.sq-of__precio {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+.sq-of__ahora {
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.sq-of__antes {
+  color: var(--sq-gris);
+  font-size: 1.3rem;
+}
+.sq-of__cinta {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--sq-petroleo);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.sq-of__nota {
+  margin: 8px 0 0;
+  color: var(--sq-gris);
+  font-size: 1.3rem;
+}
+
+/* El selector reemplaza a la caja de cantidad del tema: una sola forma de elegir cuántas. */
+.sq-of-oculto {
+  display: none !important;
+}
+/* Con regalo, "Comprar ahora" se oculta: va directo al pago y el regalo no alcanzaría a entrar. */
+.sq-of-sin-comprar-ahora .shopify-payment-button {
+  display: none !important;
+}
+
+/* Cuotas */
+.sq-cuotas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(10, 54, 60, 0.06);
+  color: var(--sq-petroleo);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+.sq-cuotas svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sección independiente */
+.sq-of-seccion__grid {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+@media screen and (min-width: 768px) {
+  .sq-of-seccion__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+.sq-of-seccion__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.sq-of-seccion__nombre {
+  margin: 0 0 6px;
+}
+.sq-of-seccion__texto {
+  margin: 0 0 6px;
+}
+.sq-of-seccion__boton {
+  width: 100%;
+  margin-top: 6px;
+}
+.sq-of-seccion__error {
+  margin: 8px 0 0;
+  color: #b3261e;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 480px) {
+  .sq-of__opt {
+    gap: 10px;
+    padding: 12px;
+  }
+  .sq-of__img {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}

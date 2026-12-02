@@ -1,0 +1,130 @@
+{%- comment -%}
+  Selector de ofertas por cantidad (1, 2 o 3 unidades). Seqes, 2026-12.
+
+  Solo muestra y elige cuántas unidades se agregan: el descuento real lo pone Shopify en el carrito
+  (descuentos automáticos nativos). Los % de aquí son para mostrar y deben coincidir con esos descuentos.
+
+  Parámetros:
+  - product: el producto
+  - cfg: settings del bloque o de la sección (titulo, nota, n2_pct, n3_pct, n1_beneficio...)
+  - uid: id único (block.id o section.id)
+  - form_id: id del formulario de compra al que se le cambia la cantidad (modo ficha)
+  - modo: 'ficha' (dentro de main-product) o 'seccion' (sección independiente con su propio botón)
+
+  Precio: Shopify descuenta el % por unidad y redondea hacia abajo al peso; aquí se calcula igual.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign precio = variant.price | divided_by: 100
+  assign lista = variant.compare_at_price | default: 0 | divided_by: 100
+  assign inicial = cfg.seleccion_inicial | default: '1' | plus: 0
+  assign cinta_nivel = cfg.cinta_nivel | default: '3' | plus: 0
+  assign regalo_variant = cfg.regalo_producto.selected_or_first_available_variant
+  if cfg.regalo_producto == blank or regalo_variant.available == false
+    assign regalo_variant = null
+  endif
+-%}
+{{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+<sq-ofertas
+  class="sq-of sq-of--{{ modo }}"
+  id="sq-of-{{ uid }}"
+  data-form="{{ form_id }}"
+  data-producto="{{ product.id }}"
+  data-variante="{{ variant.id }}"
+  data-modo="{{ modo }}"
+  data-ocultar-cantidad="{{ cfg.ocultar_cantidad }}"
+  {%- if regalo_variant %}
+    data-regalo="{{ regalo_variant.id }}"
+    data-regalo-desde="3"
+    data-ocultar-comprar-ahora="{{ cfg.ocultar_comprar_ahora }}"
+  {%- endif %}
+>
+  {%- if cfg.titulo != blank -%}
+    <p class="sq-of__titulo">{{ cfg.titulo | escape }}</p>
+  {%- endif -%}
+  <div class="sq-of__opciones" role="radiogroup" aria-label="{{ cfg.titulo | default: 'Cantidad' | escape }}">
+    {%- for n in (1..3) -%}
+      {%- liquid
+        case n
+          when 1
+            assign pct = 0
+            assign imagen = cfg.n1_imagen
+            assign beneficio = cfg.n1_beneficio
+          when 2
+            assign pct = cfg.n2_pct | default: 0
+            assign imagen = cfg.n2_imagen
+            assign beneficio = cfg.n2_beneficio
+          when 3
+            assign pct = cfg.n3_pct | default: 0
+            assign imagen = cfg.n3_imagen
+            assign beneficio = cfg.n3_beneficio
+        endcase
+        assign desc_unidad = precio | times: pct | divided_by: 100
+        assign total = precio | minus: desc_unidad | times: n
+        assign sin_desc = precio | times: n
+        assign ahorro = sin_desc | minus: total
+        if n == 1 and lista > precio
+          assign tachado = lista
+        elsif ahorro > 0
+          assign tachado = sin_desc
+        else
+          assign tachado = 0
+        endif
+      -%}
+      <label class="sq-of__opt{% if n == inicial %} is-selected{% endif %}{% if n == cinta_nivel and cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}">
+        {%- if n == cinta_nivel and cfg.cinta_texto != blank -%}
+          <span class="sq-of__cinta">{{ cfg.cinta_texto | escape }}</span>
+        {%- endif -%}
+        <input
+          type="radio"
+          form="sq-of-sin-formulario"
+          name="sq-of-{{ uid }}"
+          value="{{ n }}"
+          data-total="{{ total }}"
+          data-pct="{{ pct }}"
+          {% if n == inicial %}
+            checked
+          {% endif %}
+        >
+        <span class="sq-of__radio" aria-hidden="true"></span>
+        {%- if imagen != blank -%}
+          <span class="sq-of__img">
+            {{-
+              imagen
+              | image_url: width: 160
+              | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: ''
+            -}}
+          </span>
+        {%- endif -%}
+        <span class="sq-of__main">
+          <span class="sq-of__unidades">
+            {%- if n == 1 -%}
+              {{- cfg.n1_texto | default: '1 unidad' | escape -}}
+            {%- else -%}
+              {{- n }} unidades
+            {%- endif -%}
+            {%- if pct > 0 %}
+              <span class="sq-of__badge">{{ pct }}% dcto.</span>
+            {%- endif -%}
+          </span>
+          {%- if ahorro > 0 -%}
+            <span class="sq-of__ahorro">Ahorras {{ ahorro | times: 100 | money }}</span>
+          {%- endif -%}
+          {%- if beneficio != blank -%}
+            <span class="sq-of__beneficio">{{ beneficio }}</span>
+          {%- endif -%}
+        </span>
+        <span class="sq-of__precio">
+          <span class="sq-of__ahora">{{ total | times: 100 | money }}</span>
+          {%- if tachado > total -%}
+            <s class="sq-of__antes">{{ tachado | times: 100 | money }}</s>
+          {%- endif -%}
+        </span>
+      </label>
+    {%- endfor -%}
+  </div>
+  {%- if cfg.nota != blank -%}
+    <p class="sq-of__nota">{{ cfg.nota | escape }}</p>
+  {%- endif -%}
+</sq-ofertas>
+<script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,27 @@
+{%- comment -%}
+  Línea "Paga en N cuotas sin interés de $X con <proveedor>". Seqes, 2026-12.
+  Solo se muestra si n_cuotas > 0: es una promesa comercial y tiene que ser real en el medio de pago.
+  Si en la página hay un selector de ofertas (sq-ofertas), se actualiza con el total elegido.
+
+  Parámetros: precio (en pesos, entero), n_cuotas, proveedor, uid
+{%- endcomment -%}
+{%- assign n_cuotas = n_cuotas | default: 0 | plus: 0 -%}
+{%- if n_cuotas > 1 -%}
+  {%- liquid
+    assign cuota = precio | plus: n_cuotas | minus: 1 | divided_by: n_cuotas
+  -%}
+  {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+  <p class="sq-cuotas" data-sq-cuotas="{{ n_cuotas }}" id="sq-cuotas-{{ uid }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/>
+    </svg>
+    <span>
+      Paga en
+      <b>
+        {{- n_cuotas }} cuotas sin interés de <span data-sq-cuota>{{ cuota | times: 100 | money }}</span></b
+      >
+      {%- if proveedor != blank %} con {{ proveedor | escape }}{% endif -%}
+    </span>
+  </p>
+  <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

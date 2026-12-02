@@ -29,6 +29,7 @@
   <head>
     {%- comment -%}GTM ya no se carga aqui: corre dentro del pixel personalizado de Shopify (Eventos de clientes).{%- endcomment -%}
     {% render 'sq-attribution', ga_stream: 'GYECVBNCGG' %}
+    <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
     <meta name="theme-color" content="{{ settings.color_body_bg }}">
