@@ -1,0 +1,111 @@
+{%- comment -%}
+  Venta cruzada de 2 productos (Seqes, 2026-12): en la ficha de un producto se ofrece un complemento
+  con % de descuento ("Lleva también el champú con 10 % dcto."). El cliente marca la casilla y, al agregar
+  el producto principal, el complemento entra al carrito con la propiedad privada _sq_bundle.
+
+  El descuento real lo pone Shopify con un descuento automático "Compra X, lleva Y"
+  (compra el principal, lleva el complemento con %). El % de aquí es para mostrar y debe coincidir.
+
+  Parámetros:
+  - product: el producto de la página
+  - cfg: settings del bloque (producto, pct, titulo, texto, imagen, cinta_texto, marcado, ocultar_comprar_ahora)
+  - uid: block.id
+  - form_id: formulario de compra del tema
+
+  Por producto (metacampos seqes.*; vacíos = manda el bloque):
+  - bundle_activo (Sí/No): mostrar u ocultar. Con el bloque en "Solo productos marcados", solo con Sí.
+  - bundle_producto, bundle_pct: complemento y % de este producto.
+{%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.seqes
+  assign sq_extra = mf.bundle_producto.value | default: cfg.producto
+  assign sq_pct = mf.bundle_pct.value | default: cfg.pct | default: 0
+  if cfg.activacion == 'marcados' and mf.bundle_activo.value != true
+    assign sq_extra = null
+  endif
+  if mf.bundle_activo.value == false
+    assign sq_extra = null
+  endif
+  if sq_extra == blank or sq_extra.id == product.id or sq_extra.available == false
+    assign sq_extra = null
+  endif
+-%}
+{%- if sq_extra -%}
+  {%- liquid
+    assign v = sq_extra.selected_or_first_available_variant
+    assign foto = cfg.imagen | default: v.featured_media.preview_image | default: sq_extra.featured_media.preview_image
+    assign disponibles = sq_extra.variants | where: 'available', true
+  -%}
+  {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+  <sq-bundle
+    class="sq-of sq-bu"
+    id="sq-bu-{{ uid }}"
+    data-form="{{ form_id }}"
+    data-producto="{{ product.id }}"
+    data-ocultar-comprar-ahora="{{ cfg.ocultar_comprar_ahora }}"
+  >
+    {%- if cfg.titulo != blank -%}
+      <p class="sq-of__titulo">{{ cfg.titulo | escape }}</p>
+    {%- endif -%}
+    <label class="sq-of__opt sq-bu__card{% if cfg.marcado %} is-selected{% endif %}{% if cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}">
+      {%- if cfg.cinta_texto != blank -%}
+        <span class="sq-of__cinta">{{ cfg.cinta_texto | escape }}</span>
+      {%- endif -%}
+      <input
+        type="checkbox"
+        class="sq-bu__check"
+        form="sq-bu-sin-formulario"
+        {% if cfg.marcado %}
+          checked
+        {% endif %}
+      >
+      <span class="sq-of__radio sq-bu__box" aria-hidden="true"></span>
+      {%- if foto != blank -%}
+        <span class="sq-of__img">
+          {{-
+            foto
+            | image_url: width: 160
+            | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: ''
+          -}}
+        </span>
+      {%- endif -%}
+      <span class="sq-of__main">
+        <span class="sq-of__unidades">
+          {{- sq_extra.title | escape -}}
+          {%- if sq_pct > 0 %}
+            <span class="sq-of__badge">{{ sq_pct }}% dcto.</span>
+          {%- endif -%}
+        </span>
+        {%- if cfg.texto != blank -%}
+          <span class="sq-of__beneficio">{{ cfg.texto }}</span>
+        {%- endif -%}
+      </span>
+      <span class="sq-of__precio">
+        {%- for vv in disponibles -%}
+          {%- liquid
+            assign p = vv.price | divided_by: 100
+            assign d = p | times: sq_pct | divided_by: 100
+            assign ahora = p | minus: d
+          -%}
+          <span class="sq-bu__precio" data-variante="{{ vv.id }}"{% if vv.id != v.id %} hidden{% endif %}>
+            <span class="sq-of__ahora">{{ ahora | times: 100 | money }}</span>
+            {%- if ahora < p -%}
+              <s class="sq-of__antes">{{ p | times: 100 | money }}</s>
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      </span>
+    </label>
+    {%- if disponibles.size > 1 -%}
+      <select class="sq-bu__variante" aria-label="{{ sq_extra.title | escape }}">
+        {%- for vv in disponibles -%}
+          <option value="{{ vv.id }}"{% if vv.id == v.id %} selected{% endif %}>{{ vv.title | escape }}</option>
+        {%- endfor -%}
+      </select>
+    {%- else -%}
+      <input type="hidden" class="sq-bu__variante" value="{{ v.id }}">
+    {%- endif -%}
+    <a class="sq-bu__ver" href="{{ sq_extra.url }}">Ver {{ sq_extra.title | escape }}</a>
+  </sq-bundle>
+  <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

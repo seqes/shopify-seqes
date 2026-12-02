@@ -11,16 +11,40 @@
   - form_id: id del formulario de compra al que se le cambia la cantidad (modo ficha)
   - modo: 'ficha' (dentro de main-product) o 'seccion' (sección independiente con su propio botón)
 
+  Por producto (metacampos del producto, namespace seqes; vacíos = manda el bloque):
+  - ofertas_cantidad (Sí/No): mostrar u ocultar en la ficha. Con el bloque en "Solo productos marcados",
+    se muestra solo con Sí. No aplica a la sección independiente (ahí el producto se elige a mano).
+  - ofertas_titulo, ofertas_n2_pct, ofertas_n3_pct, ofertas_regalo: reemplazan a los del bloque.
+
   Precio: Shopify descuenta el % por unidad y redondea hacia abajo al peso; aquí se calcula igual.
 {%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.seqes
+  assign sq_ver = true
+  if modo == 'ficha'
+    if cfg.activacion == 'marcados'
+      assign sq_ver = false
+    endif
+    if mf.ofertas_cantidad.value == true
+      assign sq_ver = true
+    elsif mf.ofertas_cantidad.value == false
+      assign sq_ver = false
+    endif
+  endif
+-%}
+{%- if sq_ver -%}
 {%- liquid
   assign variant = product.selected_or_first_available_variant
   assign precio = variant.price | divided_by: 100
   assign lista = variant.compare_at_price | default: 0 | divided_by: 100
   assign inicial = cfg.seleccion_inicial | default: '1' | plus: 0
   assign cinta_nivel = cfg.cinta_nivel | default: '3' | plus: 0
-  assign regalo_variant = cfg.regalo_producto.selected_or_first_available_variant
-  if cfg.regalo_producto == blank or regalo_variant.available == false
+  assign sq_titulo = mf.ofertas_titulo.value | default: cfg.titulo
+  assign sq_pct2 = mf.ofertas_n2_pct.value | default: cfg.n2_pct | default: 0
+  assign sq_pct3 = mf.ofertas_n3_pct.value | default: cfg.n3_pct | default: 0
+  assign sq_regalo = mf.ofertas_regalo.value | default: cfg.regalo_producto
+  assign regalo_variant = sq_regalo.selected_or_first_available_variant
+  if sq_regalo == blank or regalo_variant.available == false
     assign regalo_variant = null
   endif
 -%}
@@ -39,10 +63,10 @@
     data-ocultar-comprar-ahora="{{ cfg.ocultar_comprar_ahora }}"
   {%- endif %}
 >
-  {%- if cfg.titulo != blank -%}
-    <p class="sq-of__titulo">{{ cfg.titulo | escape }}</p>
+  {%- if sq_titulo != blank -%}
+    <p class="sq-of__titulo">{{ sq_titulo | escape }}</p>
   {%- endif -%}
-  <div class="sq-of__opciones" role="radiogroup" aria-label="{{ cfg.titulo | default: 'Cantidad' | escape }}">
+  <div class="sq-of__opciones" role="radiogroup" aria-label="{{ sq_titulo | default: 'Cantidad' | escape }}">
     {%- for n in (1..3) -%}
       {%- liquid
         case n
@@ -51,11 +75,11 @@
             assign imagen = cfg.n1_imagen
             assign beneficio = cfg.n1_beneficio
           when 2
-            assign pct = cfg.n2_pct | default: 0
+            assign pct = sq_pct2
             assign imagen = cfg.n2_imagen
             assign beneficio = cfg.n2_beneficio
           when 3
-            assign pct = cfg.n3_pct | default: 0
+            assign pct = sq_pct3
             assign imagen = cfg.n3_imagen
             assign beneficio = cfg.n3_beneficio
         endcase
@@ -128,3 +152,4 @@
   {%- endif -%}
 </sq-ofertas>
 <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

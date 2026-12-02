@@ -47,6 +47,15 @@
     });
   }
 
+  /* Cola: regalo y complemento se agregan uno después del otro (leer el carrito y agregar en paralelo
+     podría pisar un cambio con otro). */
+  var cola = Promise.resolve();
+  function enCola(fn) {
+    var r = cola.then(fn);
+    cola = r.catch(function () {});
+    return r;
+  }
+
   function refrescarCarrito() {
     document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true }));
   }
@@ -98,12 +107,19 @@
       .then(function (cart) {
         var unidades = {};
         var regalos = [];
+        var complementos = [];
         cart.items.forEach(function (it) {
           var p = it.properties || {};
           if (p[PROP_REGALO]) regalos.push(it);
+          else if (p._sq_bundle) complementos.push(it);
           else unidades[it.product_id] = (unidades[it.product_id] || 0) + it.quantity;
         });
         var cambios = [];
+        /* Complemento de "lleva también" sin su producto principal: sale (sin X no hay descuento).
+           Su cantidad no se toca: si el cliente sube a 2, lo eligió él. */
+        complementos.forEach(function (it) {
+          if (!unidades[it.properties._sq_bundle]) cambios.push({ id: it.key, quantity: 0 });
+        });
         regalos.forEach(function (it) {
           var p = it.properties;
           var desde = parseInt(p[PROP_DESDE] || '3', 10);
@@ -179,7 +195,9 @@
         document.addEventListener('cart:item-added', function () {
           if (!self.pendienteRegalo) return;
           self.pendienteRegalo = false;
-          asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde()).then(function (agregado) {
+          enCola(function () {
+            return asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde());
+          }).then(function (agregado) {
             if (agregado) refrescarCarrito();
           });
         });
@@ -300,8 +318,90 @@
     }
   }
 
+  /* <sq-bundle>: "lleva también" otro producto. Con la casilla marcada, cuando el formulario del tema
+     agrega el producto principal, entra 1 unidad del complemento con la propiedad _sq_bundle.
+     El % lo cobra un descuento automático "Compra X, lleva Y"; aquí no se calcula el cobro. */
+  class SqBundle extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.listo) return;
+      this.dataset.listo = '1';
+      this.form = this.dataset.form ? document.getElementById(this.dataset.form) : null;
+      this.check = this.querySelector('.sq-bu__check');
+      this.addEventListener('change', this.refrescar.bind(this));
+      var self = this;
+      if (this.form) {
+        document.addEventListener(
+          'submit',
+          function (e) {
+            if (e.target === self.form) self.pendiente = self.marcado();
+          },
+          true
+        );
+        document.addEventListener('cart:item-added', function () {
+          if (!self.pendiente) return;
+          self.pendiente = false;
+          self.agregar();
+        });
+      }
+      this.refrescar();
+    }
+
+    marcado() {
+      return !!(this.check && this.check.checked);
+    }
+
+    variante() {
+      var el = this.querySelector('.sq-bu__variante');
+      return el ? el.value : '';
+    }
+
+    /* Agrega 1 complemento si el carrito todavía no tiene uno de esta oferta: el descuento
+       "Compra X, lleva Y" cubre 1 unidad, y un segundo envío no debe sumar otro a precio completo. */
+    agregar() {
+      var id = Number(this.variante());
+      if (!id) return Promise.resolve(false);
+      var producto = String(this.dataset.producto);
+      var R = rutas();
+      return enCola(function () {
+        return json(R.cart).then(function (cart) {
+          var ya = false;
+          var principal = 0;
+          cart.items.forEach(function (it) {
+            var p = it.properties || {};
+            if (p._sq_bundle === producto) ya = true;
+            else if (!p._sq_regalo && String(it.product_id) === producto) principal += it.quantity;
+          });
+          /* Sin el producto principal en el carrito (su agregado falló y el evento vino de otro lado),
+             el complemento no entra: sin X, el "Compra X, lleva Y" no se aplica. */
+          if (ya || principal < 1) return false;
+          var props = {};
+          props._sq_bundle = producto;
+          return json(R.add, { items: [{ id: id, quantity: 1, properties: props }] }).then(function () {
+            refrescarCarrito();
+            return true;
+          });
+        });
+      }).catch(function () {
+        return false;
+      });
+    }
+
+    refrescar() {
+      var v = this.variante();
+      this.querySelectorAll('.sq-bu__precio').forEach(function (p) {
+        p.hidden = p.getAttribute('data-variante') !== v;
+      });
+      var opt = this.querySelector('.sq-of__opt');
+      if (opt) opt.classList.toggle('is-selected', this.marcado());
+      if (this.form && this.dataset.ocultarComprarAhora === 'true') {
+        this.form.classList.toggle('sq-bu-sin-comprar-ahora', this.marcado());
+      }
+    }
+  }
+
   window.SqOfertas = { revisarRegalos: revisarRegalos };
   if (!customElements.get('sq-ofertas')) customElements.define('sq-ofertas', SqOfertas);
+  if (!customElements.get('sq-bundle')) customElements.define('sq-bundle', SqBundle);
 
   document.addEventListener('line-item:change:end', revisarRegalos);
   if (/\/cart\/?$/.test(window.location.pathname)) revisarRegalos();

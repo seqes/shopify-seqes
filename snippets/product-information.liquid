@@ -16,6 +16,7 @@
     {%- when 'custom_liquid' -%}
       {{ block.settings.custom_liquid }}
     {%- when 'sq_ofertas' -%}
+      {%- comment -%}Mostrar u ocultar por producto: lo decide el snippet (metacampos seqes.*).{%- endcomment -%}
       <div {{ block.shopify_attributes }}>
         {%- render 'sq-ofertas-cantidad',
           product: product,
@@ -24,6 +25,10 @@
           form_id: product_form_id,
           modo: 'ficha'
         -%}
+      </div>
+    {%- when 'sq_bundle' -%}
+      <div {{ block.shopify_attributes }}>
+        {%- render 'sq-bundle', product: product, cfg: block.settings, uid: block.id, form_id: product_form_id -%}
       </div>
     {%- when 'sq_cuotas' -%}
       <div {{ block.shopify_attributes }}>

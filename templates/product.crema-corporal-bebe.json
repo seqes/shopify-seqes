@@ -372,7 +372,21 @@
             "n3_pct": 15,
             "ocultar_comprar_ahora": true,
             "cinta_texto": "La más conveniente",
-            "cinta_nivel": "3"
+            "cinta_nivel": "3",
+            "activacion": "todos"
+          }
+        },
+        "sq_bundle": {
+          "type": "sq_bundle",
+          "settings": {
+            "activacion": "todos",
+            "producto": "jabon-y-shampoo-para-bebe-hidratante",
+            "pct": 10,
+            "titulo": "Complétalo con",
+            "texto": "Para el baño de tu bebé",
+            "cinta_texto": "",
+            "marcado": false,
+            "ocultar_comprar_ahora": true
           }
         }
       },
@@ -396,6 +410,7 @@
         "klaviyo_email_marketing_sms_form_embed_block_YHdU6T",
         "variant_picker",
         "sq_ofertas",
+        "sq_bundle",
         "buy_buttons",
         "95b7e00a-0453-4eb0-9cf0-1dae84d8b822",
         "seqes_it_guarantee",

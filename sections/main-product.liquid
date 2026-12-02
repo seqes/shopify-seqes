@@ -2085,6 +2085,17 @@
           "type": "paragraph",
           "content": "Los % son solo para mostrar: el descuento lo cobra Shopify con los descuentos automáticos. Si cambias un %, cambia también el descuento (platform/shopify/analisis/2026-12-02/ofertas-por-cantidad.md)."
         },
+        {
+          "type": "select",
+          "id": "activacion",
+          "label": "Mostrar en",
+          "options": [
+            { "value": "todos", "label": "Todos los productos de esta plantilla" },
+            { "value": "marcados", "label": "Solo productos marcados" }
+          ],
+          "default": "todos",
+          "info": "Por producto manda el metacampo 'Ofertas por cantidad: mostrar' (Sí / No). Título, % y regalo también se pueden cambiar por producto con sus metacampos."
+        },
         { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuántas cremas quieres llevar?" },
         {
           "type": "text",
@@ -2182,6 +2193,56 @@
           "default": 0
         },
         { "type": "text", "id": "proveedor", "label": "Medio de pago", "default": "Mercado Pago" }
+      ]
+    },
+    {
+      "type": "sq_bundle",
+      "name": "Seqes lleva también",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Ofrece un segundo producto con descuento. El % es solo para mostrar: lo cobra un descuento automático 'Compra X, lleva Y' (compra este producto, lleva el complemento con el mismo %)."
+        },
+        {
+          "type": "select",
+          "id": "activacion",
+          "label": "Mostrar en",
+          "options": [
+            { "value": "todos", "label": "Todos los productos de esta plantilla" },
+            { "value": "marcados", "label": "Solo productos marcados" }
+          ],
+          "default": "todos",
+          "info": "Por producto mandan los metacampos 'Lleva también: mostrar', 'Lleva también: producto' y 'Lleva también: %'."
+        },
+        {
+          "type": "product",
+          "id": "producto",
+          "label": "Complemento",
+          "info": "Se usa si el producto no tiene su propio complemento en el metacampo."
+        },
+        {
+          "type": "range",
+          "id": "pct",
+          "label": "Descuento del complemento",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "default": 10
+        },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Complétalo con" },
+        { "type": "inline_richtext", "id": "texto", "label": "Texto" },
+        { "type": "image_picker", "id": "imagen", "label": "Foto", "info": "Si queda vacía, se usa la del complemento." },
+        { "type": "text", "id": "cinta_texto", "label": "Cinta" },
+        { "type": "checkbox", "id": "marcado", "label": "Casilla marcada al cargar", "default": false },
+        {
+          "type": "checkbox",
+          "id": "ocultar_comprar_ahora",
+          "label": "Ocultar 'Comprar ahora' con la casilla marcada",
+          "info": "'Comprar ahora' va directo al pago sin pasar por el carrito: el complemento no alcanzaría a entrar.",
+          "default": true
+        }
       ]
     },
     {
