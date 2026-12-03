@@ -476,6 +476,7 @@
         "logo_PGm3XA"
       ],
       "settings": {
+        "sq_animar": true,
         "heading": "Libre de lo que sobra, llena de lo que importa",
         "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
         "columns": 4,
@@ -923,6 +924,7 @@
         "logo_CLnNBN"
       ],
       "settings": {
+        "sq_animar": true,
         "heading": "¿Confiarías cualquier crema para la piel de tu guagua?",
         "description": "<p>Compromisos que puedes verificar</p>",
         "columns": 4,

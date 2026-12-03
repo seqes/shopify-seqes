@@ -428,6 +428,7 @@
       },
       "block_order": ["logo_RLLtmX", "logo_Pw4iVy", "logo_CwQrwD", "logo_PGm3XA"],
       "settings": {
+        "sq_animar": true,
         "heading": "Libre de lo que sobra, llena de lo que importa",
         "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
         "columns": 4,
@@ -830,6 +831,7 @@
       },
       "block_order": ["logo_eVJG3L", "logo_MHyfdt", "logo_Bxei7j", "logo_CLnNBN"],
       "settings": {
+        "sq_animar": true,
         "heading": "¿Confiarías cualquier jabón y champú para el cabello de tu guagua?",
         "description": "<p>Compromisos que puedes verificar</p>",
         "columns": 4,
