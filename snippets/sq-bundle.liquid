@@ -47,7 +47,7 @@
     {%- if cfg.titulo != blank -%}
       <p class="sq-of__titulo">{{ cfg.titulo | escape }}</p>
     {%- endif -%}
-    <label class="sq-of__opt sq-bu__card{% if cfg.marcado %} is-selected{% endif %}{% if cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}">
+    <label class="sq-of__opt sq-bu__card{% if cfg.marcado %} is-selected{% endif %}{% if cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}{% if foto != blank %} sq-of__opt--foto{% endif %}">
       {%- if cfg.cinta_texto != blank -%}
         <span class="sq-of__cinta">{{ cfg.cinta_texto | escape }}</span>
       {%- endif -%}

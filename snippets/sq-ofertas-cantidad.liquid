@@ -119,7 +119,7 @@
           assign tachado = 0
         endif
       -%}
-      <label class="sq-of__opt{% if n == inicial %} is-selected{% endif %}{% if n == cinta_nivel and cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}">
+      <label class="sq-of__opt{% if n == inicial %} is-selected{% endif %}{% if n == cinta_nivel and cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
         {%- if n == cinta_nivel and cfg.cinta_texto != blank -%}
           <span class="sq-of__cinta">{{ cfg.cinta_texto | escape }}</span>
         {%- endif -%}
