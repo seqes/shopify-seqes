@@ -152,17 +152,34 @@ Liquid-level hardening applied across the theme:
 - Social share links upgraded from `http://` to `https://` to avoid mixed
   content.
 
+## Pruebas obligatorias en navegadores y dispositivos
+
+Regla dura (Rai, 2026-12-03): **ningún cambio del tema se publica sin pasar las pruebas en todos los
+navegadores y dispositivos**: Chrome, Edge y Firefox en Windows, Safari en Mac, iPhone, iPhone SE, iPad y
+Android. Se corren sobre la vista previa del tema donde está el cambio:
+
+```bash
+python -m playwright install webkit firefox   # una vez; Chrome y Edge usan los instalados
+python tests/navegadores/pruebas.py <carpeta_salida> --tema <id_del_tema>
+```
+
+Cubre los sellos animados (home y fichas), las ofertas por cantidad, medios de pago, cuotas, "lleva también",
+el carrito (incluido el guardián del complemento) y el formato de precios ($24.990: punto de miles, sin
+decimales). Cada cambio nuevo agrega su prueba a `tests/navegadores/pruebas.py`. WebKit es el motor de Safari,
+no un iPhone real: antes de publicar se mira también en un teléfono.
+
 ## Releasing
 
 1. Make sure you're on `main`, with a clean working tree.
-2. Update `CHANGELOG.md`.
-3. `npm run lint` must pass.
-4. Push to staging first:
+2. `tests/navegadores/pruebas.py` passes in all 8 profiles (see above).
+3. Update `CHANGELOG.md`.
+4. `npm run lint` must pass.
+5. Push to staging first:
    ```bash
    npx shopify theme push --environment=staging
    ```
-5. QA on the staging theme (Lighthouse + manual smoke test).
-6. Tag the release and push to production:
+6. QA on the staging theme (Lighthouse + manual smoke test).
+7. Tag the release and push to production:
    ```bash
    git tag v-post-hardening
    git push origin v-post-hardening

@@ -1,4 +1,8 @@
 {{ 'text-with-icons.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.sq_animar -%}
+  {{ 'sq-sellos.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sq-sellos.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 {%- liquid
   assign mobile_swipe = section.settings.mobile_swipe
   assign text_alignment = section.settings.text_alignment
@@ -20,11 +24,50 @@
   class="text-with-icons {% if mobile_swipe %} swipe-on-mobile{% endif %} text-{{ text_alignment }} icon-{{ icon_position }} icon-{{ icon_size }} heading-{{ heading_size }} icon-columns-{{ section.blocks.size }} text-with-icons-has-bg--{{ has_bg }} section-spacing {% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}"
   style="--color-heading: {{ color_heading }};--color-text: {{ color_text }};--color-bg: {{ color_bg }}"
 >
-  <div class="text-with-icons__inner" style="--icon-columns: {{ section.blocks.size }}">
+  <div
+    class="text-with-icons__inner{% if section.settings.sq_animar %} sq-sellos{% endif %}"
+    {% if section.settings.sq_animar %}
+      data-sq-sellos
+    {% endif %}
+    style="--icon-columns: {{ section.blocks.size }}"
+  >
     {% for block in section.blocks %}
       <div class="text-with-icons__block {% if block.settings.text != blank %} has-no-content{% endif %}">
         <div class="text-with-icons__icon">
-          {%- if block.settings.image != blank -%}
+          {%- if block.settings.image != blank and section.settings.sq_animar -%}
+            {%- comment -%} Seqes: el mismo marcado de los sellos animados de logo-list (dos copias de la misma imagen, una sola descarga). {%- endcomment -%}
+            {%- assign sq_archivo = block.settings.image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
+            {%- assign sq_alt = block.settings.image_alt | default: block.settings.image.alt | escape -%}
+            <span class="sq-sello" style="{% render 'sq-sello-trazo', archivo: sq_archivo, modo: 'estilo' %}">
+              <span class="sq-sello__anillo">
+                <img
+                  data-src="{{ block.settings.image | image_url }}"
+                  alt="{{ sq_alt }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  class="lazyload"
+                />
+                <noscript>
+                  <img
+                    src="{{ block.settings.image | image_url }}"
+                    alt="{{ sq_alt }}"
+                    width="{{ block.settings.image.width }}"
+                    height="{{ block.settings.image.height }}"
+                  />
+                </noscript>
+              </span>
+              <span class="sq-sello__centro" aria-hidden="true">
+                <img
+                  data-src="{{ block.settings.image | image_url }}"
+                  alt=""
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  class="lazyload"
+                />
+                {%- render 'sq-sello-trazo', archivo: sq_archivo, uid: block.id -%}
+              </span>
+            </span>
+          {%- elsif block.settings.image != blank -%}
             <img
               data-src="{{ block.settings.image | image_url }}"
               alt="{{ block.settings.image_alt | default: block.settings.image.alt | escape }}"
@@ -151,6 +194,13 @@
       "id": "mobile_swipe",
       "default": true,
       "label": "Enable swipe on mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "sq_animar",
+      "label": "Seqes: animar sellos",
+      "info": "Para sellos redondos con anillo de texto (imagen como ícono): el anillo da una vuelta al aparecer y otra al pasar el mouse o tocar, y el ícono del centro se dibuja. No cambia tamaños ni posiciones.",
+      "default": false
     },
     {
       "type": "header",

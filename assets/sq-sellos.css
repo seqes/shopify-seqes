@@ -144,8 +144,10 @@
   stroke: #000;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: var(--l) calc(var(--l) + 8);
-  stroke-dashoffset: calc(var(--l) + 4);
+  /* Con px (= unidades del dibujo dentro del SVG): Firefox descarta un calc() sin unidades aquí y dejaba
+     el trazo entero, sin dibujo (2026-12-03). */
+  stroke-dasharray: calc(var(--l) * 1px) calc((var(--l) + 8) * 1px);
+  stroke-dashoffset: calc((var(--l) + 4) * 1px);
 }
 .sq-sello__trazo rect {
   fill: #fff;
@@ -166,6 +168,32 @@
 }
 .logo-list__logo:nth-child(5) {
   --sq-retraso: 0.48s;
+}
+.text-with-icons__block:nth-child(2) {
+  --sq-retraso: 0.12s;
+}
+.text-with-icons__block:nth-child(3) {
+  --sq-retraso: 0.24s;
+}
+.text-with-icons__block:nth-child(4) {
+  --sq-retraso: 0.36s;
+}
+/* Sección "Texto con íconos": el sello ocupa exactamente la caja del ícono que fija el tema (icon-small a
+   icon-xlarge), con la imagen al mismo tamaño y en el mismo lugar que sin animación. Las reglas del tema
+   para img y svg dentro del ícono (alto 100 %, ancho auto, relleno del color del texto) no aplican aquí. */
+.text-with-icons__icon .sq-sello {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+}
+.text-with-icons__icon .sq-sello img {
+  width: 100%;
+  height: auto;
+}
+.text-with-icons__icon .sq-sello__trazo {
+  height: 100%;
+  fill: none;
 }
 @keyframes sq-trazo {
   to {

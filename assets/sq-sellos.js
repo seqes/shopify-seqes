@@ -20,7 +20,8 @@
       lista.classList.add('sq-visible');
       lista.classList.remove('sq-pendiente');
     }
-    lista.querySelectorAll('.logo-list__logo').forEach((logo) => {
+    // Fichas (logo-list) y home (Texto con íconos: solo el ícono, no el texto).
+    lista.querySelectorAll('.logo-list__logo, .text-with-icons__icon').forEach((logo) => {
       const girar = () => {
         logo.classList.remove('sq-girando');
         void logo.offsetWidth;

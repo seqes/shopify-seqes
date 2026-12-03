@@ -22,8 +22,18 @@
   /* Propiedad visible (sin guion bajo): se lee en el carrito, el pago y el pedido del admin. */
   var PROP_OFERTA = 'Oferta';
 
+  /* Montos con el formato de moneda de la tienda (el mismo que usa el filtro money de Liquid), para que la
+     cuota y los precios que se recalculan aquí se vean igual que el resto de la página. En Chile:
+     ${{amount_no_decimals_with_comma_separator}} -> $24.990 (punto de miles, sin decimales). Siempre se
+     redondea a pesos enteros. */
   function fmt(pesos) {
-    return '$' + String(Math.round(pesos)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    var formato = (window.theme && window.theme.settings && window.theme.settings.money_with_currency_format) ||
+      '${{amount_no_decimals_with_comma_separator}}';
+    var m = formato.match(/\{\{\s*(\w+)\s*\}\}/);
+    var tipo = m ? m[1] : 'amount_no_decimals_with_comma_separator';
+    var miles = /comma_separator/.test(tipo) ? '.' : /apostrophe/.test(tipo) ? "'" : ',';
+    var numero = String(Math.round(pesos)).replace(/\B(?=(\d{3})+(?!\d))/g, miles);
+    return m ? formato.replace(m[0], numero) : '$' + numero;
   }
 
   function rutas() {

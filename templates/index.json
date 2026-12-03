@@ -92,6 +92,7 @@
         "icon_size": "xlarge",
         "heading_size": "medium",
         "mobile_swipe": false,
+        "sq_animar": true,
         "color_bg": "#ffffff",
         "color_heading": "{{ shop.brand.colors.primary[0].background }}",
         "color_text": "{{ shop.brand.colors.primary[0].background }}",

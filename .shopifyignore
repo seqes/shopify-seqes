@@ -43,3 +43,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Pruebas en navegadores (Playwright): no son parte del tema
+tests/
