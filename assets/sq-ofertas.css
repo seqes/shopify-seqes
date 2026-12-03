@@ -383,28 +383,35 @@
   }
 }
 
-/* Logos de medios de pago (snippet sq-medios-pago) */
+/* Logos de medios de pago (snippet sq-medios-fila): siempre en una fila. Cada logo ocupa en proporción a su
+   ancho (--r = ancho/alto), así que todos quedan del mismo alto; la fila mide lo justo para 24 px de alto y,
+   si no cabe, se achica entera. */
 .sq-medios {
+  --sq-gap: 6px;
+  --sq-alto: 24px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--sq-gap);
+  width: min(100%, calc(var(--sq-suma, 8) * var(--sq-alto) + (var(--sq-n, 1) - 1) * var(--sq-gap)));
   margin: 6px 0 4px;
 }
 .sq-medios__logo {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
+  display: block;
+  flex: var(--r, 1.583) 1 0;
+  min-width: 0;
+  line-height: 0;
 }
+.sq-medios__logo img,
 .sq-medios__svg {
-  width: 38px;
-  height: 24px;
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.sq-medios__logo--img img {
-  width: auto;
-  height: 24px;
-  max-width: 90px;
-  object-fit: contain;
+@media (max-width: 480px) {
+  .sq-medios {
+    --sq-gap: 4px;
+  }
 }
 .sq-cu-seccion__medios.sq-medios {
   margin: 0;

@@ -1122,47 +1122,6 @@
         "id": "sq_cuotas_condiciones",
         "label": "Condiciones (letra chica)",
         "info": "Por ejemplo: Desde $20.000, con tarjetas de crédito seleccionadas. Vacío = no se muestra."
-      },
-      {
-        "type": "header",
-        "content": "Logos de medios de pago"
-      },
-      {
-        "type": "checkbox",
-        "id": "sq_medios_mostrar",
-        "label": "Mostrar logos de medios de pago bajo las cuotas",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "sq_medios_tipos",
-        "label": "Tarjetas (logos de Shopify)",
-        "default": "visa, master, american_express, diners_club",
-        "info": "Separados por coma: visa, master, american_express, diners_club, maestro. Vacío = los que la tienda tiene activos."
-      },
-      {
-        "type": "paragraph",
-        "content": "Logos que Shopify no trae (Webpay, Mercado Pago, Redcompra): súbelos aquí, en PNG o SVG con fondo transparente."
-      },
-      {
-        "type": "image_picker",
-        "id": "sq_medio_logo_1",
-        "label": "Logo 1"
-      },
-      {
-        "type": "image_picker",
-        "id": "sq_medio_logo_2",
-        "label": "Logo 2"
-      },
-      {
-        "type": "image_picker",
-        "id": "sq_medio_logo_3",
-        "label": "Logo 3"
-      },
-      {
-        "type": "image_picker",
-        "id": "sq_medio_logo_4",
-        "label": "Logo 4"
       }
     ]
   }

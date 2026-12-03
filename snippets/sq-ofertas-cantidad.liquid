@@ -49,7 +49,6 @@
   assign precio = variant.price | divided_by: 100
   assign lista = variant.compare_at_price | default: 0 | divided_by: 100
   assign inicial = cfg.seleccion_inicial | default: '1' | plus: 0
-  assign cinta_nivel = cfg.cinta_nivel | default: '3' | plus: 0
   assign sq_titulo = mf.ofertas_titulo.value | default: cfg.titulo
   assign sq_pct2 = mf.ofertas_n2_pct.value | default: cfg.n2_pct | default: 0
   assign sq_pct3 = mf.ofertas_n3_pct.value | default: cfg.n3_pct | default: 0
@@ -109,6 +108,8 @@
         endcase
         # suma = % de todas las unidades con descuento; Shopify lo reparte parejo: suma / n por unidad.
         assign divisor = n | times: 100
+        assign clave_cinta = 'n' | append: n | append: '_cinta'
+        assign etiqueta = cfg[clave_cinta]
         assign con_extra = false
         if n == 3 and regalo_variant
           assign con_extra = true
@@ -129,9 +130,9 @@
           assign tachado = 0
         endif
       -%}
-      <label class="sq-of__opt{% if pct > 0 %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if n == cinta_nivel and cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
-        {%- if n == cinta_nivel and cfg.cinta_texto != blank -%}
-          <span class="sq-of__cinta">{{ cfg.cinta_texto | escape }}</span>
+      <label class="sq-of__opt{% if pct > 0 %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if etiqueta != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
+        {%- if etiqueta != blank -%}
+          <span class="sq-of__cinta">{{ etiqueta | escape }}</span>
         {%- endif -%}
         <input
           type="radio"

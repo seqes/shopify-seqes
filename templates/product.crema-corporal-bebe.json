@@ -41,6 +41,34 @@
             "show_custom_badges": false
           }
         },
+        "sq_mp_visa": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "visa"}
+        },
+        "sq_mp_master": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "master"}
+        },
+        "sq_mp_amex": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "american_express"}
+        },
+        "sq_mp_diners": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "diners_club"}
+        },
+        "sq_mp_webpay": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "imagen", "imagen": "shopify://shop_images/logo_pago_webpay.webp"}
+        },
+        "sq_mp_mercadopago": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "imagen", "imagen": "shopify://shop_images/logo_pago_mercadopago.webp"}
+        },
+        "sq_mp_redcompra": {
+          "type": "sq_medio_pago",
+          "settings": {"tipo": "imagen", "imagen": "shopify://shop_images/logo_pago_redcompra.webp"}
+        },
         "sq_cuotas": {
           "type": "sq_cuotas",
           "settings": {}
@@ -255,8 +283,8 @@
             "regalo_pct": 100,
             "regalo_etiqueta": "Por llevar 3 unidades",
             "ocultar_comprar_ahora": true,
-            "cinta_texto": "La más conveniente",
-            "cinta_nivel": "3"
+            "n2_cinta": "La más comprada",
+            "n3_cinta": "La más conveniente"
           }
         },
         "sq_bundle": {
@@ -401,6 +429,13 @@
         "rating_stars_KGbTcc",
         "title",
         "sq_cuotas",
+        "sq_mp_visa",
+        "sq_mp_master",
+        "sq_mp_amex",
+        "sq_mp_diners",
+        "sq_mp_webpay",
+        "sq_mp_mercadopago",
+        "sq_mp_redcompra",
         "urgency_text_bk4yJw",
         "text_nkpTCr",
         "seqes_it_skin_badge",

@@ -2182,17 +2182,69 @@
           "info": "'Comprar ahora' va directo al pago sin pasar por el carrito: el regalo no alcanzaría a entrar.",
           "default": true
         },
-        { "type": "header", "content": "Cinta" },
-        { "type": "text", "id": "cinta_texto", "label": "Texto", "default": "La más conveniente" },
+        { "type": "header", "content": "Etiquetas (arriba a la izquierda de cada opción)" },
+        { "type": "text", "id": "n1_cinta", "label": "1 unidad" },
+        { "type": "text", "id": "n2_cinta", "label": "2 unidades", "default": "La más comprada" },
+        { "type": "text", "id": "n3_cinta", "label": "3 unidades", "default": "La más conveniente" }
+      ]
+    },
+    {
+      "type": "sq_medio_pago",
+      "name": "Seqes medio de pago",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Los bloques de medio de pago seguidos forman una sola fila. Arrástralos para cambiar el orden."
+        },
         {
           "type": "select",
-          "id": "cinta_nivel",
-          "label": "Opción con cinta",
+          "id": "tipo",
+          "label": "Medio de pago",
           "options": [
-            { "value": "2", "label": "2 unidades" },
-            { "value": "3", "label": "3 unidades" }
+            {
+              "value": "imagen",
+              "label": "Imagen propia (Webpay, Mercado Pago, Redcompra...)"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
           ],
-          "default": "3"
+          "default": "imagen"
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Logo",
+          "info": "Solo con 'Imagen propia'. PNG, SVG o WebP con fondo transparente."
         }
       ]
     },
@@ -2203,7 +2255,7 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "El número de cuotas y el medio de pago se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés. Con 0 no se muestra."
+          "content": "El número de cuotas y el medio de pago se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés. Con 0 no se muestra. Los logos de pago son bloques aparte: 'Seqes medio de pago'."
         }
       ]
     },

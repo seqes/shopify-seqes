@@ -47,9 +47,7 @@
                 <p class="sq-cu-seccion__letra">{{ condiciones | escape }}</p>
               {%- endif -%}
             </div>
-            {%- if section.settings.medios_pago -%}
-              {%- render 'sq-medios-pago', clase: 'sq-cu-seccion__medios' -%}
-            {%- endif -%}
+            {%- render 'sq-medios-fila', bloques: section.blocks, desde: 0, tipo: 'medio_pago', clase: 'sq-cu-seccion__medios' -%}
           </div>
         {%- else -%}
           <p class="sq-cuotas sq-cuotas--apagado">
@@ -78,7 +76,6 @@
       "info": "Vacío = 'Paga en N cuotas sin interés con Mercado Pago'. Escribe [N] donde va el número."
     },
     { "type": "richtext", "id": "texto", "label": "Texto" },
-    { "type": "checkbox", "id": "medios_pago", "label": "Mostrar medios de pago", "default": true },
     { "type": "header", "content": "Espaciado" },
     {
       "type": "range",
@@ -99,6 +96,64 @@
       "step": 4,
       "unit": "px",
       "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "medio_pago",
+      "name": "Medio de pago",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tipo",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "imagen",
+              "label": "Imagen propia (Webpay, Mercado Pago, Redcompra...)"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": "imagen"
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Logo",
+          "info": "Solo con 'Imagen propia'. PNG, SVG o WebP con fondo transparente."
+        }
+      ]
     }
   ],
   "presets": [{ "name": "Seqes cuotas sin interés" }]

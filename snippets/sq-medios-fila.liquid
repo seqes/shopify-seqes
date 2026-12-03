@@ -1,0 +1,46 @@
+{%- comment -%}
+  Fila de logos de medios de pago (Seqes, 2026-12). Cada logo es un bloque: se agrega, se quita y se
+  reordena desde el editor. Los logos van siempre en una sola fila: si no caben, se achican todos parejo
+  (cada uno ocupa en proporción a su ancho; alto máximo 24 px).
+  Parámetros:
+  - bloques: la lista de bloques (section.blocks)
+  - desde: índice del primer bloque de la fila (la fila sigue mientras los bloques sean del tipo)
+  - tipo: tipo de bloque de los logos ('sq_medio_pago' en la ficha, 'medio_pago' en la sección)
+  - clase: clase extra del contenedor (opcional)
+{%- endcomment -%}
+{%- liquid
+  assign suma = 0
+  assign n = 0
+  for b in bloques offset: desde
+    if b.type != tipo
+      break
+    endif
+    if b.settings.tipo == 'imagen'
+      if b.settings.imagen != blank
+        assign suma = suma | plus: b.settings.imagen.aspect_ratio
+        assign n = n | plus: 1
+      endif
+    else
+      assign suma = suma | plus: 1.583
+      assign n = n | plus: 1
+    endif
+  endfor
+-%}
+{%- if n > 0 -%}
+  <div class="sq-medios {{ clase }}" style="--sq-suma: {{ suma }}; --sq-n: {{ n }}" aria-label="Medios de pago">
+    {%- for b in bloques offset: desde -%}
+      {%- if b.type != tipo -%}{%- break -%}{%- endif -%}
+      {%- if b.settings.tipo == 'imagen' -%}
+        {%- if b.settings.imagen != blank -%}
+          <span class="sq-medios__logo" style="--r: {{ b.settings.imagen.aspect_ratio }}" {{ b.shopify_attributes }}>
+            {{- b.settings.imagen | image_url: height: 64 | image_tag: alt: b.settings.imagen.alt, loading: 'lazy' -}}
+          </span>
+        {%- endif -%}
+      {%- else -%}
+        <span class="sq-medios__logo" style="--r: 1.583" {{ b.shopify_attributes }}>
+          {{- b.settings.tipo | payment_type_svg_tag: class: 'sq-medios__svg' -}}
+        </span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

@@ -30,6 +30,13 @@
       <div {{ block.shopify_attributes }}>
         {%- render 'sq-bundle', product: product, cfg: block.settings, uid: block.id, form_id: product_form_id -%}
       </div>
+    {%- when 'sq_medio_pago' -%}
+      {%- comment -%}Logos seguidos = una sola fila: la dibuja el primero de la tanda.{%- endcomment -%}
+      {%- assign sq_prev = forloop.index0 | minus: 1 -%}
+      {%- if forloop.first or section.blocks[sq_prev].type != 'sq_medio_pago' -%}
+        {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+        {%- render 'sq-medios-fila', bloques: section.blocks, desde: forloop.index0, tipo: 'sq_medio_pago' -%}
+      {%- endif -%}
     {%- when 'sq_cuotas' -%}
       <div {{ block.shopify_attributes }}>
         {%- assign sq_precio = product.selected_or_first_available_variant.price | divided_by: 100 -%}
