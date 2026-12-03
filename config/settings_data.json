@@ -9,6 +9,10 @@
  */
 {
   "current": {
+    "sq_cuotas_n": 3,
+    "sq_medio_logo_1": "shopify://shop_images/logo_pago_webpay.webp",
+    "sq_medio_logo_2": "shopify://shop_images/logo_pago_mercadopago.webp",
+    "sq_medio_logo_3": "shopify://shop_images/logo_pago_redcompra.webp",
     "heading_font": "sans_serif_n4",
     "custom_heading_font_choice": "gilroy",
     "gilroy_regular_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-light-webfont.woff2?v=1754577929",
