@@ -76,7 +76,7 @@
         "menu": "main-menu",
         "cart_icon": "frame_bag",
         "use_icon_account": true,
-        "transparent_header": true,
+        "transparent_header": false,
         "transparent_header_border": false,
         "transparent_header_background": false,
         "transparent_header_background_gradient": "linear-gradient(180deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.01) 60%)",
@@ -89,5 +89,8 @@
       }
     }
   },
-  "order": ["announcement-bar", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }
