@@ -15,7 +15,9 @@
   {% render 'section-header', section_heading: section_heading, section_description: section_description %}
   <div
     class="logo-list__inner{% if mobile_swipe %} swipe-on-mobile{% endif %}{% if section.settings.sq_animar %} sq-sellos{% endif %}"
-    {% if section.settings.sq_animar %}data-sq-sellos{% endif %}
+    {% if section.settings.sq_animar %}
+      data-sq-sellos
+    {% endif %}
     style="--logo-columns: {{ section.settings.columns }}"
   >
     {% for block in section.blocks %}
@@ -26,13 +28,13 @@
           {% assign master_width = image.src.width | append: 'x' | append: image.src.height %}
           {%- if section.settings.sq_animar -%}
             {%- comment -%} Dos copias de la misma imagen (una sola descarga): el anillo gira, el centro queda fijo. {%- endcomment -%}
-            <span class="sq-sello">
+            {%- assign sq_archivo = image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
+            <span class="sq-sello" style="{% render 'sq-sello-trazo', archivo: sq_archivo, modo: 'estilo' %}">
               <span class="sq-sello__anillo">
                 {%- render 'responsive-image', image: image, sizes: master_width, alt: block.settings.image_alt -%}
               </span>
               <span class="sq-sello__centro" aria-hidden="true">
                 {%- render 'responsive-image', image: image, sizes: master_width, alt: '' -%}
-                {%- assign sq_archivo = image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
                 {%- render 'sq-sello-trazo', archivo: sq_archivo -%}
               </span>
             </span>
