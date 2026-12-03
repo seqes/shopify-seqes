@@ -22,7 +22,12 @@
   gratis; menos de 100 es el producto con ese % (se suma al total de la opción). El cobro lo hace un
   descuento automático "Compra X, lleva Y" con el mismo %.
 
-  Precio: Shopify descuenta el % por unidad y redondea hacia abajo al peso; aquí se calcula igual.
+  Descuento por unidad (Rai, 2026-12-03): n2_pct es el % de la 2ª unidad y n3_pct el de la 3ª. Se muestra así
+  ("2ª al 20 %") porque el número es más grande, pero Shopify lo cobra como un % parejo sobre todas las
+  unidades, que da el mismo ahorro: con 2 unidades n2_pct / 2 (20 → 10 %) y con 3 (n2_pct + n3_pct) / 3
+  (20 + 25 → 15 %). Los descuentos automáticos se crean con esos % parejos (mínimo 2 y mínimo 3 unidades).
+
+  Precio: Shopify descuenta el % parejo por unidad y redondea hacia abajo al peso; aquí se calcula igual.
 {%- endcomment -%}
 {%- liquid
   assign mf = product.metafields.seqes
@@ -88,22 +93,27 @@
         case n
           when 1
             assign pct = 0
+            assign suma = 0
             assign imagen = cfg.n1_imagen
             assign beneficio = cfg.n1_beneficio
           when 2
             assign pct = sq_pct2
+            assign suma = sq_pct2
             assign imagen = cfg.n2_imagen
             assign beneficio = cfg.n2_beneficio
           when 3
             assign pct = sq_pct3
+            assign suma = sq_pct2 | plus: sq_pct3
             assign imagen = cfg.n3_imagen
             assign beneficio = cfg.n3_beneficio
         endcase
+        # suma = % de todas las unidades con descuento; Shopify lo reparte parejo: suma / n por unidad.
+        assign divisor = n | times: 100
         assign con_extra = false
         if n == 3 and regalo_variant
           assign con_extra = true
         endif
-        assign desc_unidad = precio | times: pct | divided_by: 100
+        assign desc_unidad = precio | times: suma | divided_by: divisor
         assign total = precio | minus: desc_unidad | times: n
         assign sin_desc = precio | times: n
         if con_extra
@@ -119,7 +129,7 @@
           assign tachado = 0
         endif
       -%}
-      <label class="sq-of__opt{% if n == inicial %} is-selected{% endif %}{% if n == cinta_nivel and cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
+      <label class="sq-of__opt{% if pct > 0 %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if n == cinta_nivel and cfg.cinta_texto != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
         {%- if n == cinta_nivel and cfg.cinta_texto != blank -%}
           <span class="sq-of__cinta">{{ cfg.cinta_texto | escape }}</span>
         {%- endif -%}
@@ -129,7 +139,7 @@
           name="sq-of-{{ uid }}"
           value="{{ n }}"
           data-total="{{ total }}"
-          data-pct="{{ pct }}"
+          data-suma="{{ suma }}"
           {% if con_extra %}
             data-extra="{{ extra_cobro }}"
             data-extra-lista="{{ extra_lista }}"
@@ -138,6 +148,9 @@
             checked
           {% endif %}
         >
+        {%- if pct > 0 -%}
+          <span class="sq-of__badge">{{ n }}ª al {{ pct }}%</span>
+        {%- endif -%}
         <span class="sq-of__radio" aria-hidden="true"></span>
         {%- if imagen != blank -%}
           <span class="sq-of__img">
@@ -154,9 +167,6 @@
               {{- cfg.n1_texto | default: '1 unidad' | escape -}}
             {%- else -%}
               {{- n }} unidades
-            {%- endif -%}
-            {%- if pct > 0 %}
-              <span class="sq-of__badge">{{ pct }}% dcto.</span>
             {%- endif -%}
           </span>
           {%- if ahorro > 0 -%}

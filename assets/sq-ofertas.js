@@ -255,11 +255,12 @@
     recalcular(precio, lista) {
       this.querySelectorAll('input[type="radio"]').forEach(function (r) {
         var n = parseInt(r.value, 10);
-        var pct = parseInt(r.getAttribute('data-pct') || '0', 10);
+        /* suma = % de la 2ª (y 3ª) unidad; Shopify lo cobra parejo: suma / n por unidad. */
+        var suma = parseInt(r.getAttribute('data-suma') || '0', 10);
         /* Extra del nivel 3: su precio no cambia con la variante de la crema. */
         var extra = parseInt(r.getAttribute('data-extra') || '0', 10);
         var extraLista = parseInt(r.getAttribute('data-extra-lista') || '0', 10);
-        var total = (precio - Math.floor((precio * pct) / 100)) * n + extra;
+        var total = (precio - Math.floor((precio * suma) / (n * 100))) * n + extra;
         var sinDesc = precio * n + extraLista;
         var ahorro = sinDesc - total;
         var tachado = n === 1 && lista > precio ? lista : ahorro > 0 ? sinDesc : 0;

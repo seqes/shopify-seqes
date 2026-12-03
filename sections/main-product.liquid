@@ -2128,12 +2128,13 @@
         {
           "type": "range",
           "id": "n2_pct",
-          "label": "Descuento",
+          "label": "Descuento de la 2ª unidad",
           "min": 0,
-          "max": 50,
+          "max": 60,
           "step": 1,
           "unit": "%",
-          "default": 10
+          "default": 20,
+          "info": "Se muestra como '2ª al X %'. Shopify cobra la mitad parejo sobre las 2 (20 % → descuento automático de 10 % con mínimo 2 unidades)."
         },
         { "type": "inline_richtext", "id": "n2_beneficio", "label": "Beneficio" },
         { "type": "image_picker", "id": "n2_imagen", "label": "Foto" },
@@ -2141,12 +2142,13 @@
         {
           "type": "range",
           "id": "n3_pct",
-          "label": "Descuento",
+          "label": "Descuento de la 3ª unidad",
           "min": 0,
-          "max": 50,
+          "max": 60,
           "step": 1,
           "unit": "%",
-          "default": 15
+          "default": 25,
+          "info": "Se muestra como '3ª al Y %'. Shopify cobra (2ª + 3ª) / 3 parejo sobre las 3 (20 + 25 → descuento automático de 15 % con mínimo 3 unidades)."
         },
         { "type": "inline_richtext", "id": "n3_beneficio", "label": "Beneficio (texto libre)" },
         { "type": "image_picker", "id": "n3_imagen", "label": "Foto" },
