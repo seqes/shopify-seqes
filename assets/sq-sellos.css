@@ -124,20 +124,36 @@
   animation: sq-sello-otra 0.5s cubic-bezier(0.45, 0.05, 0.3, 1) both !important;
 }
 
-/* El ícono del centro se dibuja: una línea recorre el trazo (sacado de la misma imagen, snippet
-   sq-sello-trazo) pintada con la misma imagen como textura, así que lo que aparece son los píxeles originales;
-   al terminar, la imagen completa aparece encima. Largos en unidades del dibujo (Safari ok). */
+/* El ícono del centro se dibuja: la imagen real está siempre debajo y encima va una tapa del color del fondo
+   (snippet sq-sello-trazo). Cada línea del trazo abre la tapa (máscara), así que lo que aparece es la imagen
+   misma, no una segunda copia; al terminar, la tapa se desvanece. Sin JS o con movimiento reducido la tapa
+   nunca se muestra. Largos en unidades del dibujo. */
 .sq-sello__trazo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  fill: none;
-  stroke: #00383a;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   opacity: 0;
   pointer-events: none;
+}
+/* Colores fijados aquí (y no solo en el SVG) para que ninguna regla del tema sobre svg/path los cambie.
+   El guion parte 4 unidades antes del inicio de la línea: si partiera justo en el inicio, la punta redonda
+   dejaría un punto destapado antes de empezar. */
+.sq-sello__trazo path {
+  fill: none;
+  stroke: #000;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--l) calc(var(--l) + 8);
+  stroke-dashoffset: calc(var(--l) + 4);
+}
+.sq-sello__trazo rect {
+  fill: #fff;
+  stroke: none;
+}
+.sq-sello__trazo circle {
+  fill: var(--sq-tapa, #fefefe);
+  stroke: none;
 }
 .logo-list__logo:nth-child(2) {
   --sq-retraso: 0.12s;
@@ -156,31 +172,19 @@
     stroke-dashoffset: 0;
   }
 }
-/* Solo si hay trazo para esa imagen: la imagen del centro espera a que termine el dibujo. */
-.sq-sellos.sq-pendiente .sq-sello__centro:has(.sq-sello__trazo) img,
-.sq-sellos.sq-visible .sq-sello__centro:has(.sq-sello__trazo) img {
-  opacity: 0;
-}
-.sq-sellos.sq-visible .sq-sello__centro:has(.sq-sello__trazo) img {
-  animation: sq-sello-aparece 0.3s ease forwards;
-  animation-delay: calc(1.15s + var(--sq-retraso, 0s));
+/* La tapa cubre el ícono mientras la lista espera a entrar en pantalla y durante el dibujo. */
+.sq-sellos.sq-pendiente .sq-sello__trazo {
+  opacity: 1;
 }
 .sq-sellos.sq-visible .sq-sello__trazo {
   opacity: 1;
-  /* Se quita recién cuando la imagen ya está entera (son los mismos píxeles: no se nota el cambio). */
-  animation: sq-sello-se-va 0.2s ease forwards;
-  animation-delay: calc(1.5s + var(--sq-retraso, 0s));
+  /* Terminado el dibujo, la tapa se va y queda la imagen entera (lo que faltara por destapar aparece aquí). */
+  animation: sq-sello-se-va 0.3s ease forwards;
+  animation-delay: calc(1.15s + var(--sq-retraso, 0s));
 }
 .sq-sellos.sq-visible .sq-sello__trazo path {
-  stroke-dasharray: var(--l);
-  stroke-dashoffset: var(--l);
   animation: sq-trazo var(--t) linear forwards;
   animation-delay: calc(var(--d) + var(--sq-retraso, 0s) + 0.1s);
-}
-@keyframes sq-sello-aparece {
-  to {
-    opacity: 1;
-  }
 }
 @keyframes sq-sello-se-va {
   to {
@@ -190,10 +194,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sq-sello__anillo img {
-    animation: none !important;
-  }
-  .sq-sellos .sq-sello__centro img {
-    opacity: 1 !important;
     animation: none !important;
   }
   .sq-sello__trazo {
