@@ -41,6 +41,10 @@
             "show_custom_badges": false
           }
         },
+        "sq_cuotas": {
+          "type": "sq_cuotas",
+          "settings": {}
+        },
         "urgency_text_bk4yJw": {
           "type": "urgency_text",
           "settings": {
@@ -230,6 +234,44 @@
             "sizing_guide_page": ""
           }
         },
+        "sq_ofertas": {
+          "type": "sq_ofertas",
+          "settings": {
+            "activacion": "todos",
+            "titulo": "¿Cuántas cremas quieres llevar?",
+            "nota": "El descuento se aplica en el carrito.",
+            "seleccion_inicial": "1",
+            "ocultar_cantidad": true,
+            "n1_texto": "1 unidad",
+            "n1_beneficio": "",
+            "n1_imagen": "shopify://shop_images/crema-packshot-webp.webp",
+            "n2_pct": 10,
+            "n2_beneficio": "",
+            "n2_imagen": "shopify://shop_images/crema_2u_webp.webp",
+            "n3_pct": 15,
+            "n3_beneficio": "",
+            "n3_imagen": "shopify://shop_images/crema_3u_webp.webp",
+            "regalo_producto": "",
+            "regalo_pct": 100,
+            "regalo_etiqueta": "Por llevar 3 unidades",
+            "ocultar_comprar_ahora": true,
+            "cinta_texto": "La más conveniente",
+            "cinta_nivel": "3"
+          }
+        },
+        "sq_bundle": {
+          "type": "sq_bundle",
+          "settings": {
+            "activacion": "todos",
+            "producto": "jabon-y-shampoo-para-bebe-hidratante",
+            "pct": 10,
+            "titulo": "Complétalo con",
+            "texto": "Para el baño de tu bebé",
+            "cinta_texto": "",
+            "marcado": false,
+            "ocultar_comprar_ahora": true
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -352,39 +394,6 @@
         "4fd23485-293f-46a0-8a4c-34d0e25ea41b": {
           "type": "share",
           "settings": {}
-        },
-        "sq_cuotas": {
-          "type": "sq_cuotas",
-          "settings": {}
-        },
-        "sq_ofertas": {
-          "type": "sq_ofertas",
-          "settings": {
-            "titulo": "¿Cuántas cremas quieres llevar?",
-            "nota": "El descuento se aplica en el carrito.",
-            "seleccion_inicial": "1",
-            "ocultar_cantidad": true,
-            "n1_texto": "1 unidad",
-            "n2_pct": 10,
-            "n3_pct": 15,
-            "ocultar_comprar_ahora": true,
-            "cinta_texto": "La más conveniente",
-            "cinta_nivel": "3",
-            "activacion": "todos"
-          }
-        },
-        "sq_bundle": {
-          "type": "sq_bundle",
-          "settings": {
-            "activacion": "todos",
-            "producto": "jabon-y-shampoo-para-bebe-hidratante",
-            "pct": 10,
-            "titulo": "Complétalo con",
-            "texto": "Para el baño de tu bebé",
-            "cinta_texto": "",
-            "marcado": false,
-            "ocultar_comprar_ahora": true
-          }
         }
       },
       "block_order": [
@@ -476,12 +485,12 @@
         "logo_PGm3XA"
       ],
       "settings": {
-        "sq_animar": true,
         "heading": "Libre de lo que sobra, llena de lo que importa",
         "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
         "columns": 4,
         "mobile_swipe": false,
         "center_align": true,
+        "sq_animar": true,
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
@@ -924,12 +933,12 @@
         "logo_CLnNBN"
       ],
       "settings": {
-        "sq_animar": true,
         "heading": "¿Confiarías cualquier crema para la piel de tu guagua?",
         "description": "<p>Compromisos que puedes verificar</p>",
         "columns": 4,
         "mobile_swipe": false,
         "center_align": true,
+        "sq_animar": true,
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
