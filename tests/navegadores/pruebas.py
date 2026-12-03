@@ -27,6 +27,7 @@ Uso:
 import argparse
 import json
 import re
+import time
 import traceback
 from pathlib import Path
 
@@ -36,13 +37,20 @@ TIENDA = "https://seqes.cl"
 CREMA = "/products/crema-corporal"
 SHAMPOO = "/products/jabon-y-shampoo-para-bebe-hidratante"
 PRUEBAS = ["home", "crema", "shampoo", "carrito", "formato"]
+PAUSA_MS = 10000  # entre paginas, para no gatillar el freno de robots de Shopify (429)
+PAUSA_PERFIL_S = 60  # entre perfiles
+# Chrome sin ventana se anuncia como "HeadlessChrome", y eso ayuda a que Shopify lo frene: se usa el nombre normal.
+UA_CHROME_PC = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/131.0.0.0 Safari/537.36")
 
 
 def perfiles(p):
     d = p.devices
     return [
-        ("chrome-pc", p.chromium, {"channel": "chrome"}, {"viewport": {"width": 1440, "height": 900}}),
-        ("edge-pc", p.chromium, {"channel": "msedge"}, {"viewport": {"width": 1366, "height": 768}}),
+        ("chrome-pc", p.chromium, {"channel": "chrome"}, {"viewport": {"width": 1440, "height": 900},
+                                                           "user_agent": UA_CHROME_PC}),
+        ("edge-pc", p.chromium, {"channel": "msedge"}, {"viewport": {"width": 1366, "height": 768},
+                                                         "user_agent": UA_CHROME_PC + " Edg/131.0.0.0"}),
         ("firefox-pc", p.firefox, {}, {"viewport": {"width": 1440, "height": 900}}),
         ("safari-mac", p.webkit, {}, {"viewport": {"width": 1440, "height": 900}, "device_scale_factor": 2,
                                       "user_agent": d["Desktop Safari"]["user_agent"]}),
@@ -63,8 +71,19 @@ class Prueba:
         return f"{TIENDA}{ruta}{'&' if '?' in ruta else '?'}preview_theme_id={self.tema}"
 
     def ir(self, ruta):
-        self.pag.goto(self.url(ruta), wait_until="load", timeout=90000)
-        self.pag.wait_for_timeout(2500)
+        """Abre una pagina de la vista previa. Shopify frena a los robots con un 429 ("Just a moment...") si se
+        cargan muchas paginas seguidas: se espera y se reintenta, y entre paginas hay una pausa."""
+        for intento in range(5):
+            self.pag.wait_for_timeout(PAUSA_MS)
+            r = self.pag.goto(self.url(ruta), wait_until="load", timeout=90000)
+            frenado = (r and r.status == 429) or "Just a moment" in (self.pag.title() or "")
+            if not frenado:
+                self.pag.wait_for_timeout(2500)
+                return
+            self.res.setdefault("frenos_429", 0)
+            self.res["frenos_429"] += 1
+            self.pag.wait_for_timeout(90000 * (intento + 1))
+        raise RuntimeError(f"Shopify frena las visitas (429) en {ruta}: se reintento 5 veces")
 
     def foto(self, cosa, sufijo):
         try:
@@ -262,8 +281,9 @@ def main():
                     continue
                 try:
                     getattr(pr, "carrito_prueba" if t == "carrito" else t)()
-                except Exception:
-                    pr.fallas.append(f"{t}: {traceback.format_exc().splitlines()[-1][:200]}")
+                except Exception as e:
+                    pr.fallas.append(f"{t}: {type(e).__name__}: {str(e).strip().splitlines()[0][:200] if str(e).strip() else 'sin mensaje'}")
+                    pr.res[f"traza_{t}"] = traceback.format_exc()[-1500:]
             # Errores de JS propios del tema (los de apps externas se informan aparte, no fallan).
             propios = [e for e in errores if "sq" in e.lower()]
             pr.res["errores_js"] = errores
@@ -273,7 +293,9 @@ def main():
             ctx.close()
             nav.close()
             print(f"{nombre}: {'OK' if not pr.fallas else 'FALLA ' + ' | '.join(pr.fallas)}", flush=True)
-    (sal / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+            # Se escribe despues de cada perfil: si la corrida se corta, queda lo que alcanzo.
+            (sal / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+            time.sleep(PAUSA_PERFIL_S)
     print("\nResumen:", sum(1 for r in resumen.values() if not r["fallas"]), "de", len(resumen), "perfiles sin fallas")
 
 
