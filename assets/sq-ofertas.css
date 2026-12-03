@@ -391,21 +391,32 @@
   gap: 2px;
 }
 
-/* Tarjeta con foto: casilla | foto | título hasta el borde derecho (sobre el precio); debajo del título,
-   el texto a la izquierda y el precio (final arriba, tachado abajo) a la derecha. Sin espacios vacíos. */
-.sq-of__opt--foto {
-  display: grid;
-  grid-template-columns: auto auto 1fr auto;
-  grid-template-areas:
-    'radio img titulo titulo'
-    'radio img texto precio';
-  align-items: center;
-  column-gap: 12px;
-  row-gap: 4px;
+/* Tarjeta con foto: casilla | foto | título y texto | precio centrado en vertical (final arriba, tachado abajo). */
+.sq-of__opt--foto > .sq-of__precio {
+  align-self: center;
 }
-.sq-of__opt--foto > .sq-of__radio { grid-area: radio; }
-.sq-of__opt--foto > .sq-of__img { grid-area: img; }
-.sq-of__opt--foto > .sq-of__main { display: contents; }
-.sq-of__opt--foto .sq-of__unidades { grid-area: titulo; align-self: end; }
-.sq-of__opt--foto .sq-of__main > :not(.sq-of__unidades) { grid-column: 3; align-self: start; }
-.sq-of__opt--foto > .sq-of__precio { grid-area: precio; align-self: start; justify-self: end; }
+
+/* Descuento del "lleva también": cinta adhesiva en la esquina de arriba a la derecha. */
+.sq-bu__card--scotch {
+  margin-top: 12px;
+}
+.sq-bu__scotch {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  padding: 3px 12px;
+  transform: rotate(4deg);
+  background: rgba(193, 228, 215, 0.92);
+  color: var(--sq-petroleo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  -webkit-mask:
+    linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0),
+    repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px);
+  mask:
+    linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0),
+    repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px);
+  pointer-events: none;
+}
