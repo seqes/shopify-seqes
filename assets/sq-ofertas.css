@@ -391,19 +391,21 @@
   gap: 2px;
 }
 
-/* Tarjeta con foto: el título va arriba a todo lo ancho; abajo la foto a la izquierda y el precio a la
-   derecha. Así un nombre largo no queda apretado entre la foto y el precio. */
+/* Tarjeta con foto: casilla | foto | título hasta el borde derecho (sobre el precio); debajo del título,
+   el texto a la izquierda y el precio (final arriba, tachado abajo) a la derecha. Sin espacios vacíos. */
 .sq-of__opt--foto {
   display: grid;
-  grid-template-columns: auto auto 1fr;
+  grid-template-columns: auto auto 1fr auto;
   grid-template-areas:
-    'radio main main'
-    'radio img precio';
+    'radio img titulo titulo'
+    'radio img texto precio';
   align-items: center;
   column-gap: 12px;
-  row-gap: 10px;
+  row-gap: 4px;
 }
 .sq-of__opt--foto > .sq-of__radio { grid-area: radio; }
 .sq-of__opt--foto > .sq-of__img { grid-area: img; }
-.sq-of__opt--foto > .sq-of__main { grid-area: main; }
-.sq-of__opt--foto > .sq-of__precio { grid-area: precio; justify-self: end; }
+.sq-of__opt--foto > .sq-of__main { display: contents; }
+.sq-of__opt--foto .sq-of__unidades { grid-area: titulo; align-self: end; }
+.sq-of__opt--foto .sq-of__main > :not(.sq-of__unidades) { grid-column: 3; align-self: start; }
+.sq-of__opt--foto > .sq-of__precio { grid-area: precio; align-self: start; justify-self: end; }
