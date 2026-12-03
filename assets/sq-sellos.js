@@ -3,16 +3,22 @@
   const iniciar = (lista) => {
     if (lista.dataset.sqListo) return;
     lista.dataset.sqListo = '1';
+    // Íconos sin trazar hasta que la lista aparezca (solo con JS: sin JS se ven completos).
+    lista.classList.add('is-pendiente');
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entradas) => {
         if (entradas.some((e) => e.isIntersecting)) {
-          lista.classList.add('is-visible');
+          requestAnimationFrame(() => {
+            lista.classList.add('is-visible');
+            lista.classList.remove('is-pendiente');
+          });
           obs.disconnect();
         }
       }, { threshold: 0.4 });
       obs.observe(lista);
     } else {
       lista.classList.add('is-visible');
+      lista.classList.remove('is-pendiente');
     }
     lista.querySelectorAll('.logo-list__logo').forEach((logo) => {
       const girar = () => {

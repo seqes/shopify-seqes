@@ -48,3 +48,81 @@
 @media (prefers-reduced-motion: reduce) {
   .sq-sello__anillo { animation: none !important; }
 }
+
+/* Sello dibujado en SVG (snippet sq-sello) */
+.sq-sello--svg {
+  margin: 0 auto;
+  max-width: 200px;
+}
+.sq-sello-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sq-sello-svg__texto {
+  fill: #fff;
+  font-family: 'Gilroy', var(--font-body-family, sans-serif);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.sq-sello-svg__icono {
+  fill: none;
+  stroke: #00383a;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sq-sello-svg__cifra {
+  fill: #00383a;
+  stroke: none;
+  font-family: 'Gilroy', var(--font-body-family, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+.sq-sello-svg__anillo {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+
+/* Animación: solo cuando la sección tiene "animar sellos" (clase sq-sellos en la lista). */
+.sq-sellos.is-visible .sq-sello-svg__anillo {
+  animation: sq-sello-vuelta 1.6s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+.sq-sellos.is-visible > :nth-child(2) .sq-sello-svg__anillo { animation-delay: 0.15s; }
+.sq-sellos.is-visible > :nth-child(3) .sq-sello-svg__anillo { animation-delay: 0.3s; }
+.sq-sellos.is-visible > :nth-child(4) .sq-sello-svg__anillo { animation-delay: 0.45s; }
+.sq-sellos.is-visible > :nth-child(5) .sq-sello-svg__anillo { animation-delay: 0.6s; }
+.sq-sellos .is-girando .sq-sello-svg__anillo {
+  animation: sq-sello-otra 1.2s cubic-bezier(0.45, 0.05, 0.3, 1) both !important;
+}
+
+/* El ícono se traza solo (líneas) y la cifra aparece; la tacha de "libre de" llega al final. */
+.sq-sellos.is-pendiente .sq-sello-svg__icono [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.sq-sellos.is-pendiente .sq-sello-svg__cifra,
+.sq-sellos.is-pendiente .sq-sello-svg__icono {
+  opacity: 0;
+}
+.sq-sellos.is-visible .sq-sello-svg__icono [pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.45, 0.05, 0.3, 1) 0.3s;
+}
+.sq-sellos.is-visible .sq-sello-svg__tacha {
+  transition-delay: 1.3s !important;
+  transition-duration: 0.5s !important;
+}
+.sq-sellos.is-visible .sq-sello-svg__cifra {
+  opacity: 1;
+  transition: opacity 0.8s ease 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-sello-svg__anillo { animation: none !important; }
+  .sq-sellos .sq-sello-svg__icono [pathLength] { stroke-dashoffset: 0 !important; transition: none !important; }
+  .sq-sellos .sq-sello-svg__cifra { opacity: 1 !important; }
+}

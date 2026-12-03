@@ -21,7 +21,9 @@
     {% for block in section.blocks %}
       <div class="logo-list__logo" {{ block.shopify_attributes }}>
         {% if block.settings.link %}<a href="{{ block.settings.link | escape }}" target="_blank">{% endif %}
-        {% if block.settings.image %}
+        {% if block.settings.sq_sello != blank and block.settings.sq_sello != 'ninguno' %}
+          <span class="sq-sello sq-sello--svg">{% render 'sq-sello', tipo: block.settings.sq_sello, uid: block.id %}</span>
+        {% elsif block.settings.image %}
           {% assign image = block.settings.image %}
           {% assign master_width = image.src.width | append: 'x' | append: image.src.height %}
           {%- if section.settings.sq_animar -%}
@@ -117,6 +119,23 @@
           "id": "image",
           "label": "Logo",
           "info": "240 x 100 px .png recommended."
+        },
+        {
+          "type": "select",
+          "id": "sq_sello",
+          "label": "Seqes: sello dibujado",
+          "info": "Reemplaza la imagen por el sello en código (más liviano; el ícono se traza solo si la sección tiene 'animar sellos').",
+          "default": "ninguno",
+          "options": [
+            { "value": "ninguno", "label": "Ninguno (usar la imagen)" },
+            { "value": "sulfatos", "label": "Libre de sulfatos" },
+            { "value": "siliconas", "label": "Libre de siliconas" },
+            { "value": "parabenos", "label": "Libre de parabenos" },
+            { "value": "disruptores", "label": "Libre de disruptores hormonales" },
+            { "value": "crueldad", "label": "Libre de crueldad animal" },
+            { "value": "origen", "label": "Índice de origen natural >95 %" },
+            { "value": "chile", "label": "Hecho en Chile" }
+          ]
         },
         {
           "type": "text",
