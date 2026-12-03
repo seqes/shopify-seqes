@@ -32,6 +32,8 @@
               </span>
               <span class="sq-sello__centro" aria-hidden="true">
                 {%- render 'responsive-image', image: image, sizes: master_width, alt: '' -%}
+                {%- assign sq_archivo = image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
+                {%- render 'sq-sello-trazo', archivo: sq_archivo -%}
               </span>
             </span>
           {%- else -%}
