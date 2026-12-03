@@ -1,4 +1,8 @@
 {{ 'logo-list.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.sq_animar -%}
+  {{ 'sq-sellos.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sq-sellos.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 {% liquid
   assign section_heading = section.settings.heading
   assign section_description = section.settings.description
@@ -10,7 +14,8 @@
 <div class="logo-list logo-list--centered-{{ center_align }} section-spacing{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}">
   {% render 'section-header', section_heading: section_heading, section_description: section_description %}
   <div
-    class="logo-list__inner{% if mobile_swipe %} swipe-on-mobile{% endif %}"
+    class="logo-list__inner{% if mobile_swipe %} swipe-on-mobile{% endif %}{% if section.settings.sq_animar %} sq-sellos{% endif %}"
+    {% if section.settings.sq_animar %}data-sq-sellos{% endif %}
     style="--logo-columns: {{ section.settings.columns }}"
   >
     {% for block in section.blocks %}
@@ -19,7 +24,21 @@
         {% if block.settings.image %}
           {% assign image = block.settings.image %}
           {% assign master_width = image.src.width | append: 'x' | append: image.src.height %}
-          {%- render 'responsive-image', image: image, sizes: master_width, alt: block.settings.image_alt -%}
+          {%- if section.settings.sq_animar -%}
+            {%- comment -%} Dos copias de la misma imagen (una sola descarga): el anillo gira, el centro queda fijo. {%- endcomment -%}
+            <span class="sq-sello">
+              <span class="sq-sello__anillo">
+                {%- render 'responsive-image', image: image, sizes: master_width, alt: block.settings.image_alt -%}
+              </span>
+              <span class="sq-sello__centro" aria-hidden="true">
+                {%- render 'responsive-image', image: image, sizes: master_width, alt: '' -%}
+                {%- assign sq_archivo = image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
+                {%- render 'sq-sello-trazo', archivo: sq_archivo -%}
+              </span>
+            </span>
+          {%- else -%}
+            {%- render 'responsive-image', image: image, sizes: master_width, alt: block.settings.image_alt -%}
+          {%- endif -%}
         {% else %}
           {{ 'image' | placeholder_svg_tag: 'placeholder_svg_tag' }}
         {% endif %}
@@ -65,6 +84,13 @@
       "id": "center_align",
       "label": "Center align logos",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sq_animar",
+      "label": "Seqes: animar sellos",
+      "info": "Para sellos redondos con anillo de texto: el anillo da una vuelta al aparecer y otra al pasar el mouse o tocar; el centro queda fijo. Sin peso extra (usa la misma imagen).",
+      "default": false
     },
     {
       "type": "header",

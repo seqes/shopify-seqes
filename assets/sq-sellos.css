@@ -1,0 +1,109 @@
+/* Sellos animados (Seqes, 2026-12): el anillo de texto da una vuelta, el centro queda fijo.
+   Dos copias de la misma imagen recortadas con máscara; el borde interior del anillo está al 64 % del radio. */
+.sq-sello {
+  position: relative;
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+/* El anillo va en el flujo normal: el sello mide exactamente lo mismo que la imagen original. */
+.sq-sello__anillo {
+  display: block;
+}
+.sq-sello__anillo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+/* El centro es la misma imagen encima, del mismo tamaño. */
+.sq-sello__centro {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.sq-sello__centro img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.sq-sello__anillo img {
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 63.5%, #000 64%);
+  mask: radial-gradient(circle closest-side, transparent 0 63.5%, #000 64%);
+}
+.sq-sello__centro img {
+  -webkit-mask: radial-gradient(circle closest-side, #000 0 64.5%, transparent 65%);
+  mask: radial-gradient(circle closest-side, #000 0 64.5%, transparent 65%);
+}
+
+@keyframes sq-sello-vuelta {
+  to { transform: rotate(360deg); }
+}
+@keyframes sq-sello-otra {
+  to { transform: rotate(360deg); }
+}
+.sq-sellos.is-visible .sq-sello__anillo img {
+  animation: sq-sello-vuelta 1.6s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+.sq-sellos.is-visible > :nth-child(2) .sq-sello__anillo img { animation-delay: 0.15s; }
+.sq-sellos.is-visible > :nth-child(3) .sq-sello__anillo img { animation-delay: 0.3s; }
+.sq-sellos.is-visible > :nth-child(4) .sq-sello__anillo img { animation-delay: 0.45s; }
+.sq-sellos.is-visible > :nth-child(5) .sq-sello__anillo img { animation-delay: 0.6s; }
+.sq-sellos .is-girando .sq-sello__anillo img {
+  animation: sq-sello-otra 1.2s cubic-bezier(0.45, 0.05, 0.3, 1) both !important;
+}
+
+/* El ícono del centro se dibuja: una línea recorre el trazo (sacado de la misma imagen, snippet
+   sq-sello-trazo) y al terminar aparece la imagen original encima. Largos en unidades del dibujo (Safari ok). */
+.sq-sello__trazo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #00383a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+}
+.logo-list__logo:nth-child(2) { --sq-retraso: 0.25s; }
+.logo-list__logo:nth-child(3) { --sq-retraso: 0.5s; }
+.logo-list__logo:nth-child(4) { --sq-retraso: 0.75s; }
+.logo-list__logo:nth-child(5) { --sq-retraso: 1s; }
+@keyframes sq-trazo {
+  to { stroke-dashoffset: 0; }
+}
+/* Solo si hay trazo para esa imagen: la imagen del centro espera a que termine el dibujo. */
+.sq-sellos.is-pendiente .sq-sello__centro:has(.sq-sello__trazo) img,
+.sq-sellos.is-visible .sq-sello__centro:has(.sq-sello__trazo) img {
+  opacity: 0;
+}
+.sq-sellos.is-visible .sq-sello__centro:has(.sq-sello__trazo) img {
+  animation: sq-sello-aparece 0.5s ease forwards;
+  animation-delay: calc(2.2s + var(--sq-retraso, 0s));
+}
+.sq-sellos.is-visible .sq-sello__trazo {
+  opacity: 1;
+  animation: sq-sello-se-va 0.5s ease forwards;
+  animation-delay: calc(2.2s + var(--sq-retraso, 0s) + 0.3s);
+}
+.sq-sellos.is-visible .sq-sello__trazo path {
+  stroke-dasharray: var(--l);
+  stroke-dashoffset: var(--l);
+  animation: sq-trazo var(--t) linear forwards;
+  animation-delay: calc(var(--d) + var(--sq-retraso, 0s) + 0.2s);
+}
+@keyframes sq-sello-aparece {
+  to { opacity: 1; }
+}
+@keyframes sq-sello-se-va {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-sello__anillo img { animation: none !important; }
+  .sq-sellos .sq-sello__centro img { opacity: 1 !important; animation: none !important; }
+  .sq-sello__trazo { display: none; }
+}
