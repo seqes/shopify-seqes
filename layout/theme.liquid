@@ -27,6 +27,22 @@
 {%- endcapture -%}
 <html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ dir }}">
   <head>
+    {%- comment -%}
+      debounce lo define app.js (defer), pero cart.js, facets.js, localization.js, predictive-search.js,
+      remove-all.js y otros la llaman al crear sus componentes, a veces antes de que app.js corra:
+      "debounce is not defined" intermitente (pruebas en navegadores, 2026-12-03). Se define aqui primero,
+      igual a la de app.js, que despues la reemplaza sin cambio de comportamiento.
+    {%- endcomment -%}
+    <script>
+      window.debounce = window.debounce || function (fn, wait) {
+        var t;
+        return function () {
+          var self = this, args = arguments;
+          clearTimeout(t);
+          t = setTimeout(function () { fn.apply(self, args); }, wait);
+        };
+      };
+    </script>
     {%- comment -%}GTM ya no se carga aqui: corre dentro del pixel personalizado de Shopify (Eventos de clientes).{%- endcomment -%}
     {% render 'sq-attribution', ga_stream: 'GYECVBNCGG' %}
     <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
