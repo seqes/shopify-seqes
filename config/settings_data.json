@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "color_badge_sale": "#d62828",
     "sq_cuotas_n": 3,
     "heading_font": "sans_serif_n4",
     "custom_heading_font_choice": "gilroy",

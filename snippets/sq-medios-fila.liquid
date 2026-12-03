@@ -1,46 +1,73 @@
 {%- comment -%}
-  Fila de logos de medios de pago (Seqes, 2026-12). Cada logo es un bloque: se agrega, se quita y se
-  reordena desde el editor. Los logos van siempre en una sola fila: si no caben, se achican todos parejo
-  (cada uno ocupa en proporción a su ancho; alto máximo 24 px).
-  Parámetros:
-  - bloques: la lista de bloques (section.blocks)
-  - desde: índice del primer bloque de la fila (la fila sigue mientras los bloques sean del tipo)
-  - tipo: tipo de bloque de los logos ('sq_medio_pago' en la ficha, 'medio_pago' en la sección)
-  - clase: clase extra del contenedor (opcional)
+  Logos de medios de pago (Seqes, 2026-12). Alto 24 px; si no caben en una línea se achican hasta 16 px y,
+  si aún no caben, pasan a una segunda línea. Alineación izquierda, centro o derecha.
+  Dos formas:
+  - cfg: settings de un bloque con espacios tipo_1..tipo_8 e imagen_1..imagen_8 (ficha de producto)
+  - bloques: section.blocks de tipo 'medio_pago' con settings tipo e imagen (sección de cuotas)
+  Parámetros: cfg o bloques, alineacion, clase (opcional)
 {%- endcomment -%}
 {%- liquid
   assign suma = 0
   assign n = 0
-  for b in bloques offset: desde
-    if b.type != tipo
-      break
-    endif
-    if b.settings.tipo == 'imagen'
-      if b.settings.imagen != blank
-        assign suma = suma | plus: b.settings.imagen.aspect_ratio
+  if cfg
+    for i in (1..8)
+      assign kt = 'tipo_' | append: i
+      assign ki = 'imagen_' | append: i
+      assign t = cfg[kt]
+      if t == 'imagen'
+        if cfg[ki] != blank
+          assign suma = suma | plus: cfg[ki].aspect_ratio
+          assign n = n | plus: 1
+        endif
+      elsif t != blank
+        assign suma = suma | plus: 1.583
         assign n = n | plus: 1
       endif
-    else
-      assign suma = suma | plus: 1.583
-      assign n = n | plus: 1
-    endif
-  endfor
+    endfor
+  else
+    for b in bloques
+      if b.type == 'medio_pago'
+        if b.settings.tipo == 'imagen'
+          if b.settings.imagen != blank
+            assign suma = suma | plus: b.settings.imagen.aspect_ratio
+            assign n = n | plus: 1
+          endif
+        elsif b.settings.tipo != blank
+          assign suma = suma | plus: 1.583
+          assign n = n | plus: 1
+        endif
+      endif
+    endfor
+  endif
 -%}
 {%- if n > 0 -%}
-  <div class="sq-medios {{ clase }}" style="--sq-suma: {{ suma }}; --sq-n: {{ n }}" aria-label="Medios de pago">
-    {%- for b in bloques offset: desde -%}
-      {%- if b.type != tipo -%}{%- break -%}{%- endif -%}
-      {%- if b.settings.tipo == 'imagen' -%}
-        {%- if b.settings.imagen != blank -%}
-          <span class="sq-medios__logo" style="--r: {{ b.settings.imagen.aspect_ratio }}" {{ b.shopify_attributes }}>
-            {{- b.settings.imagen | image_url: height: 64 | image_tag: alt: b.settings.imagen.alt, loading: 'lazy' -}}
-          </span>
-        {%- endif -%}
+  <div class="sq-medios-caja {{ clase }}">
+    <div class="sq-medios" style="--sq-suma: {{ suma }}; --sq-n: {{ n }}; justify-content: {{ alineacion | default: 'flex-start' }}" aria-label="Medios de pago">
+      {%- if cfg -%}
+        {%- for i in (1..8) -%}
+          {%- assign kt = 'tipo_' | append: i -%}
+          {%- assign ki = 'imagen_' | append: i -%}
+          {%- assign t = cfg[kt] -%}
+          {%- if t == 'imagen' and cfg[ki] != blank -%}
+            <span class="sq-medios__logo" style="--r: {{ cfg[ki].aspect_ratio }}">
+              {{- cfg[ki] | image_url: height: 64 | image_tag: alt: cfg[ki].alt, loading: 'lazy' -}}
+            </span>
+          {%- elsif t != blank and t != 'imagen' -%}
+            <span class="sq-medios__logo" style="--r: 1.583">{{ t | payment_type_svg_tag: class: 'sq-medios__svg' }}</span>
+          {%- endif -%}
+        {%- endfor -%}
       {%- else -%}
-        <span class="sq-medios__logo" style="--r: 1.583" {{ b.shopify_attributes }}>
-          {{- b.settings.tipo | payment_type_svg_tag: class: 'sq-medios__svg' -}}
-        </span>
+        {%- for b in bloques -%}
+          {%- if b.type != 'medio_pago' -%}{%- continue -%}{%- endif -%}
+          {%- if b.settings.tipo == 'imagen' and b.settings.imagen != blank -%}
+            <span class="sq-medios__logo" style="--r: {{ b.settings.imagen.aspect_ratio }}" {{ b.shopify_attributes }}>
+              {{- b.settings.imagen | image_url: height: 64 | image_tag: alt: b.settings.imagen.alt, loading: 'lazy' -}}
+            </span>
+          {%- elsif b.settings.tipo != blank and b.settings.tipo != 'imagen' -%}
+            <span class="sq-medios__logo" style="--r: 1.583" {{ b.shopify_attributes }}>{{ b.settings.tipo | payment_type_svg_tag: class: 'sq-medios__svg' }}</span>
+          {%- endif -%}
+        {%- endfor -%}
       {%- endif -%}
-    {%- endfor -%}
+    </div>
   </div>
 {%- endif -%}

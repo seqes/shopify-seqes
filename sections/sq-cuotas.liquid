@@ -47,7 +47,7 @@
                 <p class="sq-cu-seccion__letra">{{ condiciones | escape }}</p>
               {%- endif -%}
             </div>
-            {%- render 'sq-medios-fila', bloques: section.blocks, desde: 0, tipo: 'medio_pago', clase: 'sq-cu-seccion__medios' -%}
+            {%- render 'sq-medios-fila', bloques: section.blocks, alineacion: section.settings.alineacion, clase: 'sq-cu-seccion__medios' -%}
           </div>
         {%- else -%}
           <p class="sq-cuotas sq-cuotas--apagado">
@@ -76,6 +76,7 @@
       "info": "Vacío = 'Paga en N cuotas sin interés con Mercado Pago'. Escribe [N] donde va el número."
     },
     { "type": "richtext", "id": "texto", "label": "Texto" },
+    {"type": "select", "id": "alineacion", "label": "Medios de pago: alineación", "options": [{"value": "flex-start", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "flex-end", "label": "Derecha"}], "default": "flex-start"},
     { "type": "header", "content": "Espaciado" },
     {
       "type": "range",

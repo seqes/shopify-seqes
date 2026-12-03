@@ -2189,21 +2189,50 @@
       ]
     },
     {
-      "type": "sq_medio_pago",
-      "name": "Seqes medio de pago",
+      "type": "sq_medios_pago",
+      "name": "Seqes medios de pago",
+      "limit": 2,
       "settings": [
         {
           "type": "paragraph",
-          "content": "Los bloques de medio de pago seguidos forman una sola fila. Arrástralos para cambiar el orden."
+          "content": "Hasta 8 logos, en el orden de los espacios. Si no caben en una línea se achican y luego pasan a una segunda."
         },
         {
           "type": "select",
-          "id": "tipo",
+          "id": "alineacion",
+          "label": "Alineación",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Izquierda"
+            },
+            {
+              "value": "center",
+              "label": "Centro"
+            },
+            {
+              "value": "flex-end",
+              "label": "Derecha"
+            }
+          ],
+          "default": "flex-start"
+        },
+        {
+          "type": "header",
+          "content": "Logo 1"
+        },
+        {
+          "type": "select",
+          "id": "tipo_1",
           "label": "Medio de pago",
           "options": [
             {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
               "value": "imagen",
-              "label": "Imagen propia (Webpay, Mercado Pago, Redcompra...)"
+              "label": "Imagen propia"
             },
             {
               "value": "visa",
@@ -2238,13 +2267,411 @@
               "label": "Google Pay"
             }
           ],
-          "default": "imagen"
+          "default": ""
         },
         {
           "type": "image_picker",
-          "id": "imagen",
-          "label": "Logo",
-          "info": "Solo con 'Imagen propia'. PNG, SVG o WebP con fondo transparente."
+          "id": "imagen_1",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 2"
+        },
+        {
+          "type": "select",
+          "id": "tipo_2",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_2",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 3"
+        },
+        {
+          "type": "select",
+          "id": "tipo_3",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_3",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 4"
+        },
+        {
+          "type": "select",
+          "id": "tipo_4",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_4",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 5"
+        },
+        {
+          "type": "select",
+          "id": "tipo_5",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_5",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 6"
+        },
+        {
+          "type": "select",
+          "id": "tipo_6",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_6",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 7"
+        },
+        {
+          "type": "select",
+          "id": "tipo_7",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_7",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {
+          "type": "header",
+          "content": "Logo 8"
+        },
+        {
+          "type": "select",
+          "id": "tipo_8",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_8",
+          "label": "Imagen (solo con 'Imagen propia')"
         }
       ]
     },
@@ -2255,7 +2682,7 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "El número de cuotas y el medio de pago se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés. Con 0 no se muestra. Los logos de pago son bloques aparte: 'Seqes medio de pago'."
+          "content": "El número de cuotas y el medio de pago se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés. Con 0 no se muestra. Los logos de pago van en el bloque 'Seqes medios de pago'."
         }
       ]
     },

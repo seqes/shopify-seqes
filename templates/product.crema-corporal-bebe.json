@@ -41,33 +41,9 @@
             "show_custom_badges": false
           }
         },
-        "sq_mp_visa": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "visa"}
-        },
-        "sq_mp_master": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "master"}
-        },
-        "sq_mp_amex": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "american_express"}
-        },
-        "sq_mp_diners": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "diners_club"}
-        },
-        "sq_mp_webpay": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "imagen", "imagen": "shopify://shop_images/logo_pago_webpay.webp"}
-        },
-        "sq_mp_mercadopago": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "imagen", "imagen": "shopify://shop_images/logo_pago_mercadopago.webp"}
-        },
-        "sq_mp_redcompra": {
-          "type": "sq_medio_pago",
-          "settings": {"tipo": "imagen", "imagen": "shopify://shop_images/logo_pago_redcompra.webp"}
+        "sq_medios": {
+          "type": "sq_medios_pago",
+          "settings": {"alineacion": "flex-start", "tipo_1": "visa", "tipo_2": "master", "tipo_3": "american_express", "tipo_4": "diners_club", "tipo_5": "imagen", "imagen_5": "shopify://shop_images/logo_pago_webpay.webp", "tipo_6": "imagen", "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp", "tipo_7": "imagen", "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp"}
         },
         "sq_cuotas": {
           "type": "sq_cuotas",
@@ -429,13 +405,7 @@
         "rating_stars_KGbTcc",
         "title",
         "sq_cuotas",
-        "sq_mp_visa",
-        "sq_mp_master",
-        "sq_mp_amex",
-        "sq_mp_diners",
-        "sq_mp_webpay",
-        "sq_mp_mercadopago",
-        "sq_mp_redcompra",
+        "sq_medios",
         "urgency_text_bk4yJw",
         "text_nkpTCr",
         "seqes_it_skin_badge",
