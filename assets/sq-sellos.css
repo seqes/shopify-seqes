@@ -98,19 +98,19 @@
   }
 }
 .sq-sellos.is-visible .sq-sello__anillo img {
-  animation: sq-sello-vuelta 1.6s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+  animation: sq-sello-vuelta 1.2s cubic-bezier(0.45, 0.05, 0.3, 1) both;
 }
 .sq-sellos.is-visible > :nth-child(2) .sq-sello__anillo img {
-  animation-delay: 0.15s;
+  animation-delay: 0.08s;
 }
 .sq-sellos.is-visible > :nth-child(3) .sq-sello__anillo img {
-  animation-delay: 0.3s;
+  animation-delay: 0.16s;
 }
 .sq-sellos.is-visible > :nth-child(4) .sq-sello__anillo img {
-  animation-delay: 0.45s;
+  animation-delay: 0.24s;
 }
 .sq-sellos.is-visible > :nth-child(5) .sq-sello__anillo img {
-  animation-delay: 0.6s;
+  animation-delay: 0.32s;
 }
 .sq-sellos .is-girando .sq-sello__anillo img {
   animation: sq-sello-otra 1.2s cubic-bezier(0.45, 0.05, 0.3, 1) both !important;
@@ -131,16 +131,16 @@
   pointer-events: none;
 }
 .logo-list__logo:nth-child(2) {
-  --sq-retraso: 0.25s;
+  --sq-retraso: 0.08s;
 }
 .logo-list__logo:nth-child(3) {
-  --sq-retraso: 0.5s;
+  --sq-retraso: 0.16s;
 }
 .logo-list__logo:nth-child(4) {
-  --sq-retraso: 0.75s;
+  --sq-retraso: 0.24s;
 }
 .logo-list__logo:nth-child(5) {
-  --sq-retraso: 1s;
+  --sq-retraso: 0.32s;
 }
 @keyframes sq-trazo {
   to {
@@ -154,18 +154,18 @@
 }
 .sq-sellos.is-visible .sq-sello__centro:has(.sq-sello__trazo) img {
   animation: sq-sello-aparece 0.5s ease forwards;
-  animation-delay: calc(2.2s + var(--sq-retraso, 0s));
+  animation-delay: calc(1.1s + var(--sq-retraso, 0s));
 }
 .sq-sellos.is-visible .sq-sello__trazo {
   opacity: 1;
   animation: sq-sello-se-va 0.5s ease forwards;
-  animation-delay: calc(2.2s + var(--sq-retraso, 0s) + 0.3s);
+  animation-delay: calc(1.1s + var(--sq-retraso, 0s) + 0.2s);
 }
 .sq-sellos.is-visible .sq-sello__trazo path {
   stroke-dasharray: var(--l);
   stroke-dashoffset: var(--l);
-  animation: sq-trazo var(--t) linear forwards;
-  animation-delay: calc(var(--d) + var(--sq-retraso, 0s) + 0.2s);
+  animation: sq-trazo calc(var(--t) * 0.5) linear forwards;
+  animation-delay: calc(var(--d) * 0.5 + var(--sq-retraso, 0s) + 0.1s);
 }
 @keyframes sq-sello-aparece {
   to {
