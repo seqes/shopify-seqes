@@ -1,0 +1,35 @@
+{%- comment -%}
+  Fila de logos de medios de pago bajo las cuotas (Seqes, 2026-12). Configuración del tema →
+  Seqes cuotas sin interés:
+  - "Tarjetas (logos de Shopify)": nombres separados por coma (visa, master, american_express,
+    diners_club, maestro). Vacío = los medios que Shopify tiene activos en la tienda.
+  - "Logo 1..4": imágenes propias para lo que Shopify no trae (Webpay, Mercado Pago, Redcompra).
+  Se apaga con "Mostrar logos de medios de pago".
+  Parámetros: clase (opcional, clase extra del contenedor)
+{%- endcomment -%}
+{%- if settings.sq_medios_mostrar -%}
+  {%- liquid
+    assign tipos_txt = settings.sq_medios_tipos | strip
+    if tipos_txt != blank
+      assign tipos = tipos_txt | replace: ' ', '' | split: ','
+    else
+      assign tipos = shop.enabled_payment_types
+    endif
+  -%}
+  <div class="sq-medios {{ clase }}" aria-label="Medios de pago">
+    {%- for tipo in tipos -%}
+      {%- if tipo != blank -%}
+        <span class="sq-medios__logo">{{ tipo | payment_type_svg_tag: class: 'sq-medios__svg' }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for i in (1..4) -%}
+      {%- assign clave = 'sq_medio_logo_' | append: i -%}
+      {%- assign logo = settings[clave] -%}
+      {%- if logo != blank -%}
+        <span class="sq-medios__logo sq-medios__logo--img">
+          {{- logo | image_url: height: 48 | image_tag: height: 24, alt: logo.alt, loading: 'lazy' -}}
+        </span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

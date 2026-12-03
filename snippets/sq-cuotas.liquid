@@ -31,6 +31,7 @@
   {%- if settings.sq_cuotas_condiciones != blank -%}
     <p class="sq-cuotas__letra">{{ settings.sq_cuotas_condiciones | escape }}</p>
   {%- endif -%}
+  {%- render 'sq-medios-pago' -%}
   <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
 {%- elsif request.design_mode -%}
   {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}

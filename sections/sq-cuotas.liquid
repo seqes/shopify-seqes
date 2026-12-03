@@ -47,12 +47,8 @@
                 <p class="sq-cu-seccion__letra">{{ condiciones | escape }}</p>
               {%- endif -%}
             </div>
-            {%- if section.settings.medios_pago and shop.enabled_payment_types != empty -%}
-              <div class="payment-icons sq-cu-seccion__medios">
-                {%- for type in shop.enabled_payment_types -%}
-                  <figure>{{ type | payment_type_svg_tag: class: 'payment-icons__icon' }}</figure>
-                {%- endfor -%}
-              </div>
+            {%- if section.settings.medios_pago -%}
+              {%- render 'sq-medios-pago', clase: 'sq-cu-seccion__medios' -%}
             {%- endif -%}
           </div>
         {%- else -%}
