@@ -35,7 +35,7 @@
               </span>
               <span class="sq-sello__centro" aria-hidden="true">
                 {%- render 'responsive-image', image: image, sizes: master_width, alt: '' -%}
-                {%- render 'sq-sello-trazo', archivo: sq_archivo -%}
+                {%- render 'sq-sello-trazo', archivo: sq_archivo, src: image, uid: block.id -%}
               </span>
             </span>
           {%- else -%}

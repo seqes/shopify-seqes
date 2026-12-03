@@ -4,27 +4,27 @@
     if (lista.dataset.sqListo) return;
     lista.dataset.sqListo = '1';
     // Íconos sin trazar hasta que la lista aparezca (solo con JS: sin JS se ven completos).
-    lista.classList.add('is-pendiente');
+    lista.classList.add('sq-pendiente');
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entradas) => {
         if (entradas.some((e) => e.isIntersecting)) {
           requestAnimationFrame(() => {
-            lista.classList.add('is-visible');
-            lista.classList.remove('is-pendiente');
+            lista.classList.add('sq-visible');
+            lista.classList.remove('sq-pendiente');
           });
           obs.disconnect();
         }
       }, { threshold: 0.4 });
       obs.observe(lista);
     } else {
-      lista.classList.add('is-visible');
-      lista.classList.remove('is-pendiente');
+      lista.classList.add('sq-visible');
+      lista.classList.remove('sq-pendiente');
     }
     lista.querySelectorAll('.logo-list__logo').forEach((logo) => {
       const girar = () => {
-        logo.classList.remove('is-girando');
+        logo.classList.remove('sq-girando');
         void logo.offsetWidth;
-        logo.classList.add('is-girando');
+        logo.classList.add('sq-girando');
       };
       logo.addEventListener('mouseenter', girar);
       logo.addEventListener('click', girar);

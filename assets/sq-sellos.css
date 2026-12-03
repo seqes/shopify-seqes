@@ -64,8 +64,16 @@
 }
 .sq-sello__anillo img {
   transform-origin: var(--sq-cx) var(--sq-cy);
-  -webkit-mask: radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), transparent 0 99%, #000 100%);
-  mask: radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), transparent 0 99%, #000 100%);
+  /* Dos cortes: adentro (el centro queda fijo) y afuera, justo pasado el borde del anillo, para que el fondo
+     casi blanco de la imagen no se vea girar como un cuadrado tenue. */
+  -webkit-mask:
+    radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), transparent 0 99%, #000 100%),
+    radial-gradient(calc(var(--sq-ro, 49.05%) + 0.7%) calc(var(--sq-ro, 49.05%) + 0.7%) at var(--sq-cx) var(--sq-cy), #000 0 99%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), transparent 0 99%, #000 100%) intersect,
+    radial-gradient(calc(var(--sq-ro, 49.05%) + 0.7%) calc(var(--sq-ro, 49.05%) + 0.7%) at var(--sq-cx) var(--sq-cy), #000 0 99%, transparent 100%);
+  mask-composite: intersect;
 }
 .sq-sello__centro img {
   -webkit-mask: radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), #000 0 101%, transparent 102%);
@@ -97,27 +105,28 @@
     transform: rotate(360deg);
   }
 }
-.sq-sellos.is-visible .sq-sello__anillo img {
+.sq-sellos.sq-visible .sq-sello__anillo img {
   animation: sq-sello-vuelta 1.6s cubic-bezier(0.45, 0.05, 0.3, 1) both;
 }
-.sq-sellos.is-visible > :nth-child(2) .sq-sello__anillo img {
+.sq-sellos.sq-visible > :nth-child(2) .sq-sello__anillo img {
   animation-delay: 0.15s;
 }
-.sq-sellos.is-visible > :nth-child(3) .sq-sello__anillo img {
+.sq-sellos.sq-visible > :nth-child(3) .sq-sello__anillo img {
   animation-delay: 0.3s;
 }
-.sq-sellos.is-visible > :nth-child(4) .sq-sello__anillo img {
+.sq-sellos.sq-visible > :nth-child(4) .sq-sello__anillo img {
   animation-delay: 0.45s;
 }
-.sq-sellos.is-visible > :nth-child(5) .sq-sello__anillo img {
+.sq-sellos.sq-visible > :nth-child(5) .sq-sello__anillo img {
   animation-delay: 0.6s;
 }
-.sq-sellos .is-girando .sq-sello__anillo img {
+.sq-sellos .sq-girando .sq-sello__anillo img {
   animation: sq-sello-otra 1.2s cubic-bezier(0.45, 0.05, 0.3, 1) both !important;
 }
 
 /* El ícono del centro se dibuja: una línea recorre el trazo (sacado de la misma imagen, snippet
-   sq-sello-trazo) y al terminar aparece la imagen original encima. Largos en unidades del dibujo (Safari ok). */
+   sq-sello-trazo) pintada con la misma imagen como textura, así que lo que aparece son los píxeles originales;
+   al terminar, la imagen completa aparece encima. Largos en unidades del dibujo (Safari ok). */
 .sq-sello__trazo {
   position: absolute;
   inset: 0;
@@ -148,20 +157,21 @@
   }
 }
 /* Solo si hay trazo para esa imagen: la imagen del centro espera a que termine el dibujo. */
-.sq-sellos.is-pendiente .sq-sello__centro:has(.sq-sello__trazo) img,
-.sq-sellos.is-visible .sq-sello__centro:has(.sq-sello__trazo) img {
+.sq-sellos.sq-pendiente .sq-sello__centro:has(.sq-sello__trazo) img,
+.sq-sellos.sq-visible .sq-sello__centro:has(.sq-sello__trazo) img {
   opacity: 0;
 }
-.sq-sellos.is-visible .sq-sello__centro:has(.sq-sello__trazo) img {
+.sq-sellos.sq-visible .sq-sello__centro:has(.sq-sello__trazo) img {
   animation: sq-sello-aparece 0.5s ease forwards;
   animation-delay: calc(2.2s + var(--sq-retraso, 0s));
 }
-.sq-sellos.is-visible .sq-sello__trazo {
+.sq-sellos.sq-visible .sq-sello__trazo {
   opacity: 1;
-  animation: sq-sello-se-va 0.5s ease forwards;
-  animation-delay: calc(2.2s + var(--sq-retraso, 0s) + 0.3s);
+  /* Se quita recién cuando la imagen ya está entera (son los mismos píxeles: no se nota el cambio). */
+  animation: sq-sello-se-va 0.2s ease forwards;
+  animation-delay: calc(2.7s + var(--sq-retraso, 0s));
 }
-.sq-sellos.is-visible .sq-sello__trazo path {
+.sq-sellos.sq-visible .sq-sello__trazo path {
   stroke-dasharray: var(--l);
   stroke-dashoffset: var(--l);
   animation: sq-trazo var(--t) linear forwards;
