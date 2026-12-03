@@ -440,7 +440,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_sulfatos.webp",
-            "sq_sello": "sulfatos",
             "image_alt": "Sello Libre de sulfatos",
             "link": ""
           }
@@ -449,7 +448,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_siliconas.webp",
-            "sq_sello": "siliconas",
             "image_alt": "Sello Libre de siliconas",
             "link": ""
           }
@@ -458,7 +456,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_parabenos.webp",
-            "sq_sello": "parabenos",
             "image_alt": "Sello Libre de parabenos",
             "link": ""
           }
@@ -467,7 +464,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
-            "sq_sello": "disruptores",
             "image_alt": "Sello Libre de disruptores hormonales",
             "link": ""
           }
@@ -892,7 +888,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
-            "sq_sello": "disruptores",
             "image_alt": "Sello Libre de disruptores hormonales",
             "link": ""
           }
@@ -901,7 +896,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_indice_origen_natural.webp",
-            "sq_sello": "origen",
             "image_alt": "Sello Índice de origen natural de más de 95 % según ISO 16128",
             "link": ""
           }
@@ -910,7 +904,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
-            "sq_sello": "crueldad",
             "image_alt": "Sello Libre de crueldad animal",
             "link": ""
           }
@@ -919,7 +912,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_hecho_en_chile.webp",
-            "sq_sello": "chile",
             "image_alt": "Sello Hecho en Chile",
             "link": ""
           }

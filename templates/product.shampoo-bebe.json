@@ -401,7 +401,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_sulfatos.webp",
-            "sq_sello": "sulfatos",
             "link": ""
           }
         },
@@ -409,7 +408,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_siliconas.webp",
-            "sq_sello": "siliconas",
             "link": ""
           }
         },
@@ -417,7 +415,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_parabenos.webp",
-            "sq_sello": "parabenos",
             "link": ""
           }
         },
@@ -425,7 +422,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
-            "sq_sello": "disruptores",
             "link": ""
           }
         }
@@ -808,7 +804,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
-            "sq_sello": "disruptores",
             "link": ""
           }
         },
@@ -816,7 +811,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_indice_origen_natural.webp",
-            "sq_sello": "origen",
             "link": ""
           }
         },
@@ -824,7 +818,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
-            "sq_sello": "crueldad",
             "link": ""
           }
         },
@@ -832,7 +825,6 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_hecho_en_chile.webp",
-            "sq_sello": "chile",
             "link": ""
           }
         }
