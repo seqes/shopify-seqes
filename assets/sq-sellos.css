@@ -190,3 +190,10 @@
     display: none;
   }
 }
+
+/* Respaldo: si la sección no entrega el número de columnas, igual van 4 sellos por fila en el computador. */
+@media only screen and (min-width: 768px) {
+  .logo-list__inner.sq-sellos {
+    grid-template-columns: repeat(var(--logo-columns, 4), minmax(100px, 200px));
+  }
+}
