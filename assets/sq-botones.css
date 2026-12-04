@@ -1,10 +1,11 @@
 /* Botones de compra Seqes (2026-12-04): "Agregar al carrito" (ficha y barra fija), "Pagar" y "Ver carrito" del carrito lateral.
-   Fondo verde Seqes y letra blanca; al pasar el mouse se llenan de azul petróleo. Paleta: vault/company/raw/seqes/identidad-visual.md */
+   Fondo verde Seqes y letra blanca; al pasar el mouse toman el tono de la cinta de las ofertas (verde suave, letra petróleo). Paleta: vault/company/raw/seqes/identidad-visual.md */
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]),
 .cart-drawer .checkout-button.button,
 .cart-drawer .view-cart-button {
   --sq-verde: var(--outline-button-label, #6dc6ae);
   --sq-petroleo: #0a363c;
+  --sq-cinta: #c1e4d7;
   background: var(--sq-verde);
   border: 1px solid var(--sq-verde);
   color: #fff;
@@ -12,7 +13,7 @@
 
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):before,
 .cart-drawer .checkout-button.button:before {
-  background: var(--sq-petroleo);
+  background: var(--sq-cinta);
 }
 
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus,
@@ -20,12 +21,18 @@
   color: #fff;
 }
 
+.single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus-visible,
+.cart-drawer .checkout-button.button:focus-visible,
+.cart-drawer .view-cart-button:focus-visible {
+  color: var(--sq-petroleo);
+}
+
 @media screen and (hover: hover) {
   .single-add-to-cart-button.button:not(.sold-out):not([disabled]):hover,
   .cart-drawer .checkout-button.button:hover {
     background: var(--sq-verde);
-    border-color: var(--sq-petroleo);
-    color: #fff;
+    border-color: var(--sq-verde);
+    color: var(--sq-petroleo);
   }
 }
 
@@ -68,7 +75,7 @@
   width: 125%;
   height: 100%;
   z-index: -1;
-  background: var(--sq-petroleo);
+  background: var(--sq-cinta);
   border-radius: var(--button-border-radius, 0px);
   transform-origin: bottom left;
   transform: rotate3d(0, 0, 1, 6deg) translate3d(-1.2em, 110%, 0);
@@ -77,8 +84,8 @@
 
 @media screen and (hover: hover) {
   .cart-drawer .view-cart-button:hover {
-    border-color: var(--sq-petroleo);
-    color: #fff;
+    border-color: var(--sq-verde);
+    color: var(--sq-petroleo);
   }
 
   .cart-drawer .view-cart-button:hover:before {
