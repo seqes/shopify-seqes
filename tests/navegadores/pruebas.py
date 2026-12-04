@@ -287,10 +287,21 @@ class Prueba:
         self.chequear("codigos_2_unidades", e["unidades"] == 2 and e["codigos"] == esperado(2)
                       and e["total"] == info["totales"].get("2"), e)
         self.ir("/cart")
-        for n in (3, 1):
+        # 4 a 6 (Rai, 2026-12-04): un código por cantidad para que la 3ª en adelante salga al 25 %; el total debe
+        # calzar con 1ª lista + 2ª -20 % + resto -25 % (±2 pesos por el redondeo por unidad de Shopify). Con 7 queda
+        # el código de 6 y solo se revisa el código.
+        precio = info["totales"].get("1") or 0
+        for n in (3, 4, 5, 6, 7, 1):
             self.cantidad_en_carrito(n)
             e = self.estado_carrito()
-            total_ok = e["total"] == info["totales"].get(str(n))
+            if str(n) in info["totales"]:
+                total_ok = e["total"] == info["totales"].get(str(n))
+            elif n <= 6:
+                regla = precio * n - precio * (0.20 + 0.25 * (n - 2))
+                total_ok = abs(e["total"] - regla) <= 2
+                e["total_regla"] = round(regla)
+            else:
+                total_ok = True
             self.chequear(f"codigos_carrito_{n}", e["unidades"] == n and e["codigos"] == esperado(n) and total_ok, e)
         self.foto(self.pag, "carrito_codigos")
         self.vaciar()

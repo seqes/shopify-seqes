@@ -329,7 +329,7 @@
   {%- comment -%}
     Más de 3 unidades (Rai, 2026-12-04): Shopify cobra un % parejo, así que "3ª en adelante al 25 %" necesita un
     código por cantidad (n4_descuento..n6_descuento: 4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No tienen tarjeta: solo
-    entran al mapa para que el carrito ponga el código según las unidades. Con más de 6 queda el de 6.
+    entran al mapa para que el carrito ponga el código según las unidades. Con más de 6 queda el de 6 (el carrito toma el mayor mínimo cumplido).
   {%- endcomment -%}
   {%- for n in (4..6) -%}
     {%- liquid
