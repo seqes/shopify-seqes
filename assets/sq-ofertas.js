@@ -644,6 +644,12 @@
       if (v) atributos['_' + k] = v;
       datos.delete('properties[' + k + ']');
     });
+    /* Los 4 atributos (también el ID de sesión de GA4) desde sq-attribution, con el consentimiento de ahora. */
+    if (typeof window.sqAtributosCarro === 'function') {
+      try {
+        atributos = window.sqAtributosCarro() || {};
+      } catch (e) {}
+    }
     fetch(R.add, { method: 'POST', body: datos, headers: { Accept: 'application/json' } })
       .then(function (r) {
         return r.json().then(function (d) {
