@@ -36,7 +36,7 @@ from playwright.sync_api import sync_playwright
 TIENDA = "https://seqes.cl"
 CREMA = "/products/crema-corporal"
 SHAMPOO = "/products/jabon-y-shampoo-para-bebe-hidratante"
-PRUEBAS = ["home", "crema", "shampoo", "carrito", "formato"]
+PRUEBAS = ["home", "crema", "shampoo", "carrito", "codigos", "formato"]
 PAUSA_MS = 10000  # entre paginas, para no gatillar el freno de robots de Shopify (429)
 PAUSA_PERFIL_S = 60  # entre perfiles
 # Chrome sin ventana se anuncia como "HeadlessChrome", y eso ayuda a que Shopify lo frene: se usa el nombre normal.
@@ -233,6 +233,55 @@ class Prueba:
         self.pag.wait_for_timeout(2500)
         c = self.carrito()
         self.chequear("carrito_guardian_saca_complemento", len(c) == 0, c)
+        self.vaciar()
+
+    def estado_carrito(self):
+        return self.pag.evaluate("() => fetch('/cart.js').then(r => r.json()).then(c => ({"
+                                 "codigos: (c.discount_codes || []).filter(d => d.applicable).map(d => d.code.toUpperCase()),"
+                                 "unidades: c.items.filter(i => !(i.properties || {})._sq_bundle && !(i.properties || {})._sq_regalo)"
+                                 ".reduce((s, i) => s + i.quantity, 0), total: c.total_price / 100}))")
+
+    def cantidad_en_carrito(self, n):
+        """Cambia la cantidad de la crema como el cliente: la caja de cantidad de la página del carrito."""
+        caja = self.pag.locator("#Cart input[type=number]:visible").first  # el carrito trae una para PC y otra para celular
+        caja.scroll_into_view_if_needed()
+        caja.fill(str(n))
+        caja.dispatch_event("change")
+        self.pag.wait_for_timeout(6000)  # debounce del tema + change.js + guardián + update.js
+
+    def codigos(self):
+        """Niveles vinculados a códigos (Rai, 2026-12-03): con 2 unidades va el código de 2; al subir a 3 en el
+        carrito se cambia solo al de 3; al bajar a 1 no queda ninguno. Los totales salen de la ficha."""
+        self.ir(CREMA)
+        self.vaciar()
+        self.ir(CREMA)
+        info = self.pag.evaluate("""() => { const of = document.querySelector('sq-ofertas');
+          const m = of && of.querySelector('[data-sq-codigos]');
+          const tot = {}; of.querySelectorAll('input[type=radio]').forEach(r => tot[r.value] = +r.dataset.total);
+          const badge = {}; of.querySelectorAll('.sq-of__opt').forEach(o => { const r = o.querySelector('input');
+            const b = o.querySelector('.sq-of__badge'); badge[r.value] = b ? b.textContent.trim() : null; });
+          return {mapa: m ? m.dataset.sqCodigos : '', totales: tot, textos: badge}; }""")
+        self.res["codigos_ficha"] = info
+        niveles = {int(p.split(":")[0]): p.split(":", 1)[1].upper() for p in info["mapa"].split(",") if ":" in p}
+        self.chequear("codigos_vinculados", len(niveles) >= 1, info)
+        if not niveles:
+            return
+
+        def esperado(u):
+            ok = [m for m in niveles if u >= m]
+            return [niveles[max(ok)]] if ok else []
+
+        self.agregar(2, False)
+        e = self.estado_carrito()
+        self.chequear("codigos_2_unidades", e["unidades"] == 2 and e["codigos"] == esperado(2)
+                      and e["total"] == info["totales"].get("2"), e)
+        self.ir("/cart")
+        for n in (3, 1):
+            self.cantidad_en_carrito(n)
+            e = self.estado_carrito()
+            total_ok = e["total"] == info["totales"].get(str(n))
+            self.chequear(f"codigos_carrito_{n}", e["unidades"] == n and e["codigos"] == esperado(n) and total_ok, e)
+        self.foto(self.pag, "carrito_codigos")
         self.vaciar()
 
     def formato(self):

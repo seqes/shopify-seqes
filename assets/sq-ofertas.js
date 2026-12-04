@@ -81,8 +81,16 @@
   function actualizarCuotas(total) {
     document.querySelectorAll('[data-sq-cuotas]').forEach(function (el) {
       var n = parseInt(el.getAttribute('data-sq-cuotas'), 10);
+      var minimo = parseInt(el.getAttribute('data-sq-cuotas-minimo') || '0', 10);
       var span = el.querySelector('[data-sq-cuota]');
       if (n > 1 && span) span.textContent = fmt(Math.ceil(total / n));
+      /* Bajo la compra mínima de las cuotas: "en compras desde $X" en vez del monto de la cuota. */
+      var con = el.querySelector('[data-sq-cuotas-con]');
+      var sin = el.querySelector('[data-sq-cuotas-sin]');
+      if (con && sin) {
+        con.hidden = total < minimo;
+        sin.hidden = total >= minimo;
+      }
     });
   }
 

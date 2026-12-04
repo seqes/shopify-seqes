@@ -452,3 +452,8 @@
   margin: 6px 0 0 18px;
   padding: 0;
 }
+
+/* Línea de cuotas con y sin compra mínima: la que no corresponde queda oculta. */
+.sq-cuotas [hidden] {
+  display: none !important;
+}

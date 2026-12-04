@@ -1,31 +1,45 @@
 {%- comment -%}
   Línea "Paga en N cuotas sin interés de $X con <proveedor>". Seqes, 2026-12.
-  N, proveedor y condiciones vienen de la configuración del tema (Seqes cuotas sin interés): un solo
-  número para toda la tienda. Con N = 0 no se muestra: es una promesa comercial y tiene que ser real
+  N, proveedor, compra mínima y condiciones vienen de la configuración del tema (Seqes cuotas sin interés): un
+  solo número para toda la tienda. Con N = 0 no se muestra: es una promesa comercial y tiene que ser real
   en el medio de pago. En el editor queda un aviso para poder ubicar el bloque desde ya.
   Si en la página hay un selector de ofertas (sq-ofertas), la cuota se actualiza con el total elegido.
+  Compra mínima (Rai, 2026-12-03: Mercado Pago da 3 cuotas desde $40.000): bajo el mínimo no se muestra el
+  monto de la cuota sino "en compras desde $X"; el selector de ofertas cambia entre las dos líneas.
 
   Parámetros: precio (en pesos, entero; vacío = sin monto), uid
 {%- endcomment -%}
 {%- liquid
   assign n_cuotas = settings.sq_cuotas_n | default: 0 | plus: 0
   assign proveedor = settings.sq_cuotas_proveedor
+  assign minimo = settings.sq_cuotas_minimo | default: 0 | plus: 0
   assign precio = precio | default: 0 | plus: 0
 -%}
 {%- if n_cuotas > 1 -%}
   {%- assign cuota = precio | plus: n_cuotas | minus: 1 | divided_by: n_cuotas -%}
+  {%- liquid
+    assign con_monto = false
+    if precio > 0 and precio >= minimo
+      assign con_monto = true
+    endif
+  -%}
   {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
-  <p class="sq-cuotas" data-sq-cuotas="{{ n_cuotas }}" id="sq-cuotas-{{ uid }}">
+  <p class="sq-cuotas" data-sq-cuotas="{{ n_cuotas }}" data-sq-cuotas-minimo="{{ minimo }}" id="sq-cuotas-{{ uid }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/>
     </svg>
-    <span>
+    <span data-sq-cuotas-con {% unless con_monto %}hidden{% endunless %}>
       Paga en
       <b>
         {{- n_cuotas }} cuotas sin interés
         {%- if precio > 0 %} de <span data-sq-cuota>{{ cuota | times: 100 | money }}</span>{% endif -%}
       </b>
       {%- if proveedor != blank %} con {{ proveedor | escape }}{% endif -%}
+    </span>
+    <span data-sq-cuotas-sin {% if con_monto %}hidden{% endif %}>
+      <b>{{ n_cuotas }} cuotas sin interés</b>
+      {%- if proveedor != blank %} con {{ proveedor | escape }}{% endif -%}
+      {%- if minimo > 0 %} en compras desde {{ minimo | times: 100 | money }}{% endif -%}
     </span>
   </p>
   {%- if settings.sq_cuotas_condiciones != blank -%}

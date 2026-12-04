@@ -1118,10 +1118,17 @@
         "default": "Mercado Pago"
       },
       {
+        "type": "number",
+        "id": "sq_cuotas_minimo",
+        "label": "Compra mínima para las cuotas (pesos)",
+        "info": "La misma que en el medio de pago. Bajo este monto se lee 'en compras desde $X' en vez del valor de la cuota. 0 = sin mínimo.",
+        "default": 0
+      },
+      {
         "type": "text",
         "id": "sq_cuotas_condiciones",
         "label": "Condiciones (letra chica)",
-        "info": "Por ejemplo: Desde $20.000, con tarjetas de crédito seleccionadas. Vacío = no se muestra."
+        "info": "Por ejemplo: con tarjetas de crédito seleccionadas. Vacío = no se muestra."
       }
     ]
   }

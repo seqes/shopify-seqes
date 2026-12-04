@@ -8,6 +8,7 @@
   assign n_cuotas = settings.sq_cuotas_n | default: 0 | plus: 0
   assign proveedor = settings.sq_cuotas_proveedor
   assign condiciones = settings.sq_cuotas_condiciones
+  assign minimo = settings.sq_cuotas_minimo | default: 0 | plus: 0
 -%}
 {%- if n_cuotas > 1 or request.design_mode -%}
   {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
@@ -38,6 +39,7 @@
                 {%- else -%}
                   Paga en {{ n_cuotas }} cuotas sin interés
                   {%- if proveedor != blank %} con {{ proveedor | escape }}{% endif -%}
+                  {%- if minimo > 0 %} en compras desde {{ minimo | times: 100 | money }}{% endif -%}
                 {%- endif -%}
               </p>
               {%- if section.settings.texto != blank -%}
