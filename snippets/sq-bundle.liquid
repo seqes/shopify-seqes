@@ -3,9 +3,10 @@
   con % de descuento ("Lleva también el champú con 10 % dcto."). El cliente marca la casilla y, al agregar
   el producto principal, el complemento entra al carrito con la propiedad privada _sq_bundle.
 
-  El descuento real lo pone Shopify con un "Compra X, lleva Y" (compra el principal, lleva el complemento con %):
-  automático, o como código (cfg.codigo, Rai 2026-12-04), que el carrito pone solo mientras el complemento esté
-  en el carrito. El código debe combinarse con "Descuentos en productos" para convivir con el de cantidad.
+  El descuento real lo pone un código simple (cfg.codigo, Rai 2026-12-04): % solo sobre el complemento,
+  combinable con "Descuentos en productos". El carrito lo pone mientras el complemento esté junto al principal.
+  No sirve un "Compra X, lleva Y": fuera de Plus, lo que entra en él no lleva otro descuento de producto, y
+  el cliente se quedaría solo con uno (el de cantidad o el del complemento).
   El % de aquí es para mostrar y debe coincidir.
 
   Parámetros:
