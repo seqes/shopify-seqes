@@ -436,3 +436,19 @@
 
 /* Descuento del "lleva también": cinta adhesiva en la esquina de arriba a la derecha. */
 /* La cinta del complemento usa el mismo estilo que la del selector (más arriba). */
+
+/* Aviso que solo se ve en el editor de temas: descuento vinculado que no sirve. */
+.sq-of__aviso {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #c0392b;
+  border-radius: 6px;
+  background: #fdecea;
+  color: #7b1d14;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sq-of__aviso ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}

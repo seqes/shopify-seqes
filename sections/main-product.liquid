@@ -2083,7 +2083,7 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "Los % son solo para mostrar: el descuento lo cobra Shopify con los descuentos automáticos. Si cambias un %, cambia también el descuento (platform/shopify/analisis/2026-12-02/ofertas-por-cantidad.md)."
+          "content": "Con 'Descuento vinculado' el precio sale del descuento de Shopify (lo sincroniza el AIOS cada hora). Sin vínculo, los % son solo para mostrar: si cambias un %, cambia también el descuento. (platform/shopify/analisis/2026-12-02/ofertas-por-cantidad.md)"
         },
         {
           "type": "select",
@@ -2136,6 +2136,19 @@
           "default": 20,
           "info": "Se muestra como '2ª al X %'. Shopify cobra la mitad parejo sobre las 2 (20 % → descuento automático de 10 % con mínimo 2 unidades)."
         },
+        {
+          "type": "text",
+          "id": "n2_descuento",
+          "label": "Descuento vinculado (2 unidades)",
+          "info": "Código o nombre del descuento de Shopify (ej. PRUEBA2X u Oferta 2 cremas). Si se llena, el precio sale del descuento (% o monto fijo) y el % de arriba no se usa. Si es un código, el carrito lo pone y lo cambia solo según las unidades."
+        },
+        {
+          "type": "text",
+          "id": "n2_texto_desc",
+          "label": "Texto del descuento (2 unidades)",
+          "default": "{unidad} dcto. en la 2ª",
+          "info": "Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin texto."
+        },
         { "type": "inline_richtext", "id": "n2_beneficio", "label": "Beneficio" },
         { "type": "image_picker", "id": "n2_imagen", "label": "Foto" },
         { "type": "header", "content": "3 unidades" },
@@ -2149,6 +2162,19 @@
           "unit": "%",
           "default": 25,
           "info": "Se muestra como '3ª al Y %'. Shopify cobra (2ª + 3ª) / 3 parejo sobre las 3 (20 + 25 → descuento automático de 15 % con mínimo 3 unidades)."
+        },
+        {
+          "type": "text",
+          "id": "n3_descuento",
+          "label": "Descuento vinculado (3 unidades)",
+          "info": "Código o nombre del descuento de Shopify (ej. PRUEBA3X u Oferta 3 cremas). Si se llena, el precio sale del descuento (% o monto fijo) y el % de arriba no se usa. Si es un código, el carrito lo pone y lo cambia solo según las unidades."
+        },
+        {
+          "type": "text",
+          "id": "n3_texto_desc",
+          "label": "Texto del descuento (3 unidades)",
+          "default": "{unidad} dcto. en la 3ª",
+          "info": "Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin texto."
         },
         { "type": "inline_richtext", "id": "n3_beneficio", "label": "Beneficio (texto libre)" },
         { "type": "image_picker", "id": "n3_imagen", "label": "Foto" },

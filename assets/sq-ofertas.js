@@ -11,8 +11,11 @@
   2. Guardián del carrito (en todas las páginas): si las unidades del producto bajan del mínimo, saca
      el regalo, para que no quede cobrado a precio completo.
 
-  El descuento real lo pone Shopify (descuentos automáticos nativos). Este archivo no calcula precios
-  de cobro: solo elige la cantidad y muestra.
+  3. Códigos por cantidad: si los niveles están vinculados a códigos de descuento (no automáticos), el
+     carrito pone y cambia el código según las unidades (ver ajustarCodigos).
+
+  El descuento real lo pone Shopify (descuentos automáticos o el código del nivel). Este archivo no calcula
+  precios de cobro: solo elige la cantidad, muestra y elige qué código va.
 */
 (function () {
   if (window.SqOfertas) return;
@@ -42,6 +45,7 @@
     return {
       add: (r.cart_add_url || root + 'cart/add') + '.js',
       change: (r.cart_change_url || root + 'cart/change') + '.js',
+      update: (r.cart_update_url || root + 'cart/update') + '.js',
       cart: root + 'cart.js',
       cartUrl: r.cart_url || root + 'cart',
     };
@@ -80,6 +84,108 @@
       var span = el.querySelector('[data-sq-cuota]');
       if (n > 1 && span) span.textContent = fmt(Math.ceil(total / n));
     });
+  }
+
+  /* Descuento total de un nivel (en pesos), igual que el Liquid de sq-ofertas-cantidad:
+     - porcentaje (vinculado): bp = puntos base; Shopify descuenta por unidad y redondea hacia abajo.
+     - monto (vinculado): fijo por unidad (data-cada) o una vez sobre el total.
+     - manual: suma = % de la 2ª (y 3ª) unidad, cobrado parejo: suma / n por unidad.
+     - ninguno: vínculo inválido, sin descuento. */
+  function descuentoNivel(r, precio, n) {
+    var tipo = r.getAttribute('data-tipo') || 'manual';
+    if (tipo === 'porcentaje') {
+      return Math.floor((precio * parseInt(r.getAttribute('data-bp') || '0', 10)) / 10000) * n;
+    }
+    if (tipo === 'monto') {
+      var monto = parseInt(r.getAttribute('data-monto') || '0', 10);
+      if (r.getAttribute('data-cada') === 'true') return Math.min(monto, precio) * n;
+      return Math.min(monto, precio * n);
+    }
+    if (tipo === 'ninguno') return 0;
+    var suma = parseInt(r.getAttribute('data-suma') || '0', 10);
+    return Math.floor((precio * suma) / (n * 100)) * n;
+  }
+
+  /* Códigos por cantidad (Rai, 2026-12-03). Un código de descuento no cambia solo: con PRUEBA2X puesto, subir
+     a 3 unidades lo deja (sigue cumpliendo "2 o más") y no pone PRUEBA3X. Si los niveles están vinculados a
+     códigos, el carrito guarda el mapa en el atributo privado _sq_codigos ({producto: "2:CODIGO,3:CODIGO"}) y
+     después de cada cambio deja puesto el código del nivel más alto que se cumple. Solo toca los códigos de ese
+     mapa: un código que escribió el cliente (newsletter, influencer) se mantiene. */
+  var ATTR_CODIGOS = '_sq_codigos';
+
+  function leerMapa(cart) {
+    try {
+      var m = JSON.parse((cart.attributes || {})[ATTR_CODIGOS] || '{}');
+      return m && typeof m === 'object' ? m : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function niveles(texto) {
+    return String(texto || '')
+      .split(',')
+      .map(function (p) {
+        var i = p.indexOf(':');
+        return i > 0 ? { min: parseInt(p.slice(0, i), 10), code: p.slice(i + 1).trim() } : null;
+      })
+      .filter(function (x) {
+        return x && x.min > 0 && x.code;
+      });
+  }
+
+  /* Devuelve la promesa del carrito nuevo si hubo que cambiar algo; si no, false.
+     extra = {productoId: "2:COD,3:COD"} del bloque que acaba de agregar (se guarda en el mapa). */
+  function ajustarCodigos(cart, extra) {
+    var mapa = leerMapa(cart);
+    var mapaCambia = false;
+    Object.keys(extra || {}).forEach(function (k) {
+      if (mapa[k] !== extra[k]) {
+        mapa[k] = extra[k];
+        mapaCambia = true;
+      }
+    });
+    var ids = Object.keys(mapa);
+    if (!ids.length) return Promise.resolve(false);
+    var unidades = {};
+    cart.items.forEach(function (it) {
+      var p = it.properties || {};
+      if (p[PROP_REGALO] || p._sq_bundle) return;
+      unidades[it.product_id] = (unidades[it.product_id] || 0) + it.quantity;
+    });
+    var gestionados = {};
+    var deseados = [];
+    ids.forEach(function (id) {
+      var mejor = null;
+      niveles(mapa[id]).forEach(function (nv) {
+        gestionados[nv.code.toUpperCase()] = true;
+        if ((unidades[id] || 0) >= nv.min && (!mejor || nv.min > mejor.min)) mejor = nv;
+      });
+      if (mejor) deseados.push(mejor.code);
+    });
+    var actuales = (cart.discount_codes || []).map(function (d) {
+      return d.code;
+    });
+    var nuevos = actuales
+      .filter(function (c) {
+        return !gestionados[String(c).toUpperCase()];
+      })
+      .concat(deseados);
+    var norm = function (l) {
+      return l
+        .map(function (c) {
+          return String(c).toUpperCase();
+        })
+        .sort()
+        .join(',');
+    };
+    if (norm(nuevos) === norm(actuales) && !mapaCambia) return Promise.resolve(false);
+    var body = { discount: nuevos.join(',') };
+    if (mapaCambia) {
+      body.attributes = {};
+      body.attributes[ATTR_CODIGOS] = JSON.stringify(mapa);
+    }
+    return json(rutas().update, body);
   }
 
   /* Agrega el regalo si el carrito tiene al menos `desde` unidades del producto y aún no lo tiene. */
@@ -147,9 +253,12 @@
             return pr.then(function () {
               return json(R.change, c);
             });
-          }, Promise.resolve())
-          .then(function () {
-            return cambios.length > 0;
+          }, Promise.resolve(cart))
+          .then(function (ultimo) {
+            /* change.js devuelve el carrito: con él se ajustan los códigos sin otra lectura. */
+            return ajustarCodigos(ultimo, null).then(function (codigos) {
+              return cambios.length > 0 || !!codigos;
+            });
           });
       })
       .catch(function () {
@@ -189,6 +298,7 @@
               /* Siempre que haya regalo: asegurarRegalo mira el carrito, así que también entra si el
                  cliente llega a 3 en varias veces (2 y después 1). */
               self.pendienteRegalo = !!self.dataset.regalo;
+              self.pendienteCodigos = !!self.mapaCodigos();
             }
           },
           true
@@ -210,12 +320,21 @@
           self.recalcular(Math.floor(v.price / 100), Math.floor((v.compare_at_price || 0) / 100));
         });
         document.addEventListener('cart:item-added', function () {
-          if (!self.pendienteRegalo) return;
+          if (!self.pendienteRegalo && !self.pendienteCodigos) return;
+          var conRegalo = self.pendienteRegalo;
           self.pendienteRegalo = false;
+          self.pendienteCodigos = false;
           enCola(function () {
-            return asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde(), self.dataset.regaloEtiqueta);
-          }).then(function (agregado) {
-            if (agregado) refrescarCarrito();
+            var paso = conRegalo
+              ? asegurarRegalo(self.dataset.regalo, self.dataset.producto, self.desde(), self.dataset.regaloEtiqueta)
+              : Promise.resolve(false);
+            return paso.then(function (agregado) {
+              return self.ponerCodigos().then(function (codigos) {
+                return agregado || codigos;
+              });
+            });
+          }).then(function (cambio) {
+            if (cambio) refrescarCarrito();
           });
         });
       }
@@ -229,6 +348,30 @@
 
     desde() {
       return parseInt(this.dataset.regaloDesde || '3', 10);
+    }
+
+    /* "2:PRUEBA2X,3:PRUEBA3X" si los niveles están vinculados a códigos (lo escribe el Liquid); si no, ''. */
+    mapaCodigos() {
+      var el = this.querySelector('[data-sq-codigos]');
+      return el ? el.getAttribute('data-sq-codigos').replace(/,+$/, '') : '';
+    }
+
+    /* Guarda el mapa en el carrito y deja puesto el código que corresponde a las unidades. */
+    ponerCodigos() {
+      var mapa = this.mapaCodigos();
+      if (!mapa) return Promise.resolve(false);
+      var extra = {};
+      extra[this.dataset.producto] = mapa;
+      return json(rutas().cart)
+        .then(function (cart) {
+          return ajustarCodigos(cart, extra);
+        })
+        .then(function (r) {
+          return !!r;
+        })
+        .catch(function () {
+          return false;
+        });
     }
 
     seleccionado() {
@@ -265,12 +408,10 @@
     recalcular(precio, lista) {
       this.querySelectorAll('input[type="radio"]').forEach(function (r) {
         var n = parseInt(r.value, 10);
-        /* suma = % de la 2ª (y 3ª) unidad; Shopify lo cobra parejo: suma / n por unidad. */
-        var suma = parseInt(r.getAttribute('data-suma') || '0', 10);
         /* Extra del nivel 3: su precio no cambia con la variante de la crema. */
         var extra = parseInt(r.getAttribute('data-extra') || '0', 10);
         var extraLista = parseInt(r.getAttribute('data-extra-lista') || '0', 10);
-        var total = (precio - Math.floor((precio * suma) / (n * 100))) * n + extra;
+        var total = precio * n - descuentoNivel(r, precio, n) + extra;
         var sinDesc = precio * n + extraLista;
         var ahorro = sinDesc - total;
         var tachado = n === 1 && lista > precio ? lista : ahorro > 0 ? sinDesc : 0;
@@ -328,6 +469,9 @@
             self.desde(),
             self.dataset.regaloEtiqueta
           ).catch(function () {});
+        })
+        .then(function () {
+          return self.ponerCodigos();
         })
         .then(function () {
           window.location.href = R.cartUrl;

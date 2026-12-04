@@ -28,6 +28,16 @@
   (20 + 25 → 15 %). Los descuentos automáticos se crean con esos % parejos (mínimo 2 y mínimo 3 unidades).
 
   Precio: Shopify descuenta el % parejo por unidad y redondea hacia abajo al peso; aquí se calcula igual.
+
+  Descuento vinculado (Rai, 2026-12-03): n2_descuento / n3_descuento = código o nombre de un descuento de
+  Shopify. Sus datos (tipo, %, monto, mínimo, productos, fechas) los deja platform/shopify/admin/descuentos_sync.py
+  (AIOS) en el metacampo de la tienda seqes.descuentos (JSON, clave en mayúsculas). Con vínculo mandan los datos
+  del descuento y no n2_pct/n3_pct ni los metacampos del producto. Si el vínculo no es válido (no existe, no está
+  activo, venció, no cubre el producto o pide más unidades) no se anuncia descuento en ese nivel y en el editor
+  sale un aviso. Si el vínculo es un código (no automático), el carrito lo cambia solo según las unidades.
+  Texto del descuento (n2_texto_desc / n3_texto_desc), con marcadores: {unidad} = lo que se ahorra en esa unidad
+  frente al nivel anterior (% si el descuento es %, monto si es monto fijo), {descuento} = el valor del descuento
+  tal cual, {ahorro} = ahorro total del nivel.
 {%- endcomment -%}
 {%- liquid
   assign mf = product.metafields.seqes
@@ -66,6 +76,11 @@
     assign extra_cobro = extra_lista | minus: extra_desc
   endif
   assign extra_etiqueta = cfg.regalo_etiqueta | default: 'Por llevar 3 unidades'
+  assign sq_descs = shop.metafields.seqes.descuentos.value
+  assign ahora_s = 'now' | date: '%s' | plus: 0
+  assign sq_codigos = ''
+  assign sq_avisos = ''
+  assign prev_desc = 0
 -%}
 {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
 <sq-ofertas
@@ -115,13 +130,83 @@
           assign con_extra = true
         endif
         assign desc_unidad = precio | times: suma | divided_by: divisor
-        assign total = precio | minus: desc_unidad | times: n
+        assign desc_total = desc_unidad | times: n
+        assign tipo = 'manual'
+        assign d_bp = 0
+        assign d_monto = 0
+        assign d_cada = false
+        assign d_txt = ''
+
+        # Descuento vinculado: manda sobre el % manual. Si no es válido, el nivel queda sin descuento.
+        assign clave_vinc = 'n' | append: n | append: '_descuento'
+        assign vinc = cfg[clave_vinc] | strip | upcase
+        if n > 1 and vinc != blank
+          assign tipo = 'ninguno'
+          assign pct = 0
+          assign suma = 0
+          assign desc_total = 0
+          assign d = sq_descs[vinc]
+          assign problema = ''
+          if sq_descs == blank
+            assign problema = 'falta sincronizar los descuentos (descuentos_sync.py)'
+          elsif d == blank
+            assign problema = 'no existe o no está sincronizado'
+          elsif d.desde_s > ahora_s
+            assign problema = 'todavía no empieza'
+          elsif d.hasta_s > 0 and d.hasta_s <= ahora_s
+            assign problema = 'ya terminó'
+          elsif d.estado != 'ACTIVE' and d.estado != 'SCHEDULED'
+            assign problema = 'no está activo'
+          elsif d.todos != true and d.productos contains product.handle
+            assign problema = ''
+          elsif d.todos != true
+            assign problema = 'no incluye este producto'
+          endif
+          if problema == '' and d.minimo > n
+            assign problema = 'pide un mínimo de ' | append: d.minimo | append: ' unidades'
+          endif
+          assign subtotal_n = precio | times: n
+          if problema == '' and d.min_subtotal > subtotal_n
+            assign problema = 'pide una compra mínima mayor que este nivel'
+          endif
+          if problema == '' and d.tipo != 'porcentaje' and d.tipo != 'monto'
+            assign problema = 'tipo de descuento no sirve para un nivel (usa "Monto de descuento en productos")'
+          endif
+          if problema == ''
+            assign tipo = d.tipo
+            if d.tipo == 'porcentaje'
+              assign d_bp = d.bp
+              assign desc_unidad = precio | times: d_bp | divided_by: 10000
+              assign desc_total = desc_unidad | times: n
+              assign d_txt = d_bp | divided_by: 100.0 | append: ' %' | replace: '.0 %', ' %' | replace: '.', ','
+            elsif d.tipo == 'monto'
+              assign d_monto = d.monto
+              assign d_cada = d.cada_uno
+              if d_cada
+                assign desc_unidad = d_monto | at_most: precio
+                assign desc_total = desc_unidad | times: n
+              else
+                assign tope = precio | times: n
+                assign desc_total = d_monto | at_most: tope
+              endif
+              assign d_txt = d_monto | times: 100 | money
+            endif
+            if d.automatico != true and d.codigo != blank
+              assign sq_codigos = sq_codigos | append: n | append: ':' | append: d.codigo | append: ','
+            endif
+          else
+            assign sq_avisos = sq_avisos | append: n | append: ' unidades → «' | append: vinc | append: '»: ' | append: problema | append: '|'
+          endif
+        endif
+
+        assign total = precio | times: n | minus: desc_total
         assign sin_desc = precio | times: n
         if con_extra
           assign total = total | plus: extra_cobro
           assign sin_desc = sin_desc | plus: extra_lista
         endif
         assign ahorro = sin_desc | minus: total
+        assign ahorro_txt = ahorro | times: 100 | money
         if n == 1 and lista > precio
           assign tachado = lista
         elsif ahorro > 0
@@ -129,8 +214,28 @@
         else
           assign tachado = 0
         endif
+
+        # Texto del descuento ({unidad}, {descuento}, {ahorro}).
+        assign marg = desc_total | minus: prev_desc
+        if tipo == 'manual'
+          assign u_txt = pct | append: ' %'
+          assign d_txt = u_txt
+        elsif tipo == 'monto'
+          assign u_txt = marg | times: 100 | money
+        else
+          assign u_txt = marg | times: 100.0 | divided_by: precio | round | append: ' %'
+        endif
+        assign clave_txt = 'n' | append: n | append: '_texto_desc'
+        assign txt_def = '{unidad} dcto. en la ' | append: n | append: 'ª'
+        assign txt_desc = cfg[clave_txt] | default: txt_def
+        assign txt_desc = txt_desc | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
+        assign prev_desc = desc_total
+        assign con_desc = false
+        if n > 1 and desc_total > 0
+          assign con_desc = true
+        endif
       -%}
-      <label class="sq-of__opt{% if pct > 0 %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if etiqueta != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
+      <label class="sq-of__opt{% if con_desc %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if etiqueta != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
         {%- if etiqueta != blank -%}
           <span class="sq-of__cinta">{{ etiqueta | escape }}</span>
         {%- endif -%}
@@ -141,6 +246,13 @@
           value="{{ n }}"
           data-total="{{ total }}"
           data-suma="{{ suma }}"
+          data-tipo="{{ tipo }}"
+          {% if tipo == 'porcentaje' %}
+            data-bp="{{ d_bp }}"
+          {% elsif tipo == 'monto' %}
+            data-monto="{{ d_monto }}"
+            data-cada="{{ d_cada }}"
+          {% endif %}
           {% if con_extra %}
             data-extra="{{ extra_cobro }}"
             data-extra-lista="{{ extra_lista }}"
@@ -149,8 +261,8 @@
             checked
           {% endif %}
         >
-        {%- if pct > 0 -%}
-          <span class="sq-of__badge">{{ n }}ª al {{ pct }}%</span>
+        {%- if con_desc and txt_desc != blank -%}
+          <span class="sq-of__badge">{{ txt_desc | escape }}</span>
         {%- endif -%}
         <span class="sq-of__radio" aria-hidden="true"></span>
         {%- if imagen != blank -%}
@@ -206,6 +318,18 @@
       </label>
     {%- endfor -%}
   </div>
+  {%- if sq_codigos != blank -%}
+    <span hidden data-sq-codigos="{{ sq_codigos | escape }}"></span>
+  {%- endif -%}
+  {%- if sq_avisos != blank and request.design_mode -%}
+    <div class="sq-of__aviso" role="note">
+      <b>Solo en el editor:</b> estos niveles no muestran descuento porque el descuento vinculado no sirve.
+      {%- assign lineas = sq_avisos | split: '|' -%}
+      <ul>
+        {%- for l in lineas -%}<li>{{ l | escape }}</li>{%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
   {%- if cfg.nota != blank -%}
     <p class="sq-of__nota">{{ cfg.nota | escape }}</p>
   {%- endif -%}
