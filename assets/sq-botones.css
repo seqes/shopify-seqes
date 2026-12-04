@@ -96,3 +96,11 @@
 .cart-drawer .view-cart-button:focus-visible:before {
   transform: rotate3d(0, 0, 1, 0) translateZ(0);
 }
+
+/* Precio final de la ficha (Rai, 2026-12-04): el tema lo pintaba con el color "precio con descuento" (gris claro).
+   Va destacado en azul petróleo y negrita. */
+.product-price-container .price .amount.discounted,
+.product-price-container .price ins .amount {
+  color: #0a363c;
+  font-weight: var(--font-body-bold-weight, 700);
+}

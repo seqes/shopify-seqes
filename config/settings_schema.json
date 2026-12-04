@@ -1118,6 +1118,18 @@
         "default": "Mercado Pago"
       },
       {
+        "type": "image_picker",
+        "id": "sq_cuotas_logo",
+        "label": "Logo del medio de pago",
+        "info": "Va a la izquierda de la línea. Vacío = usa el archivo logo_pago_mercadopago.webp de Contenido > Archivos si existe; si no, un ícono de tarjeta."
+      },
+      {
+        "type": "color",
+        "id": "sq_cuotas_color",
+        "label": "Color de las cuotas",
+        "default": "#00A650"
+      },
+      {
         "type": "number",
         "id": "sq_cuotas_minimo",
         "label": "Compra mínima para las cuotas (pesos)",
