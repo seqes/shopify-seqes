@@ -1,12 +1,13 @@
-/* Botones de compra Seqes (2026-12-04): "Agregar al carrito" (ficha y barra fija) y "Pagar" del carrito lateral.
-   Base verde Seqes, al pasar el mouse se llena de azul petróleo. Paleta: vault/company/raw/seqes/identidad-visual.md */
+/* Botones de compra Seqes (2026-12-04): "Agregar al carrito" (ficha y barra fija), "Pagar" y "Ver carrito" del carrito lateral.
+   Fondo verde Seqes y letra blanca; al pasar el mouse se llenan de azul petróleo. Paleta: vault/company/raw/seqes/identidad-visual.md */
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]),
-.cart-drawer .checkout-button.button {
+.cart-drawer .checkout-button.button,
+.cart-drawer .view-cart-button {
   --sq-verde: var(--outline-button-label, #6dc6ae);
   --sq-petroleo: #0a363c;
   background: var(--sq-verde);
   border: 1px solid var(--sq-verde);
-  color: var(--sq-petroleo);
+  color: #fff;
 }
 
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):before,
@@ -14,10 +15,8 @@
   background: var(--sq-petroleo);
 }
 
-.single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus-visible,
-.cart-drawer .checkout-button.button:focus-visible {
-  background: var(--sq-verde);
-  border-color: var(--sq-petroleo);
+.single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus,
+.cart-drawer .checkout-button.button:focus {
   color: #fff;
 }
 
@@ -31,12 +30,62 @@
 }
 
 /* El tema pinta el foco igual que el hover; tras un clic el botón quedaba "en hover". Solo el foco por teclado lo pinta. */
-.single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus:not(:focus-visible):not(:hover),
-.cart-drawer .checkout-button.button:focus:not(:focus-visible):not(:hover) {
-  color: var(--sq-petroleo);
-}
-
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus:not(:focus-visible):not(:hover):before,
 .cart-drawer .checkout-button.button:focus:not(:focus-visible):not(:hover):before {
   transform: rotate3d(0, 0, 1, 6deg) translate3d(-1.2em, 110%, 0);
+}
+
+/* "Ver carrito": el tema lo trae como enlace chico subrayado; aquí toma la forma del botón de agregar. */
+.cart-drawer .view-cart-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin: 15px 0 0;
+  padding: 7px 30px;
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: var(--font-body-bold-weight, 600);
+  letter-spacing: var(--button-letter-spacing, 0.02em);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--button-border-radius, 0px);
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.cart-drawer .view-cart-button:after {
+  display: none;
+}
+
+.cart-drawer .view-cart-button:before {
+  top: 0;
+  bottom: 0;
+  left: -5%;
+  width: 125%;
+  height: 100%;
+  z-index: -1;
+  background: var(--sq-petroleo);
+  border-radius: var(--button-border-radius, 0px);
+  transform-origin: bottom left;
+  transform: rotate3d(0, 0, 1, 6deg) translate3d(-1.2em, 110%, 0);
+  transition: transform 0.25s cubic-bezier(0.104, 0.204, 0.492, 1);
+}
+
+@media screen and (hover: hover) {
+  .cart-drawer .view-cart-button:hover {
+    border-color: var(--sq-petroleo);
+    color: #fff;
+  }
+
+  .cart-drawer .view-cart-button:hover:before {
+    transform: rotate3d(0, 0, 1, 0) translateZ(0);
+  }
+}
+
+.cart-drawer .view-cart-button:focus-visible:before {
+  transform: rotate3d(0, 0, 1, 0) translateZ(0);
 }
