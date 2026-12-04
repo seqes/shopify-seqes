@@ -225,7 +225,8 @@
 .sq-of-oculto {
   display: none !important;
 }
-/* Con regalo, "Comprar ahora" se oculta: va directo al pago y el regalo no alcanzaría a entrar. */
+/* Con regalo o con código de descuento en el nivel, "Comprar ahora" se oculta: va directo al pago
+   y ni el regalo ni el código alcanzarían a entrar. */
 .sq-of-sin-comprar-ahora .shopify-payment-button,
 .sq-bu-sin-comprar-ahora .shopify-payment-button {
   display: none !important;

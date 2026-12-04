@@ -452,10 +452,16 @@
       });
       this.aplicar();
       if (sel) actualizarCuotas(parseInt(sel.getAttribute('data-total'), 10));
-      /* "Comprar ahora" va directo al pago sin pasar por el carrito: con regalo se ocultaría el regalo. */
-      if (this.form && this.dataset.ocultarComprarAhora === 'true') {
-        var conRegalo = !!this.dataset.regalo && this.unidades() >= this.desde();
-        this.form.classList.toggle('sq-of-sin-comprar-ahora', conRegalo);
+      /* "Comprar ahora" va directo al pago sin pasar por el carrito: no entraría el regalo ni el código
+         del nivel (el pago saldría sin el descuento que muestra la cinta). Con código se oculta siempre. */
+      if (this.form) {
+        var u = this.unidades();
+        var conRegalo =
+          this.dataset.ocultarComprarAhora === 'true' && !!this.dataset.regalo && u >= this.desde();
+        var conCodigo = niveles(this.mapaCodigos()).some(function (nv) {
+          return u >= nv.min;
+        });
+        this.form.classList.toggle('sq-of-sin-comprar-ahora', conRegalo || conCodigo);
       }
     }
 
