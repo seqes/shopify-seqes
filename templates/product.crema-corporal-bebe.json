@@ -41,29 +41,6 @@
             "show_custom_badges": false
           }
         },
-        "sq_cuotas": {
-          "type": "sq_cuotas",
-          "settings": {}
-        },
-        "sq_medios": {
-          "type": "sq_medios_pago",
-          "settings": {
-            "espacio_arriba": 12,
-            "espacio_abajo": 12,
-            "alineacion": "flex-start",
-            "tipo_1": "visa",
-            "tipo_2": "master",
-            "tipo_3": "american_express",
-            "tipo_4": "diners_club",
-            "tipo_5": "imagen",
-            "imagen_5": "shopify://shop_images/logo_pago_webpay.webp",
-            "tipo_6": "imagen",
-            "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp",
-            "tipo_7": "imagen",
-            "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp",
-            "tipo_8": ""
-          }
-        },
         "urgency_text_bk4yJw": {
           "type": "urgency_text",
           "settings": {
@@ -193,6 +170,10 @@
             "seo_text_read_more": "Leer más",
             "seo_text_read_less": "Leer menos"
           }
+        },
+        "sq_cuotas": {
+          "type": "sq_cuotas",
+          "settings": {}
         },
         "reviews_slideshow_qrrpKE": {
           "type": "reviews_slideshow",
@@ -332,6 +313,34 @@
             "content_font_size": 14
           }
         },
+        "sq_medios": {
+          "type": "sq_medios_pago",
+          "settings": {
+            "espacio_arriba": 0,
+            "espacio_abajo": 8,
+            "alineacion": "center",
+            "tamano": 20,
+            "tipo_1": "visa",
+            "escala_1": 100,
+            "tipo_2": "master",
+            "escala_2": 100,
+            "tipo_3": "american_express",
+            "escala_3": 100,
+            "tipo_4": "diners_club",
+            "escala_4": 100,
+            "tipo_5": "imagen",
+            "imagen_5": "shopify://shop_images/logo_pago_webpay.webp",
+            "escala_5": 100,
+            "tipo_6": "imagen",
+            "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp",
+            "escala_6": 100,
+            "tipo_7": "imagen",
+            "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp",
+            "escala_7": 100,
+            "tipo_8": "",
+            "escala_8": 100
+          }
+        },
         "seqes_it_guarantee": {
           "type": "seqes_icon_text",
           "settings": {
@@ -430,8 +439,6 @@
         "sku_ghdKTc",
         "rating_stars_KGbTcc",
         "title",
-        "sq_cuotas",
-        "sq_medios",
         "urgency_text_bk4yJw",
         "text_nkpTCr",
         "seqes_it_skin_badge",
@@ -443,6 +450,7 @@
         "seqes_it_claim_4",
         "text_dFTTTa",
         "description_rTYcfB",
+        "sq_cuotas",
         "reviews_slideshow_qrrpKE",
         "klaviyo_email_marketing_sms_form_embed_block_YHdU6T",
         "variant_picker",
@@ -450,6 +458,7 @@
         "sq_bundle",
         "buy_buttons",
         "95b7e00a-0453-4eb0-9cf0-1dae84d8b822",
+        "sq_medios",
         "seqes_it_guarantee",
         "seqes_it_shipping",
         "faq_safe",
