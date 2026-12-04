@@ -236,6 +236,17 @@ class Prueba:
         self.vaciar()
 
     def estado_carrito(self):
+        """Con reintentos: ante el freno 429, cart.js devuelve HTML en vez de JSON."""
+        for intento in range(4):
+            try:
+                return self._estado_carrito()
+            except Exception as e:
+                if "not valid JSON" not in str(e) or intento == 3:
+                    raise
+                self.res["frenos_429"] = self.res.get("frenos_429", 0) + 1
+                self.pag.wait_for_timeout(20000)
+
+    def _estado_carrito(self):
         return self.pag.evaluate("() => fetch('/cart.js').then(r => r.json()).then(c => ({"
                                  "codigos: (c.discount_codes || []).filter(d => d.applicable).map(d => d.code.toUpperCase()),"
                                  "unidades: c.items.filter(i => !(i.properties || {})._sq_bundle && !(i.properties || {})._sq_regalo)"
