@@ -41,13 +41,28 @@
             "show_custom_badges": false
           }
         },
-        "sq_medios": {
-          "type": "sq_medios_pago",
-          "settings": {"alineacion": "flex-start", "tipo_1": "visa", "tipo_2": "master", "tipo_3": "american_express", "tipo_4": "diners_club", "tipo_5": "imagen", "imagen_5": "shopify://shop_images/logo_pago_webpay.webp", "tipo_6": "imagen", "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp", "tipo_7": "imagen", "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp"}
-        },
         "sq_cuotas": {
           "type": "sq_cuotas",
           "settings": {}
+        },
+        "sq_medios": {
+          "type": "sq_medios_pago",
+          "settings": {
+            "espacio_arriba": 12,
+            "espacio_abajo": 12,
+            "alineacion": "flex-start",
+            "tipo_1": "visa",
+            "tipo_2": "master",
+            "tipo_3": "american_express",
+            "tipo_4": "diners_club",
+            "tipo_5": "imagen",
+            "imagen_5": "shopify://shop_images/logo_pago_webpay.webp",
+            "tipo_6": "imagen",
+            "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp",
+            "tipo_7": "imagen",
+            "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp",
+            "tipo_8": ""
+          }
         },
         "urgency_text_bk4yJw": {
           "type": "urgency_text",
@@ -260,14 +275,15 @@
             "n3_texto_desc": "-{unidad}",
             "n3_texto": "3 unidades",
             "n3_beneficio": "3ª unidad con {unidad} de descuento sobre el precio lista",
+            "n3_imagen": "shopify://shop_images/crema_3u_webp.webp",
             "n4_descuento": "PRUEBA4X",
             "n5_descuento": "PRUEBA5X",
             "n6_descuento": "PRUEBA6X",
-            "n3_imagen": "shopify://shop_images/crema_3u_webp.webp",
             "regalo_producto": "",
             "regalo_pct": 100,
             "regalo_etiqueta": "Por llevar 3 unidades",
             "ocultar_comprar_ahora": true,
+            "n1_cinta": "",
             "n2_cinta": "La más comprada",
             "n3_cinta": "La más conveniente"
           }
@@ -291,7 +307,7 @@
           "settings": {
             "show_quantity_selector": true,
             "outline_button": true,
-            "show_dynamic_checkout": true,
+            "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
           }
         },
@@ -786,6 +802,7 @@
         "icon_size": "large",
         "heading_size": "large",
         "mobile_swipe": true,
+        "sq_animar": false,
         "color_bg": "#ffffff",
         "color_heading": "#003b3d",
         "color_text": "#003b3d",
