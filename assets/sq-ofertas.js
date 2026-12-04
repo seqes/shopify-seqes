@@ -341,7 +341,8 @@
           self.recalcular(Math.floor(v.price / 100), Math.floor((v.compare_at_price || 0) / 100));
         });
         document.addEventListener('cart:item-added', function () {
-          if (!self.pendienteRegalo && !self.pendienteCodigos) return;
+          /* Agregado desde otro formulario (tarjeta, recomendados): igual se revisan regalo y código. */
+          if (!self.pendienteRegalo && !self.pendienteCodigos) return void enCola(revisarRegalos);
           var conRegalo = self.pendienteRegalo;
           self.pendienteRegalo = false;
           self.pendienteCodigos = false;
@@ -722,5 +723,10 @@
   if (!customElements.get('sq-bundle')) customElements.define('sq-bundle', SqBundle);
 
   document.addEventListener('line-item:change:end', revisarRegalos);
+  /* Revisión de la rama (2026-12-04): un agregado fuera de la ficha (colección, tarjetas, recomendados) no
+     reajustaba el código por cantidad. En la ficha lo maneja SqOfertas (arriba). */
+  document.addEventListener('cart:item-added', function () {
+    if (!document.querySelector('sq-ofertas[data-modo="ficha"]')) enCola(revisarRegalos);
+  });
   if (/\/cart\/?$/.test(window.location.pathname)) revisarRegalos();
 })();

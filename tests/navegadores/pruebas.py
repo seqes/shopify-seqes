@@ -241,7 +241,12 @@ class Prueba:
             try:
                 return self._estado_carrito()
             except Exception as e:
-                if "not valid JSON" not in str(e) or intento == 3:
+                # Cada motor lo dice distinto: Chromium "not valid JSON", Firefox "JSON.parse", WebKit "JSON Parse
+                # error" o "expected pattern".
+                txt = str(e)
+                parseo = any(m in txt for m in ("not valid JSON", "JSON.parse", "JSON Parse", "Unexpected token",
+                                                 "Unrecognized token", "expected pattern"))
+                if not parseo or intento == 3:
                     raise
                 self.res["frenos_429"] = self.res.get("frenos_429", 0) + 1
                 self.pag.wait_for_timeout(20000)
