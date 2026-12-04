@@ -634,6 +634,16 @@
     if (of && of.aplicar) of.aplicar();
     var datos = new FormData(form);
     if (!datos.get('quantity')) datos.set('quantity', '1');
+    /* sq-attribution habilita al tocar este botón las propiedades de línea _sq_first/_sq_last/_sq_ga_cid, pensadas
+       para el pago directo. Aquí se pasa por el carrito: con ellas la misma crema quedaría en otra línea (Rai,
+       2026-12-04: 3 + 1 = dos líneas). Se sacan de la línea y van como atributos del carrito (__sq_*), que es
+       donde las lee el pedido cuando se compra por el carrito. */
+    var atributos = {};
+    ['_sq_first', '_sq_last', '_sq_ga_cid'].forEach(function (k) {
+      var v = datos.get('properties[' + k + ']');
+      if (v) atributos['_' + k] = v;
+      datos.delete('properties[' + k + ']');
+    });
     fetch(R.add, { method: 'POST', body: datos, headers: { Accept: 'application/json' } })
       .then(function (r) {
         return r.json().then(function (d) {
@@ -648,6 +658,10 @@
         boton.classList.remove('loading');
         window.alert((err && (err.description || err.message)) || 'No se pudo agregar al carrito.');
         throw { sqNoAgregado: true };
+      })
+      .then(function () {
+        if (!Object.keys(atributos).length) return;
+        return json(R.update, { attributes: atributos }).catch(function () {});
       })
       .then(function () {
         return enCola(function () {
