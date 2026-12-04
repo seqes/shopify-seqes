@@ -164,6 +164,19 @@
     var gestionados = {};
     var deseados = [];
     ids.forEach(function (id) {
+      /* "b:<producto>": código del "lleva también" (Rai, 2026-12-04). Va mientras el complemento de ese
+         producto esté en el carrito junto a al menos 1 unidad del principal. */
+      if (id.indexOf('b:') === 0) {
+        var prod = id.slice(2);
+        var cod = String(mapa[id] || '').trim();
+        if (!cod) return;
+        gestionados[cod.toUpperCase()] = true;
+        var conComplemento = cart.items.some(function (it) {
+          return String((it.properties || {})._sq_bundle || '') === prod;
+        });
+        if (conComplemento && (unidades[prod] || 0) >= 1) deseados.push(cod);
+        return;
+      }
       var mejor = null;
       niveles(mapa[id]).forEach(function (nv) {
         gestionados[nv.code.toUpperCase()] = true;
@@ -545,7 +558,17 @@
       var id = Number(this.variante());
       if (!id) return Promise.resolve(false);
       var producto = String(this.dataset.producto);
+      var codigo = this.dataset.codigo || '';
       var R = rutas();
+      /* Con código: se guarda en el mapa del carrito y queda puesto mientras el complemento siga ahí. */
+      var ponerCodigo = function () {
+        if (!codigo) return Promise.resolve(false);
+        var extra = {};
+        extra['b:' + producto] = codigo;
+        return json(R.cart).then(function (c) {
+          return ajustarCodigos(c, extra);
+        });
+      };
       return enCola(function () {
         return json(R.cart).then(function (cart) {
           var ya = false;
@@ -557,13 +580,23 @@
           });
           /* Sin el producto principal en el carrito (su agregado falló y el evento vino de otro lado),
              el complemento no entra: sin X, el "Compra X, lleva Y" no se aplica. */
-          if (ya || principal < 1) return false;
+          if (principal < 1) return false;
+          if (ya) {
+            return ponerCodigo().then(function (c) {
+              if (c) refrescarCarrito();
+              return !!c;
+            });
+          }
           var props = {};
           props._sq_bundle = producto;
-          return json(R.add, { items: [{ id: id, quantity: 1, properties: props }] }).then(function () {
-            refrescarCarrito();
-            return true;
-          });
+          return json(R.add, { items: [{ id: id, quantity: 1, properties: props }] })
+            .then(function () {
+              return ponerCodigo().catch(function () {});
+            })
+            .then(function () {
+              refrescarCarrito();
+              return true;
+            });
         });
       }).catch(function () {
         return false;
@@ -582,6 +615,87 @@
       }
     }
   }
+
+  /* "Comprar ahora" (botón de pago dinámico de Shopify) arma un pago solo con lo de la página y deja fuera lo que
+     ya estaba en el carrito (Rai, 2026-12-04: 3 cremas en el carrito + "Comprar ahora" con 1 = pago con 1).
+     Se intercepta: lo de la página entra al carrito (con regalo, complemento y códigos, como "Agregar al carrito")
+     y se va al pago con todo. Solo el botón sin marca: los de marca (Shop Pay, etc.) van en un iframe. */
+  var comprando = false;
+  function comprarAhora(form, boton) {
+    if (comprando) return;
+    comprando = true;
+    boton.setAttribute('aria-disabled', 'true');
+    boton.classList.add('loading');
+    var R = rutas();
+    var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+    var id = form.getAttribute('id') || '';
+    var of = id ? document.querySelector('sq-ofertas[data-form="' + id + '"]') : null;
+    var bu = id ? document.querySelector('sq-bundle[data-form="' + id + '"]') : null;
+    if (of && of.aplicar) of.aplicar();
+    var datos = new FormData(form);
+    if (!datos.get('quantity')) datos.set('quantity', '1');
+    fetch(R.add, { method: 'POST', body: datos, headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok) throw d;
+          return d;
+        });
+      })
+      .catch(function (err) {
+        /* No entró (sin stock, etc.): no se va al pago con el carrito de antes; se avisa y se suelta el botón. */
+        comprando = false;
+        boton.removeAttribute('aria-disabled');
+        boton.classList.remove('loading');
+        window.alert((err && (err.description || err.message)) || 'No se pudo agregar al carrito.');
+        throw { sqNoAgregado: true };
+      })
+      .then(function () {
+        return enCola(function () {
+          if (of && of.dataset.regalo) {
+            return asegurarRegalo(of.dataset.regalo, of.dataset.producto, of.desde(), of.dataset.regaloEtiqueta).catch(
+              function () {}
+            );
+          }
+        });
+      })
+      .then(function () {
+        if (bu && bu.marcado && bu.marcado()) return bu.agregar();
+      })
+      .then(function () {
+        return enCola(function () {
+          if (of && of.ponerCodigos) return of.ponerCodigos();
+          /* Sin selector en la página: igual se ajustan los códigos con el mapa que ya guarda el carrito. */
+          return json(R.cart).then(function (c) {
+            return ajustarCodigos(c, null);
+          });
+        });
+      })
+      .then(
+        function () {
+          window.location.href = root + 'checkout';
+        },
+        function (err) {
+          /* Lo de la página ya entró: un fallo del regalo o de los códigos no frena el pago. */
+          if (!(err && err.sqNoAgregado)) window.location.href = root + 'checkout';
+        }
+      );
+  }
+
+  document.addEventListener(
+    'click',
+    function (e) {
+      var boton =
+        e.target.closest &&
+        e.target.closest('.shopify-payment-button__button--unbranded, .shopify-payment-button button');
+      if (!boton) return;
+      var form = boton.closest('form');
+      if (!form || !/\/cart\/add/.test(form.getAttribute('action') || '')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      comprarAhora(form, boton);
+    },
+    true
+  );
 
   window.SqOfertas = { revisarRegalos: revisarRegalos };
   if (!customElements.get('sq-ofertas')) customElements.define('sq-ofertas', SqOfertas);

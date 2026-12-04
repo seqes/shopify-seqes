@@ -3,8 +3,10 @@
   con % de descuento ("Lleva también el champú con 10 % dcto."). El cliente marca la casilla y, al agregar
   el producto principal, el complemento entra al carrito con la propiedad privada _sq_bundle.
 
-  El descuento real lo pone Shopify con un descuento automático "Compra X, lleva Y"
-  (compra el principal, lleva el complemento con %). El % de aquí es para mostrar y debe coincidir.
+  El descuento real lo pone Shopify con un "Compra X, lleva Y" (compra el principal, lleva el complemento con %):
+  automático, o como código (cfg.codigo, Rai 2026-12-04), que el carrito pone solo mientras el complemento esté
+  en el carrito. El código debe combinarse con "Descuentos en productos" para convivir con el de cantidad.
+  El % de aquí es para mostrar y debe coincidir.
 
   Parámetros:
   - product: el producto de la página
@@ -43,6 +45,9 @@
     data-form="{{ form_id }}"
     data-producto="{{ product.id }}"
     data-ocultar-comprar-ahora="{{ cfg.ocultar_comprar_ahora }}"
+    {%- if cfg.codigo != blank %}
+      data-codigo="{{ cfg.codigo | strip | escape }}"
+    {%- endif %}
   >
     {%- if cfg.titulo != blank -%}
       <p class="sq-of__titulo">{{ cfg.titulo | escape }}</p>

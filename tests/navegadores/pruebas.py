@@ -254,6 +254,7 @@ class Prueba:
 
     def cantidad_en_carrito(self, n):
         """Cambia la cantidad de la crema como el cliente: la caja de cantidad de la página del carrito."""
+        self.pag.wait_for_timeout(20000)  # pausa entre cambios: seguidos gatillaban el freno 429 de Shopify
         caja = self.pag.locator("#Cart input[type=number]:visible").first  # el carrito trae una para PC y otra para celular
         caja.scroll_into_view_if_needed()
         caja.fill(str(n))
