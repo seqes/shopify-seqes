@@ -276,17 +276,25 @@
         {%- endif -%}
         <span class="sq-of__main">
           <span class="sq-of__unidades">
-            {%- if n == 1 -%}
-              {{- cfg.n1_texto | default: '1 unidad' | escape -}}
-            {%- else -%}
-              {{- n }} unidades
-            {%- endif -%}
+            {%- liquid
+              assign clave_texto = 'n' | append: n | append: '_texto'
+              assign texto_def = n | append: ' unidades'
+              if n == 1
+                assign texto_def = '1 unidad'
+              endif
+              assign texto_n = cfg[clave_texto] | default: texto_def
+              assign texto_n = texto_n | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
+            -%}
+            {{- texto_n | escape -}}
           </span>
           {%- if ahorro > 0 -%}
             <span class="sq-of__ahorro">Ahorras {{ ahorro | times: 100 | money }}</span>
           {%- endif -%}
           {%- if beneficio != blank -%}
-            <span class="sq-of__beneficio">{{ beneficio }}</span>
+            {%- comment -%} El texto explicativo acepta los mismos marcadores que la cinta. {%- endcomment -%}
+            <span class="sq-of__beneficio">
+              {{- beneficio | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt -}}
+            </span>
           {%- endif -%}
           {%- if con_extra -%}
             <span class="sq-of__extra">
@@ -318,6 +326,46 @@
       </label>
     {%- endfor -%}
   </div>
+  {%- comment -%}
+    Más de 3 unidades (Rai, 2026-12-04): Shopify cobra un % parejo, así que "3ª en adelante al 25 %" necesita un
+    código por cantidad (n4_descuento..n6_descuento: 4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No tienen tarjeta: solo
+    entran al mapa para que el carrito ponga el código según las unidades. Con más de 6 queda el de 6.
+  {%- endcomment -%}
+  {%- for n in (4..6) -%}
+    {%- liquid
+      assign clave_vinc = 'n' | append: n | append: '_descuento'
+      assign vinc = cfg[clave_vinc] | strip | upcase
+      if vinc != blank
+        assign d = sq_descs[vinc]
+        assign problema = ''
+        if sq_descs == blank
+          assign problema = 'falta sincronizar los descuentos (descuentos_sync.py)'
+        elsif d == blank
+          assign problema = 'no existe o no está sincronizado'
+        elsif d.automatico == true or d.codigo == blank
+          assign problema = 'debe ser un código (no automático)'
+        elsif d.desde_s > ahora_s
+          assign problema = 'todavía no empieza'
+        elsif d.hasta_s > 0 and d.hasta_s <= ahora_s
+          assign problema = 'ya terminó'
+        elsif d.estado != 'ACTIVE' and d.estado != 'SCHEDULED'
+          assign problema = 'no está activo'
+        elsif d.todos != true and d.productos contains product.handle
+          assign problema = ''
+        elsif d.todos != true
+          assign problema = 'no incluye este producto'
+        endif
+        if problema == '' and d.minimo > n
+          assign problema = 'pide un mínimo de ' | append: d.minimo | append: ' unidades'
+        endif
+        if problema == ''
+          assign sq_codigos = sq_codigos | append: n | append: ':' | append: d.codigo | append: ','
+        else
+          assign sq_avisos = sq_avisos | append: n | append: ' unidades → «' | append: vinc | append: '»: ' | append: problema | append: '|'
+        endif
+      endif
+    -%}
+  {%- endfor -%}
   {%- if sq_codigos != blank -%}
     <span hidden data-sq-codigos="{{ sq_codigos | escape }}"></span>
   {%- endif -%}

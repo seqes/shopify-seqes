@@ -2145,11 +2145,12 @@
         {
           "type": "text",
           "id": "n2_texto_desc",
-          "label": "Texto del descuento (2 unidades)",
+          "label": "Cinta adhesiva (2 unidades)",
           "default": "{unidad} dcto. en la 2ª",
-          "info": "Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin texto."
+          "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
         },
-        { "type": "inline_richtext", "id": "n2_beneficio", "label": "Beneficio" },
+        { "type": "text", "id": "n2_texto", "label": "Texto principal (2 unidades)", "default": "2 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        { "type": "inline_richtext", "id": "n2_beneficio", "label": "Texto explicativo (2 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
         { "type": "image_picker", "id": "n2_imagen", "label": "Foto" },
         { "type": "header", "content": "3 unidades" },
         {
@@ -2172,12 +2173,18 @@
         {
           "type": "text",
           "id": "n3_texto_desc",
-          "label": "Texto del descuento (3 unidades)",
+          "label": "Cinta adhesiva (3 unidades)",
           "default": "{unidad} dcto. en la 3ª",
-          "info": "Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin texto."
+          "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
         },
-        { "type": "inline_richtext", "id": "n3_beneficio", "label": "Beneficio (texto libre)" },
+        { "type": "text", "id": "n3_texto", "label": "Texto principal (3 unidades)", "default": "3 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        { "type": "inline_richtext", "id": "n3_beneficio", "label": "Texto explicativo (3 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
         { "type": "image_picker", "id": "n3_imagen", "label": "Foto" },
+        { "type": "header", "content": "4 a 6 unidades (solo carrito)" },
+        { "type": "paragraph", "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6." },
+        { "type": "text", "id": "n4_descuento", "label": "Código para 4 unidades" },
+        { "type": "text", "id": "n5_descuento", "label": "Código para 5 unidades" },
+        { "type": "text", "id": "n6_descuento", "label": "Código para 6 unidades" },
         {
           "type": "product",
           "id": "regalo_producto",
