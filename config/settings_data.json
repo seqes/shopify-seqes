@@ -71,6 +71,8 @@
     "cart_terms_conditions_enable": true,
     "cart_terms_conditions_page": "shopify://policies/terms-of-service",
     "cart_recommendations": true,
+    "cart_drawer_cart_button": true,
+    "cart_drawer_checkout_button": false,
     "free_shipping": true,
     "free_shipping_minimum": "$40.000",
     "search_menu": "main-menu",
