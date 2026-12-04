@@ -284,6 +284,9 @@
               endif
               assign texto_n = cfg[clave_texto] | default: texto_def
               assign texto_n = texto_n | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
+              # El texto explicativo acepta los mismos marcadores. Se arma aquí: en Shopify un {{ }} se corta en la
+              # primera llave de cierre, aunque esté entre comillas.
+              assign beneficio_txt = beneficio | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
             -%}
             {{- texto_n | escape -}}
           </span>
@@ -291,10 +294,7 @@
             <span class="sq-of__ahorro">Ahorras {{ ahorro | times: 100 | money }}</span>
           {%- endif -%}
           {%- if beneficio != blank -%}
-            {%- comment -%} El texto explicativo acepta los mismos marcadores que la cinta. {%- endcomment -%}
-            <span class="sq-of__beneficio">
-              {{- beneficio | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt -}}
-            </span>
+            <span class="sq-of__beneficio">{{ beneficio_txt }}</span>
           {%- endif -%}
           {%- if con_extra -%}
             <span class="sq-of__extra">
