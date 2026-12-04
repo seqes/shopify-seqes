@@ -1,6 +1,7 @@
 {%- comment -%}
-  Logos de medios de pago (Seqes, 2026-12). Alto 24 px; si no caben en una línea se achican hasta 16 px y,
-  si aún no caben, pasan a una segunda línea. Alineación izquierda, centro o derecha.
+  Logos de medios de pago (Seqes, 2026-12). Alto configurable (cfg.tamano, 24 px por defecto) y escala por logo
+  (cfg.escala_1..8, en %); si no caben en una línea se achican hasta 2/3 y, si aún no caben, pasan a una
+  segunda línea. Alineación izquierda, centro o derecha.
   Dos formas:
   - cfg: settings de un bloque con espacios tipo_1..tipo_8 e imagen_1..imagen_8 (ficha de producto)
   - bloques: section.blocks de tipo 'medio_pago' con settings tipo e imagen (sección de cuotas)
@@ -13,14 +14,16 @@
     for i in (1..8)
       assign kt = 'tipo_' | append: i
       assign ki = 'imagen_' | append: i
+      assign ke = 'escala_' | append: i
+      assign e = cfg[ke] | default: 100 | divided_by: 100.0
       assign t = cfg[kt]
       if t == 'imagen'
         if cfg[ki] != blank
-          assign suma = suma | plus: cfg[ki].aspect_ratio
+          assign suma = cfg[ki].aspect_ratio | times: e | plus: suma
           assign n = n | plus: 1
         endif
       elsif t != blank
-        assign suma = suma | plus: 1.583
+        assign suma = 1.583 | times: e | plus: suma
         assign n = n | plus: 1
       endif
     endfor
@@ -42,18 +45,20 @@
 -%}
 {%- if n > 0 -%}
   <div class="sq-medios-caja {{ clase }}">
-    <div class="sq-medios" style="--sq-suma: {{ suma }}; --sq-n: {{ n }}; justify-content: {{ alineacion | default: 'flex-start' }}" aria-label="Medios de pago">
+    <div class="sq-medios" style="--sq-suma: {{ suma }}; --sq-n: {{ n }};{% if cfg.tamano %} --sq-max: {{ cfg.tamano }}px;{% endif %} justify-content: {{ alineacion | default: 'flex-start' }}" aria-label="Medios de pago">
       {%- if cfg -%}
         {%- for i in (1..8) -%}
           {%- assign kt = 'tipo_' | append: i -%}
           {%- assign ki = 'imagen_' | append: i -%}
+          {%- assign ke = 'escala_' | append: i -%}
+          {%- assign e = cfg[ke] | default: 100 | divided_by: 100.0 -%}
           {%- assign t = cfg[kt] -%}
           {%- if t == 'imagen' and cfg[ki] != blank -%}
-            <span class="sq-medios__logo" style="--r: {{ cfg[ki].aspect_ratio }}">
+            <span class="sq-medios__logo" style="--r: {{ cfg[ki].aspect_ratio }}; --e: {{ e }}">
               {{- cfg[ki] | image_url: height: 64 | image_tag: alt: cfg[ki].alt, loading: 'lazy' -}}
             </span>
           {%- elsif t != blank and t != 'imagen' -%}
-            <span class="sq-medios__logo" style="--r: 1.583">{{ t | payment_type_svg_tag: class: 'sq-medios__svg' }}</span>
+            <span class="sq-medios__logo" style="--r: 1.583; --e: {{ e }}">{{ t | payment_type_svg_tag: class: 'sq-medios__svg' }}</span>
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}

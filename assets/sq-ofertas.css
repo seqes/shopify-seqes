@@ -384,16 +384,16 @@
   }
 }
 
-/* Logos de medios de pago (snippet sq-medios-fila). Todos del mismo alto: 24 px si caben en una línea; si no,
-   se achican hasta 16 px y lo que no quepa pasa a la segunda línea. El ancho de cada logo sale de su
-   proporción (--r = ancho/alto). */
+/* Logos de medios de pago (snippet sq-medios-fila). Alto base --sq-max (24 px o el del editor) si caben en
+   una línea; si no, se achican hasta 2/3 y lo que no quepa pasa a la segunda línea. El ancho de cada logo
+   sale de su proporción (--r = ancho/alto) y su escala propia (--e, 1 = 100 %). */
 .sq-medios-caja {
   container-type: inline-size;
   margin: 6px 0 4px;
 }
 .sq-medios {
   --sq-gap: 6px;
-  --sq-alto: clamp(16px, calc((100cqw - (var(--sq-n, 1) - 1) * var(--sq-gap)) / var(--sq-suma, 8)), 24px);
+  --sq-alto: clamp(calc(var(--sq-max, 24px) * 0.67), calc((100cqw - (var(--sq-n, 1) - 1) * var(--sq-gap)) / var(--sq-suma, 8)), var(--sq-max, 24px));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -402,8 +402,8 @@
 .sq-medios__logo {
   display: block;
   flex: 0 0 auto;
-  width: calc(var(--sq-alto) * var(--r, 1.583));
-  height: var(--sq-alto);
+  width: calc(var(--sq-alto) * var(--r, 1.583) * var(--e, 1));
+  height: calc(var(--sq-alto) * var(--e, 1));
   line-height: 0;
 }
 .sq-medios__logo img,
