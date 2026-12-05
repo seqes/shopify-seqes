@@ -27,10 +27,10 @@
         "disable_bottom_spacing": true
       }
     },
-    "1796416525381b3d53": {
+    "1796415920ca5919e5": {
       "type": "apps",
       "blocks": {
-        "blue_express_pickup_blue_dbYG9D": {
+        "blue_express_pickup_blue_ftNxtz": {
           "type": "shopify://apps/blue-express/blocks/pickup_blue/26138e3a-a8c3-4fea-bd08-3a91b6bc16f3",
           "settings": {
             "status": true,
@@ -48,7 +48,7 @@
         }
       },
       "block_order": [
-        "blue_express_pickup_blue_dbYG9D"
+        "blue_express_pickup_blue_ftNxtz"
       ],
       "settings": {
         "section_width": "full-width-row",
@@ -60,6 +60,6 @@
   "order": [
     "main-cart",
     "product-recommendations",
-    "1796416525381b3d53"
+    "1796415920ca5919e5"
   ]
 }
