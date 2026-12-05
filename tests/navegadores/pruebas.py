@@ -100,8 +100,10 @@ class Prueba:
         return self.pag.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
     def carrito(self):
-        return self.pag.evaluate("() => fetch('/cart.js').then(r => r.json()).then(c => c.items.map(i => "
-                                 "({t: i.product_title, q: i.quantity, p: i.properties || {}})))")
+        # Mismo reintento que estado_carrito: el freno 429 de Shopify devolvia HTML y botaba la prueba (2026-12-05).
+        return self.con_reintento(lambda: self.pag.evaluate(
+            "() => fetch('/cart.js').then(r => r.json()).then(c => c.items.map(i => "
+            "({t: i.product_title, q: i.quantity, p: i.properties || {}})))"))
 
     def vaciar(self):
         self.pag.evaluate("() => fetch('/cart/clear.js', {method: 'POST'})")
@@ -225,10 +227,10 @@ class Prueba:
         self.foto(self.pag, "carrito")
         self.chequear("carrito_sin_desborde", self.desborde() <= 0, self.desborde())
         # Se saca la crema: el guardian del carrito debe sacar el complemento al abrir el carrito.
-        self.pag.evaluate("""() => fetch('/cart.js').then(r => r.json()).then(c => {
+        self.con_reintento(lambda: self.pag.evaluate("""() => fetch('/cart.js').then(r => r.json()).then(c => {
             const it = c.items.find(i => !(i.properties || {})._sq_bundle);
             return fetch('/cart/change.js', {method: 'POST', headers: {'Content-Type': 'application/json'},
-                         body: JSON.stringify({id: it.key, quantity: 0})}); })""")
+                         body: JSON.stringify({id: it.key, quantity: 0})}); })"""))
         self.ir("/cart")
         self.pag.wait_for_timeout(2500)
         c = self.carrito()
@@ -236,20 +238,24 @@ class Prueba:
         self.vaciar()
 
     def estado_carrito(self):
+        return self.con_reintento(self._estado_carrito)
+
+    def con_reintento(self, fn):
         """Con reintentos: ante el freno 429, cart.js devuelve HTML en vez de JSON."""
-        for intento in range(4):
+        for intento in range(5):
             try:
-                return self._estado_carrito()
+                return fn()
             except Exception as e:
                 # Cada motor lo dice distinto: Chromium "not valid JSON", Firefox "JSON.parse", WebKit "JSON Parse
                 # error" o "expected pattern".
                 txt = str(e)
                 parseo = any(m in txt for m in ("not valid JSON", "JSON.parse", "JSON Parse", "Unexpected token",
                                                  "Unrecognized token", "expected pattern"))
-                if not parseo or intento == 3:
+                if not parseo or intento == 4:
                     raise
                 self.res["frenos_429"] = self.res.get("frenos_429", 0) + 1
-                self.pag.wait_for_timeout(20000)
+                # Espera creciente (30, 60, 90, 120 s): en WebKit movil el freno duraba mas de un minuto (2026-12-05).
+                self.pag.wait_for_timeout(30000 * (intento + 1))
 
     def _estado_carrito(self):
         return self.pag.evaluate("() => fetch('/cart.js').then(r => r.json()).then(c => ({"
