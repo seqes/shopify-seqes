@@ -1,47 +1,91 @@
-{{ 'breadcrumbs.css' | asset_url | stylesheet_tag }}
+{%- capture trail -%}
+  {{ 'sections.breadcrumbs.home' | t | replace: ';', ',' | replace: '|', '-' }}|{{ routes.root_url }};
+  {%- if request.page_type == 'product' -%}
+    {%- comment -%} Ruta ordenada definida en el producto (metacampo custom.breadcrumb, lista de colecciones) {%- endcomment -%}
+    {%- assign bc_path = product.metafields.custom.breadcrumb.value -%}
+    {%- if bc_path.size > 0 and bc_path.first.url -%}
+      {%- for col in bc_path -%}
+        {%- if col.url -%}
+          {{ col.title | replace: ';', ',' | replace: '|', '-' }}|{{ col.url | replace: ';', '' | replace: '|', '' }};
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Sin metacampo: primera colección del producto que no sea la de inicio {%- endcomment -%}
+      {%- for col in product.collections -%}
+        {%- unless col.handle == 'frontpage' -%}
+          {{ col.title | replace: ';', ',' | replace: '|', '-' }}|{{ col.url | replace: ';', '' | replace: '|', '' }};
+          {%- break -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {{ product.title | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- elsif collection.url -%}
+    {{ 'sections.breadcrumbs.shop' | t | replace: ';', ',' | replace: '|', '-' }}|{{ routes.all_products_collection_url }};
+    {{ collection.title | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- endif -%}
+  {%- if request.page_type == 'cart' -%}
+    {{ 'sections.breadcrumbs.cart' | t | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- endif -%}
+  {%- if request.page_type == 'blog' -%}
+    {%- if current_tags -%}
+      {{ blog.title | replace: ';', ',' | replace: '|', '-' }}|{{ blog.url }};
+      {{ current_tags | join: ', ' | replace: ';', ',' | replace: '|', '-' }}|;
+    {%- else -%}
+      {{ blog.title | replace: ';', ',' | replace: '|', '-' }}|;
+    {%- endif -%}
+  {%- endif -%}
+  {%- if request.page_type == 'article' -%}
+    {{ blog.title | replace: ';', ',' | replace: '|', '-' }}|{{ blog.url }};
+    {{ article.title | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- endif -%}
+  {%- if request.page_type == 'page' -%}
+    {{ page.title | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- endif -%}
+  {%- if request.page_type == 'search' -%}
+    {{ 'sections.breadcrumbs.search' | t | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- endif -%}
+  {%- if request.page_type contains 'customer' -%}
+    {{ 'sections.breadcrumbs.my_account' | t | replace: ';', ',' | replace: '|', '-' }}|;
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign crumbs = trail | strip | replace_last: ';', '' | split: ';' -%}
+{{- 'breadcrumbs.css' | asset_url | stylesheet_tag -}}
 <nav class="breadcrumbs" aria-label="breadcrumbs">
-  <a href="{{ routes.root_url }}">{{ 'sections.breadcrumbs.home' | t }}</a>
-  {% if collection.url %}
-		<i>/</i>
-		<a href="{{ routes.all_products_collection_url }}">{{ 'sections.breadcrumbs.shop' | t }}</a>
-    <i>/</i>
-    {{ collection.title }}
-  {% endif %}
-	{% if template contains 'cart' %}
-    <i>/</i>
-    {{ 'sections.breadcrumbs.cart' | t }}
-  {% endif %}
-  {% if template contains 'product' %}
-    <i>/</i>
-    {{ product.title }}
-  {% endif %}
-  {% if template contains 'blog' %}
-		{% if current_tags %}
-			<i>/</i>
-	    <a href="{{ blog.url }}">{{ blog.title }}</a>
-			<i>/</i>
-			{{ current_tags }}
-		{% else %}
-			<i>/</i>
-			{{ blog.title }}
-		{% endif %}
-  {% endif %}
-	{% if template contains 'article' %}
-    <i>/</i>
-    <a href="{{ blog.url }}" title="{{ blog.title | escape }}">{{ blog.title }}</a>
-    <i>/</i>
-    {{ article.title }}
-  {% endif %}
-  {% if template contains 'page' %}
-    <i>/</i>
-    {{ page.title }}
-  {% endif %}
-	{% if template contains 'search' %}
-    <i>/</i>
-    {{ 'sections.breadcrumbs.search' | t }}
-  {% endif %}
-	{% if template contains 'customers' %}
-    <i>/</i>
-    {{ 'sections.breadcrumbs.my_account' | t }}
-  {% endif %}
+  {%- for crumb in crumbs -%}
+    {%- assign parts = crumb | strip | split: '|' -%}
+    {%- if forloop.index > 1 -%}
+      <i>/</i>
+    {%- endif -%}
+    {%- assign link_url = parts[1] | default: '' -%}
+    {%- assign first_char = link_url | slice: 0 -%}
+    {%- assign url_head = link_url | slice: 0, 2 -%}
+    {%- assign as_text = false -%}
+    {%- if forloop.last and forloop.index > 1 -%}{%- assign as_text = true -%}{%- endif -%}
+    {%- if first_char != '/' or url_head == '//' or url_head == '/\' -%}{%- assign as_text = true -%}{%- endif -%}
+    {%- if as_text -%}
+      {{ parts[0] | escape }}
+    {%- else -%}
+      <a href="{{ link_url | escape }}" title="{{ parts[0] | escape }}">{{ parts[0] | escape }}</a>
+    {%- endif -%}
+  {%- endfor -%}
 </nav>
+{%- if crumbs.size > 1 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {%- for crumb in crumbs -%}
+          {%- assign parts = crumb | strip | split: '|' -%}
+          {%- assign item_path = parts[1] | default: request.path -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ parts[0] | json }},
+            "item": {{ request.origin | append: item_path | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}

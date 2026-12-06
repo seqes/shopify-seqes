@@ -144,7 +144,7 @@
         "seqes_it_claim_4": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "96% ingredientes de origen natural",
+            "text": "Más de 95 % de origen natural",
             "text_color": "",
             "font_size": 15,
             "font_weight": "500",
@@ -171,6 +171,10 @@
             "seo_text_read_less": "Leer menos"
           }
         },
+        "sq_cuotas": {
+          "type": "sq_cuotas",
+          "settings": {}
+        },
         "reviews_slideshow_qrrpKE": {
           "type": "reviews_slideshow",
           "settings": {
@@ -180,7 +184,10 @@
             "star_color": "#faa525",
             "photo_size": 44,
             "text_size": 14,
+            "max_lines": 2,
             "max_chars": 200,
+            "desktop_extra_width": 0,
+            "mobile_extra_width": 0,
             "autoplay_speed": 5,
             "badge_logo": "shopify://shop_images/Logo_Google.webp",
             "badge_text": "Reseñas verificadas de Google",
@@ -207,6 +214,12 @@
             "review_6_stars": 5
           }
         },
+        "klaviyo_email_marketing_sms_form_embed_block_YHdU6T": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "01KP7F7SFN0PV4054WN2XZ8J9S"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -221,12 +234,61 @@
             "sizing_guide_page": ""
           }
         },
+        "sq_ofertas": {
+          "type": "sq_ofertas",
+          "settings": {
+            "activacion": "todos",
+            "titulo": "¿Cuántas cremas quieres llevar?",
+            "nota": "El descuento se aplica en el carrito.",
+            "seleccion_inicial": "1",
+            "ocultar_cantidad": true,
+            "n1_texto": "1 unidad",
+            "n1_beneficio": "",
+            "n1_imagen": "shopify://shop_images/crema-packshot-webp.webp",
+            "n2_pct": 20,
+            "n2_descuento": "SEQES2X",
+            "n2_texto_desc": "-{unidad}",
+            "n2_texto": "2 unidades",
+            "n2_beneficio": "2ª unidad con {unidad} de descuento",
+            "n2_imagen": "shopify://shop_images/crema_2u_webp.webp",
+            "n3_pct": 25,
+            "n3_descuento": "SEQES3X",
+            "n3_texto_desc": "-{unidad}",
+            "n3_texto": "3 unidades",
+            "n3_beneficio": "3ª unidad con {unidad} de descuento sobre el precio lista",
+            "n3_imagen": "shopify://shop_images/crema_3u_webp.webp",
+            "n4_descuento": "SEQES4X",
+            "n5_descuento": "SEQES5X",
+            "n6_descuento": "SEQES6X",
+            "regalo_producto": "",
+            "regalo_pct": 100,
+            "regalo_etiqueta": "Por llevar 3 unidades",
+            "ocultar_comprar_ahora": true,
+            "n1_cinta": "",
+            "n2_cinta": "La más comprada",
+            "n3_cinta": "La más conveniente"
+          }
+        },
+        "sq_bundle": {
+          "type": "sq_bundle",
+          "settings": {
+            "activacion": "todos",
+            "producto": "jabon-y-shampoo-para-bebe-hidratante",
+            "pct": 10,
+            "codigo": "SEQESCHAMPU10",
+            "titulo": "Complétalo con",
+            "texto": "Para el baño de tu bebé",
+            "cinta_texto": "",
+            "marcado": false,
+            "ocultar_comprar_ahora": true
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
             "show_quantity_selector": true,
             "outline_button": true,
-            "show_dynamic_checkout": true,
+            "show_dynamic_checkout": false,
             "show_gift_card_recipient": false
           }
         },
@@ -247,15 +309,66 @@
             "side_panel_3_page": "",
             "layout": "horizontal",
             "center_icons": true,
-            "button_font_size": 14,
+            "button_font_size": 12,
             "content_font_size": 14
           }
         },
-        "text_guarantee": {
-          "type": "text",
+        "sq_medios": {
+          "type": "sq_medios_pago",
           "settings": {
-            "text": "GARANTÍA DE 30 DÍAS · DESPACHO GRATIS SOBRE $50.000",
-            "text_style": "style_body"
+            "espacio_arriba": 0,
+            "espacio_abajo": 8,
+            "alineacion": "center",
+            "tamano": 20,
+            "tipo_1": "visa",
+            "escala_1": 100,
+            "tipo_2": "master",
+            "escala_2": 100,
+            "tipo_3": "american_express",
+            "escala_3": 100,
+            "tipo_4": "diners_club",
+            "escala_4": 100,
+            "tipo_5": "imagen",
+            "imagen_5": "shopify://shop_images/logo_pago_webpay.webp",
+            "escala_5": 100,
+            "tipo_6": "imagen",
+            "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp",
+            "escala_6": 100,
+            "tipo_7": "imagen",
+            "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp",
+            "escala_7": 100,
+            "tipo_8": "",
+            "escala_8": 100
+          }
+        },
+        "seqes_it_guarantee": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Garantía de 30 días sin preguntas",
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "theme_icon",
+            "emoji": "",
+            "icon": "return",
+            "icon_color": "#003b3d",
+            "enable_animation": false
+          }
+        },
+        "seqes_it_shipping": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Despacho gratis en compras sobre $50.000",
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "theme_icon",
+            "emoji": "",
+            "icon": "truck",
+            "icon_color": "#003b3d",
+            "enable_animation": false
           }
         },
         "faq_safe": {
@@ -281,9 +394,9 @@
         "faq_dry_skin": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Por qué elegir estasi hay tantas cremas disponibles?",
+            "heading": "¿Por qué elegir esta si hay tantas cremas disponibles?",
             "open": false,
-            "content": "<p>Porque lo que le pones a la piel de tu guagua no debería ser lo mismo que compras al paso. Seqes tiene células madre de Alerce obtenidas por biotecnología, extracto de Murta chilena, hidratación biomimética con Hydrovance y manteca de karité. Todo respaldado por estudios clínicos con 0% de reacciones adversas. No es una crema más con un envase bonito: es lo que lleva adentro lo que la hace distinta.</p>",
+            "content": "<p>Porque lo que le pones a la piel de tu guagua no debería ser lo mismo que compras al paso. Seqes tiene células madre de Alerce obtenidas por biotecnología, hidratación biomimética con Hydrovance y manteca de karité. Todo respaldado por estudios clínicos con 0% de reacciones adversas. No es una crema más con un envase bonito: es lo que lleva adentro lo que la hace distinta.</p>",
             "page": "",
             "custom_liquid": ""
           }
@@ -299,21 +412,21 @@
         "side_panel_YWimqF": {
           "type": "side_panel",
           "settings": {
-            "side_panel_1_label": "Metodo de Pago",
+            "side_panel_1_label": "Método de Pago",
             "side_panel_1_icon": "price_tag",
             "side_panel_1_content": "<p>Puedes pagar todas tus compras de manera segura con Redcompra y Tarjeta de Crédito a través de Mercado Pago. </p><p>Pago 3 cuotas sin interés con Tarjeta de Débito, pago 24 cuotas con Tarjeta de Crédito o transferencia bancaria a través de Fintoc seleccionando la opción de pago vía Ventipay.</p><p>Tu pago está 100% protegido con nosotros. Contamos con certificado de seguridad SSL para proteger todos los datos de nuestros clientes.</p>",
             "side_panel_1_page": "",
             "side_panel_2_label": "Despacho",
             "side_panel_2_icon": "truck",
-            "side_panel_2_content": "<p>Actualmente contamos con 2 métodos de envío:<br/></p><ul><li><strong>Blue Express:</strong> Disponible para todo Chile Continental.</li><li><strong>Envío Express ⚡️:</strong> Disponible, según stock en Punto de Venta (tiendas), para RM, Viña del Mar, Antofagasta y Concepción.</li></ul><p></p><p><em><strong>**Envío Express ⚡️ no aplican para envíos gratuitos</strong></em><em>.</em><em><strong>**<br/><br/></strong></em><strong>Tiempo de envío:</strong></p><ul><li><strong>Blue Express RM:</strong> 2 a 5 días hábiles</li><li><strong>Blue Express regiones norte, centro y sur:</strong> 3 a 7 días hábiles.</li><li><strong>Blue Express regiones extremas:</strong> 10 a 15 días hábiles.</li><li><strong>Envío Express ⚡️:</strong> Entrega en un máximo de 3 horas</li></ul><p><strong>*En caso de combinar este producto con el Calendario de Adviento, será despachado en 1 solo envío, a partir del 29 de septiembre*</strong></p><p>Durante eventos de alta demanda como <strong>Cyber Days, Navidad o Black Friday</strong>, los tiempos de<strong> despacho pueden extenderse</strong> debido al alto volumen de pedidos y la saturación de las empresas de transporte.</p><p>Por esta razón, es importante considerar <strong>entre 2 a 3 días hábiles adicionales</strong> al plazo de entrega habitual.</p><p>En el caso de los envíos exprés, se recomienda contemplar <strong>hasta 3 horas adicionales</strong> sobre el tiempo originalmente estimado.</p>",
+            "side_panel_2_content": "<p>Despachamos con <strong>Blue Express</strong> a todo Chile continental.</p><p><strong>Tiempo de envío:</strong></p><ul><li><strong>Región Metropolitana:</strong> 2 a 5 días hábiles.</li><li><strong>Regiones norte, centro y sur:</strong> 3 a 7 días hábiles.</li><li><strong>Regiones extremas:</strong> 10 a 15 días hábiles.</li></ul><p>Durante eventos de alta demanda como <strong>Cyber Days, Navidad o Black Friday</strong>, los tiempos de<strong> despacho pueden extenderse</strong> debido al alto volumen de pedidos y la saturación de las empresas de transporte. Considera <strong>entre 2 y 3 días hábiles adicionales</strong> al plazo habitual.</p>",
             "side_panel_2_page": "",
             "side_panel_3_label": "Garantias",
             "side_panel_3_icon": "return",
-            "side_panel_3_content": "<p>Puedes optar a la garantía de cambio o devolución<strong> </strong><em><strong>siempre que el producto esté sellado, con su empaque original intacto y sin uso</strong></em>, <em>hasta 30 días después de la fecha en que este haya sido recibido</em>, en el lugar donde el producto fue despachado.</p><p>Para cambios por motivos personales, será necesario realizar el pago del envío de la devolución hacia el lugar de origen, así como también el pago del reenvío del producto cambiado. El valor de cada uno va acorde a las tarifas establecidas en nuestra página web.</p><p>Si tu producto cumple con las condiciones de cambio y devolución, por favor escríbenos a hola@sokobox.cl para guiarte en el proceso.</p>",
+            "side_panel_3_content": "<p>Puedes optar a la garantía de cambio o devolución<strong> </strong><em><strong>siempre que el producto esté sellado, con su empaque original intacto y sin uso</strong></em>, <em>hasta 30 días después de la fecha en que este haya sido recibido</em>, en el lugar donde el producto fue despachado.</p><p>Para cambios por motivos personales, será necesario realizar el pago del envío de la devolución hacia el lugar de origen, así como también el pago del reenvío del producto cambiado. El valor de cada uno va acorde a las tarifas establecidas en nuestra página web.</p><p>Si tu producto cumple con las condiciones de cambio y devolución, por favor escríbenos a contacto@seqes.cl para guiarte en el proceso.</p>",
             "side_panel_3_page": "",
             "layout": "horizontal",
             "center_icons": true,
-            "button_font_size": 14,
+            "button_font_size": 12,
             "content_font_size": 14
           }
         },
@@ -337,11 +450,17 @@
         "seqes_it_claim_4",
         "text_dFTTTa",
         "description_rTYcfB",
+        "sq_cuotas",
         "reviews_slideshow_qrrpKE",
+        "klaviyo_email_marketing_sms_form_embed_block_YHdU6T",
         "variant_picker",
+        "sq_ofertas",
+        "sq_bundle",
         "buy_buttons",
         "95b7e00a-0453-4eb0-9cf0-1dae84d8b822",
-        "text_guarantee",
+        "sq_medios",
+        "seqes_it_guarantee",
+        "seqes_it_shipping",
         "faq_safe",
         "faq_fragrance",
         "faq_dry_skin",
@@ -354,7 +473,7 @@
         "enable_sticky_info": true,
         "enable_sticky_add_to_cart": true,
         "show_taxes_included": true,
-        "media_layout": "thumbnails",
+        "media_layout": "grid",
         "display_slider_pagination": true,
         "media_aspect_ratio": "adapt",
         "display_captions": true,
@@ -370,6 +489,7 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_sulfatos.webp",
+            "image_alt": "Sello Libre de sulfatos",
             "link": ""
           }
         },
@@ -377,6 +497,7 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_siliconas.webp",
+            "image_alt": "Sello Libre de siliconas",
             "link": ""
           }
         },
@@ -384,13 +505,7 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_parabenos.webp",
-            "link": ""
-          }
-        },
-        "logo_JzWMNi": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/logo_libre_de_gluten.webp",
+            "image_alt": "Sello Libre de parabenos",
             "link": ""
           }
         },
@@ -398,6 +513,7 @@
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
+            "image_alt": "Sello Libre de disruptores hormonales",
             "link": ""
           }
         }
@@ -406,15 +522,15 @@
         "logo_RLLtmX",
         "logo_Pw4iVy",
         "logo_CwQrwD",
-        "logo_JzWMNi",
         "logo_PGm3XA"
       ],
       "settings": {
         "heading": "Libre de lo que sobra, llena de lo que importa",
         "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
-        "columns": 5,
-        "mobile_swipe": true,
+        "columns": 4,
+        "mobile_swipe": false,
         "center_align": true,
+        "sq_animar": true,
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
@@ -442,8 +558,8 @@
             "verified": true,
             "profile_picture": "shopify://shop_images/Foto_Mujer_Chilena_3.webp",
             "close_friends": false,
-            "story_1_image": "shopify://shop_images/Foto_Mujer_Chilena_1.webp",
-            "story_1_media_fit": "contain",
+            "story_1_video": "shopify://files/videos/Crema Video 1 Webm.webm",
+            "story_1_media_fit": "cover",
             "story_1_time_posted": "10m",
             "story_1_bg": "#282828",
             "story_2_media_fit": "contain",
@@ -459,8 +575,9 @@
           "settings": {
             "username": "ramosilla",
             "verified": false,
-            "profile_picture": "shopify://shop_images/Foto_Hombre_Chileno_4.webp",
+            "profile_picture": "shopify://shop_images/Mujer_webp_1.webp",
             "close_friends": false,
+            "story_1_video": "shopify://files/videos/Crema Video IG 2 webm.webm",
             "story_1_media_fit": "contain",
             "story_1_time_posted": "10m",
             "story_1_bg": "#282828",
@@ -479,6 +596,7 @@
             "verified": true,
             "profile_picture": "shopify://shop_images/Foto_Mujer_Chilena_5.webp",
             "close_friends": true,
+            "story_1_video": "shopify://files/videos/Shampoo Video 3 webm.webm",
             "story_1_media_fit": "contain",
             "story_1_time_posted": "10m",
             "story_1_bg": "#282828",
@@ -507,6 +625,8 @@
         "bg_color": "#003b3d",
         "text_color": "#ffffff",
         "heading_color": "#ffffff",
+        "bubble_size_desktop": 5.5,
+        "bubble_size_mobile": 6,
         "autoplay_speed": 10,
         "padding_top": 0,
         "padding_bottom": 0
@@ -576,55 +696,26 @@
         "disable_bottom_spacing": false
       }
     },
-    "image_with_text_overlay_HWBgTc": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "subheading_yJThir": {
-          "type": "subheading",
-          "settings": {
-            "text": "Biotecnología vegetal avanzada"
-          }
-        },
-        "heading_GJ9UWj": {
-          "type": "heading",
-          "settings": {
-            "text": "Células madre de Alerce milenario",
-            "heading_size": "h1-large"
-          }
-        },
-        "text_H9QAVW": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Mediante <strong>clonación de células madre vegetales</strong>, la ciencia permite replicar las propiedades regenerativas del Alerce — uno de los árboles más longevos del planeta — sin dañar el árbol original. Un proceso de <strong>biotecnología sostenible que ahorra un 99% de agua</strong> en su producción.</p><p></p>",
-            "description_size": "medium"
-          }
-        },
-        "button_rKfiTF": {
-          "type": "button",
-          "settings": {
-            "button_text": "Descubre más",
-            "button_link": "",
-            "button_outline": false
-          }
-        }
-      },
-      "block_order": [
-        "subheading_yJThir",
-        "heading_GJ9UWj",
-        "text_H9QAVW",
-        "button_rKfiTF"
-      ],
+    "background_video_H6Feae": {
+      "type": "background-video",
+      "name": "Background video",
       "settings": {
-        "section_width": "full-width-row-full",
-        "image": "shopify://shop_images/long-forest-path.jpg",
-        "image_parallax": true,
         "desktop_height": "desktop-height-550",
         "mobile_height": "mobile-height-500",
-        "content_width": "large",
-        "content_position": "bottom-center",
-        "text_alignment": "center",
-        "overlay_color": "#003b3d",
-        "overlay_opacity": 50,
+        "full_width": true,
+        "subheading": "Biotecnología vegetal avanzada",
+        "heading": "Células madre de Alerce milenario",
+        "text": "Mediante clonación de células madre vegetales, la ciencia permite replicar las propiedades regenerativas del Alerce — uno de los árboles más longevos del planeta — sin dañar el árbol original. Un proceso de biotecnología sostenible que ahorra un 99% de agua en su producción.",
+        "lightbox_button": false,
+        "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_hosted": "shopify://files/videos/Navegacion Alerce Webm.webm",
+        "use_fallback_image": false,
+        "overlay_opacity": 25,
+        "show_frame": true,
+        "frame_left_split": 0,
+        "frame_left_part2_scale": 150,
+        "frame_scale_desktop": 100,
+        "frame_scale_mobile": 100,
         "disable_top_spacing": true,
         "disable_bottom_spacing": true
       }
@@ -635,7 +726,7 @@
         "image_VVqgxA": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/child-rash-cchn.webp",
+            "image": "shopify://shop_images/05-antes-despues_2-irritada.webp",
             "title": "Piel irritada",
             "heading_size": "h3",
             "heading_position": "top",
@@ -647,7 +738,7 @@
         "image_cRFMkT": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/gemini_baby_leg_healthy.webp",
+            "image": "shopify://shop_images/04-antes-despues_1-equilibrada.webp",
             "title": "Piel equilibrada",
             "heading_size": "h3",
             "heading_position": "top",
@@ -682,6 +773,7 @@
           "settings": {
             "icon": "truck",
             "image": "shopify://shop_images/Icon_Delivery_Truck.webp",
+            "image_alt": "",
             "heading": "DESPACHOS GRATIS",
             "text": "<p>Por compras sobre $50.000</p>"
           }
@@ -691,6 +783,7 @@
           "settings": {
             "icon": "ruler",
             "image": "shopify://shop_images/Icon_Chile.webp",
+            "image_alt": "",
             "heading": "A TODO CHILE",
             "text": "<p>De Arica a Punta Arenas</p>"
           }
@@ -700,6 +793,7 @@
           "settings": {
             "icon": "ruler",
             "image": "shopify://shop_images/Icon_Warranty.webp",
+            "image_alt": "",
             "heading": "Pago 100% seguro",
             "text": "<p>Tarjeta de Crédito, débito o transferencia</p>"
           }
@@ -717,19 +811,12 @@
         "icon_size": "large",
         "heading_size": "large",
         "mobile_swipe": true,
-        "color_bg": "transparent",
+        "sq_animar": false,
+        "color_bg": "#ffffff",
         "color_heading": "#003b3d",
-        "color_text": "#151515",
+        "color_text": "#003b3d",
         "disable_top_spacing": true,
         "disable_bottom_spacing": true
-      }
-    },
-    "seqes_gradient_divider_9X8qrf": {
-      "type": "seqes-gradient-divider",
-      "settings": {
-        "color": "#003b3d",
-        "height": 50,
-        "direction": "bottom_to_top"
       }
     },
     "testimonials_3eWjHg": {
@@ -772,9 +859,9 @@
         "pagination": "dots",
         "autoplay": true,
         "autoplay_length": 7,
-        "color_bg": "#003b3d",
-        "color_text": "#ffffff",
-        "disable_top_spacing": false,
+        "color_bg": "#ffffff",
+        "color_text": "#003b3d",
+        "disable_top_spacing": true,
         "disable_bottom_spacing": true
       }
     },
@@ -795,20 +882,6 @@
             "product_list": []
           }
         },
-        "6bdc1221-3d9f-4be8-b482-80341e02abcf": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Murta_Webp_Square.webp",
-            "subheading": "Fruto nativo chileno",
-            "title": "Extracto de Murta",
-            "text": "Rico en antioxidantes y vitamina C. Ingrediente botánico endémico que ayuda a proteger y fortalecer la barrera cutánea del bebé.",
-            "link_label": "",
-            "link": "",
-            "use_text_button": false,
-            "block_link": "",
-            "product_list": []
-          }
-        },
         "94831cdf-9641-4e12-9506-e140c83f2870": {
           "type": "image",
           "settings": {
@@ -822,12 +895,26 @@
             "block_link": "",
             "product_list": []
           }
+        },
+        "6bdc1221-3d9f-4be8-b482-80341e02abcf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Aceite_de_Almendras_Webp.webp",
+            "subheading": "Nutrición y suavidad",
+            "title": "Aceite de Almendras",
+            "text": "Aporta nutrición profunda y ayuda a suavizar la piel, manteniendo la hidratación y protegiendo la barrera cutánea en pieles delicadas.",
+            "link_label": "",
+            "link": "",
+            "use_text_button": false,
+            "block_link": "",
+            "product_list": []
+          }
         }
       },
       "block_order": [
         "ddd1f3e8-2747-4567-b26e-30f23493a5cf",
-        "6bdc1221-3d9f-4be8-b482-80341e02abcf",
-        "94831cdf-9641-4e12-9506-e140c83f2870"
+        "94831cdf-9641-4e12-9506-e140c83f2870",
+        "6bdc1221-3d9f-4be8-b482-80341e02abcf"
       ],
       "settings": {
         "columns_desktop": 3,
@@ -844,157 +931,57 @@
         "disable_bottom_spacing": true
       }
     },
-    "seqes_gradient_divider_fanEdT": {
-      "type": "seqes-gradient-divider",
-      "settings": {
-        "color": "#003b3d",
-        "height": 50,
-        "direction": "top_to_bottom"
-      }
-    },
-    "multicolumn_fH3XAG": {
-      "type": "multicolumn",
+    "logo_list_7UUDBA": {
+      "type": "logo-list",
       "blocks": {
-        "column_cabQDp": {
-          "type": "column",
+        "logo_eVJG3L": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
+            "image_alt": "Sello Libre de disruptores hormonales",
+            "link": ""
+          }
+        },
+        "logo_MHyfdt": {
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_indice_origen_natural.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "+95% origen natural",
-            "text": "<p>Ingredientes de origen natural. Verificable, no autodeclarado.<br/><br/></p>",
-            "link_label": "",
+            "image_alt": "Sello Índice de origen natural de más de 95 % según ISO 16128",
             "link": ""
           }
         },
-        "column_ccCP4p": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "Activos botánicos chilenos",
-            "text": "<p>Desarrollada y producida en Chile con activos botánicos nativos.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_tz9DdA": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/logo_materiales_sustentables.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "Fórmula biodegradable",
-            "text": "<p>Biotecnología con 99% de ahorro de agua. Envase reciclable.<br/><br/></p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_dcQatg": {
-          "type": "column",
+        "logo_Bxei7j": {
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "Vegana y Cruelty Free",
-            "text": "<p>Sin testeo en animales. Ni en desarrollo ni en producción.<br/><br/></p>",
-            "link_label": "",
+            "image_alt": "Sello Libre de crueldad animal",
+            "link": ""
+          }
+        },
+        "logo_CLnNBN": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
+            "image_alt": "Sello Hecho en Chile",
             "link": ""
           }
         }
       },
       "block_order": [
-        "column_cabQDp",
-        "column_ccCP4p",
-        "column_tz9DdA",
-        "column_dcQatg"
+        "logo_eVJG3L",
+        "logo_MHyfdt",
+        "logo_Bxei7j",
+        "logo_CLnNBN"
       ],
       "settings": {
         "heading": "¿Confiarías cualquier crema para la piel de tu guagua?",
-        "heading_left": false,
         "description": "<p>Compromisos que puedes verificar</p>",
-        "full_width": true,
-        "display_type": "carousel",
-        "image_ratio": "adapt",
-        "columns_desktop": 4,
-        "text_alignment": "center",
-        "heading_size": "h5",
-        "mobile_swipe": true,
-        "show_progress_bar": true,
+        "columns": 4,
+        "mobile_swipe": false,
+        "center_align": true,
+        "sq_animar": true,
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
-      }
-    },
-    "seqes_comparison_table_xBUAHL": {
-      "type": "seqes-comparison-table",
-      "blocks": {
-        "row_origin": {
-          "type": "row",
-          "settings": {
-            "feature": "Origen natural",
-            "seqes_text": "96% ingredientes de origen natural (ISO 16128)",
-            "market_text": "Porcentaje no declarado o inferior"
-          }
-        },
-        "row_fragrance": {
-          "type": "row",
-          "settings": {
-            "feature": "Fragancia",
-            "seqes_text": "Sin fragancia, sin perfume, sin colorantes",
-            "market_text": "Frecuentemente con perfume sintético"
-          }
-        },
-        "row_actives": {
-          "type": "row",
-          "settings": {
-            "feature": "Activos principales",
-            "seqes_text": "Células madre de Alerce + Murta + Hydrovance",
-            "market_text": "Ingredientes genéricos sin diferenciación"
-          }
-        },
-        "row_hydration": {
-          "type": "row",
-          "settings": {
-            "feature": "Hidratación",
-            "seqes_text": "Biomimética profunda — absorción inmediata, sin grasa",
-            "market_text": "Hidratación superficial, puede sentirse pesada"
-          }
-        },
-        "row_sustainability": {
-          "type": "row",
-          "settings": {
-            "feature": "Sustentabilidad",
-            "seqes_text": "Biotecnología con 99% ahorro de agua, fórmula biodegradable",
-            "market_text": "Sin compromiso ambiental declarado"
-          }
-        }
-      },
-      "block_order": [
-        "row_origin",
-        "row_fragrance",
-        "row_actives",
-        "row_hydration",
-        "row_sustainability"
-      ],
-      "settings": {
-        "eyebrow": "Lo que hace diferente a Seqes",
-        "title": "¿Por qué elegir Seqes?",
-        "intro": "<p>No todas las cremas hidratantes son iguales. La diferencia está en los ingredientes, los estudios que lo respaldan y el compromiso con la piel de tu bebé.</p>",
-        "seqes_heading": "Seqes",
-        "market_heading": "Muchas cremas del mercado",
-        "content_width": 1200,
-        "padding_top": 48,
-        "padding_bottom": 48,
-        "background_color": "#00393b",
-        "frame_color": "#a8e0c0",
-        "text_color": "#ffffff",
-        "muted_color": "#d4e1df",
-        "divider_color": "#2f5c5e"
       }
     },
     "collapsible_content_KNxP6C": {
@@ -1005,7 +992,7 @@
           "settings": {
             "heading": "¿Qué ingredientes debería evitar una crema para bebé?",
             "open": false,
-            "content": "<p>Es recomendable evitar <strong>parabenos</strong> (metilparabeno, propilparabeno), <strong>sulfatos</strong> (SLS, SLES), <strong>ftalatos</strong>, <strong>fragancias sintéticas</strong> y <strong>colorantes artificiales</strong>. Estos ingredientes pueden irritar o sensibilizar la piel delicada de los bebés.</p><p>Seqes no contiene ninguno de estos ingredientes. Nuestra fórmula está compuesta en un <strong>96% por ingredientes de origen natural</strong>, incluyendo agua, aceite de almendras dulces, manteca de karité y glicerina vegetal.</p>",
+            "content": "<p>Es recomendable evitar <strong>parabenos</strong> (metilparabeno, propilparabeno), <strong>sulfatos</strong> (SLS, SLES), <strong>ftalatos</strong>, <strong>fragancias sintéticas</strong> y <strong>colorantes artificiales</strong>. Estos ingredientes pueden irritar o sensibilizar la piel delicada de los bebés.</p><p>Seqes no contiene ninguno de estos ingredientes. Nuestra fórmula está compuesta en <strong>más de un 95 % por ingredientes de origen natural</strong>, incluyendo agua, aceite de almendras dulces, manteca de karité y glicerina vegetal.</p>",
             "page": "",
             "custom_liquid": ""
           }
@@ -1025,7 +1012,7 @@
           "settings": {
             "heading": "¿Las cremas naturales son realmente mejores para bebés?",
             "open": false,
-            "content": "<p>Depende de la formulación. Una crema con alto porcentaje de ingredientes naturales <strong>reduce la exposición a químicos innecesarios</strong>, pero lo importante es que la fórmula completa sea segura y eficaz.</p><p>Seqes combina lo mejor de ambos mundos: una <strong>base natural del 96%</strong> (ISO 16128) con activos funcionales de última generación como <strong>Hydrovance</strong> (hidratación biomimética) que potencian los resultados sin comprometer la seguridad.</p>",
+            "content": "<p>Depende de la formulación. Una crema con alto porcentaje de ingredientes naturales <strong>reduce la exposición a químicos innecesarios</strong>, pero lo importante es que la fórmula completa sea segura y eficaz.</p><p>Seqes combina lo mejor de ambos mundos: una <strong>base natural de más de 95 %</strong> (ISO 16128) con activos funcionales de última generación como <strong>Hydrovance</strong> (hidratación biomimética) que potencian los resultados sin comprometer la seguridad.</p>",
             "page": "",
             "custom_liquid": ""
           }
@@ -1045,7 +1032,7 @@
           "settings": {
             "heading": "¿Es adecuada para piel atópica o con dermatitis?",
             "open": false,
-            "content": "<p>Sí. La fórmula fue diseñada pensando en pieles secas, sensibles y con tendencia atópica. Combina <strong>células madre de Alerce</strong> (protección antioxidante), <strong>extracto de Murta</strong> (defensa natural) y <strong>Hydrovance + manteca de karité</strong> (hidratación profunda).</p><p>Su perfil hipoalergénico confirmado clínicamente la hace una opción segura para pieles que reaccionan fácilmente a productos convencionales.</p>",
+            "content": "<p>Sí. La fórmula fue diseñada pensando en pieles secas, sensibles y con tendencia atópica. Combina <strong>células madre de Alerce</strong> (protección antioxidante) y <strong>Hydrovance + manteca de karité</strong> (hidratación profunda).</p><p>Su perfil hipoalergénico confirmado clínicamente la hace una opción segura para pieles que reaccionan fácilmente a productos convencionales.</p>",
             "page": "",
             "custom_liquid": ""
           }
@@ -1055,7 +1042,7 @@
           "settings": {
             "heading": "¿Cuál es la diferencia con cremas de farmacia?",
             "open": false,
-            "content": "<p>La mayoría de cremas de farmacia para bebé utilizan fórmulas genéricas con fragancias, parabenos o derivados del petróleo. Seqes se diferencia por:</p><p>• <strong>96% ingredientes de origen natural</strong> (certificado ISO 16128)<br/>• <strong>Activos de biotecnología</strong> (Cobiostem Alerce) en vez de ingredientes estándar<br/>• <strong>Estudio clínico hipoalergénico</strong> con 0% reacciones adversas<br/>• <strong>Sin fragancia, sin parabenos, sin sulfatos</strong><br/>• Fórmula <strong>biodegradable y vegana</strong></p>",
+            "content": "<p>La mayoría de cremas de farmacia para bebé utilizan fórmulas genéricas con fragancias, parabenos o derivados del petróleo. Seqes se diferencia por:</p><p>• <strong>más de 95 % de ingredientes de origen natural</strong> (calculado según la norma ISO 16128)<br/>• <strong>Activos de biotecnología</strong> (Cobiostem Alerce) en vez de ingredientes estándar<br/>• <strong>Estudio clínico hipoalergénico</strong> con 0% reacciones adversas<br/>• <strong>Sin fragancia, sin parabenos, sin sulfatos</strong><br/>• Fórmula <strong>biodegradable y vegana</strong></p>",
             "page": "",
             "custom_liquid": ""
           }
@@ -1084,7 +1071,7 @@
         "heading": "Preguntas frecuentes",
         "description": "<p>Todo lo que necesitas saber sobre nuestra crema y el cuidado de la piel sensible de tu bebé.</p>",
         "uppercase_heading": true,
-        "disable_top_spacing": false,
+        "disable_top_spacing": true,
         "disable_bottom_spacing": true
       }
     },
@@ -1119,15 +1106,12 @@
     "insta_stories_HYTmaT",
     "section_divider_LrJCFH",
     "layered_images_with_text_tXj8WJ",
-    "image_with_text_overlay_HWBgTc",
+    "background_video_H6Feae",
     "before_after_image_Qf9kMC",
     "text_with_icons_q7yjEd",
-    "seqes_gradient_divider_9X8qrf",
     "testimonials_3eWjHg",
     "ingredients_gallery",
-    "seqes_gradient_divider_fanEdT",
-    "multicolumn_fH3XAG",
-    "seqes_comparison_table_xBUAHL",
+    "logo_list_7UUDBA",
     "collapsible_content_KNxP6C",
     "spacer_bottom",
     "product-recommendations"

@@ -11,10 +11,6 @@
   "current": {
     "heading_font": "sans_serif_n4",
     "custom_heading_font_choice": "gilroy",
-    "gilroy_regular_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-light-webfont.woff2?v=1754577929",
-    "gilroy_medium_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-bold.woff?v=1754581875",
-    "gilroy_semibold_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-bold.woff?v=1754581875",
-    "gilroy_bold_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-extrabold-webfont.woff2?v=1754577928",
     "heading_font_scale": 100,
     "heading_font_line_height_scale": 100,
     "body_font": "serif",
@@ -22,7 +18,7 @@
     "body_font_scale": 100,
     "body_font_line_height_scale": 90,
     "announcement_font_scale": 120,
-    "navigation_font_scale": 120,
+    "navigation_font_scale": 100,
     "navigation_uppercase": false,
     "product_title_font_scale": 110,
     "product_title_line_height_scale": 80,
@@ -33,7 +29,7 @@
     "color_body": "{{ shop.brand.colors.primary[0].background }}",
     "color_accent": "{{ shop.brand.colors.primary[1].background }}",
     "color_border": "{{ shop.brand.colors.primary[0].foreground }}",
-    "color_input_border": "{{ shop.brand.colors.secondary[0].foreground }}",
+    "color_input_border": "{{ shop.brand.colors.primary[0].background }}",
     "color_announcement_bar_text": "#003b3d",
     "color_announcement_bar_bg": "{{ shop.brand.colors.secondary[0].background }}",
     "color_header_bg": "{{ shop.brand.colors.primary[0].background }}",
@@ -41,7 +37,7 @@
     "color_header_links": "{{ shop.brand.colors.primary[0].foreground }}",
     "color_header_links_hover": "{{ shop.brand.colors.secondary[0].background }}",
     "color_header_icons": "{{ shop.brand.colors.primary[0].foreground }}",
-    "color_header_border": "{{ shop.brand.colors.secondary[0].foreground }}",
+    "color_header_border": "#003b3d",
     "solid_button_background": "#003b3d",
     "solid_button_label": "#ffffff",
     "outline_button_label": "{{ shop.brand.colors.primary[0].background }}",
@@ -53,14 +49,10 @@
     "color_footer_text": "{{ shop.brand.colors.primary[0].foreground }}",
     "color_footer_link": "{{ shop.brand.colors.primary[0].foreground }}",
     "color_footer_link_hover": "{{ shop.brand.colors.secondary[0].background }}",
-    "color_footer_border": "{{ shop.brand.colors.secondary[0].foreground }}",
+    "color_footer_border": "{{ shop.brand.colors.secondary[1].background }}",
     "color_footer_bg": "{{ shop.brand.colors.primary[0].background }}",
     "section_spacing_desktop": 50,
     "button_border_radius": 3,
-    "social_facebook_link": "https://www.facebook.com/veterinaria.lascondes/",
-    "social_instagram_link": "https://www.instagram.com/vetlascondes/",
-    "social_tiktok_link": "https://www.tiktok.com/@vetlascondes",
-    "social_youtube_link": "https://www.youtube.com/@VeterinariaLasCondes",
     "social_share_twitter": false,
     "social_share_pinterest": false,
     "product_card_spacing": "large",
@@ -69,21 +61,32 @@
     "products_hover_images_count": 3,
     "products_hover_dots": false,
     "enable_quick_add": false,
-    "enable_quick_view": true,
+    "enable_quick_view": false,
     "show_products_subtitle": false,
     "show_products_rating": false,
     "show_products_swatches": false,
     "show_size_options": false,
     "badge_position": "top left",
+    "color_badge_sale": "#d62828",
     "cart_terms_conditions_enable": true,
     "cart_terms_conditions_page": "shopify://policies/terms-of-service",
     "cart_recommendations": true,
+    "cart_drawer_cart_button": true,
+    "cart_drawer_checkout_button": false,
+    "free_shipping": true,
+    "free_shipping_minimum": "$40.000",
     "search_menu": "main-menu",
     "search_product_collection": "balms",
     "currency_code_enabled": false,
     "lazy_loading": true,
     "custom_html_head": "<meta name=\"google-site-verification\" content=\"9ni0-KrmdqMU3unW-2hCEwOHcx4XKdeHfz3fkCYg7WA\">",
     "favicon": "shopify://shop_images/VLC_Despiece_Logo_2025-04.jpg",
+    "sq_cuotas_n": 3,
+    "sq_cuotas_minimo": 40000,
+    "gilroy_regular_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-light-webfont.woff2?v=1754577929",
+    "gilroy_medium_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-bold.woff?v=1754581875",
+    "gilroy_semibold_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-bold.woff?v=1754581875",
+    "gilroy_bold_url": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/gilroy-extrabold-webfont.woff2?v=1754577928",
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
@@ -91,27 +94,46 @@
           "03563edc-5c33-49b7-b848-878d67e0c6b4": {
             "type": "text",
             "settings": {
-              "icon": "ruler",
-              "text": "Add campaign text here.",
+              "icon": "leaf",
+              "text": "Más de 95 % de origen natural",
               "link": ""
             }
           },
           "b122c7d9-bfb2-4e2f-9044-8b7d1b325ec6": {
             "type": "text",
             "settings": {
-              "icon": "ruler",
-              "text": "Add campaign text here.",
+              "icon": "check_mark",
+              "text": "Testeado Dermatológicamente",
+              "link": ""
+            }
+          },
+          "c3d4e5f6-7890-abcd-ef12-345678901234": {
+            "type": "text",
+            "settings": {
+              "icon": "truck",
+              "text": "Despacho Gratis sobre $50.000",
+              "link": ""
+            }
+          },
+          "d4e5f6a7-8901-bcde-f123-456789012345": {
+            "type": "text",
+            "settings": {
+              "icon": "return",
+              "text": "Garantía de 30 días",
               "link": ""
             }
           }
         },
         "block_order": [
           "03563edc-5c33-49b7-b848-878d67e0c6b4",
-          "b122c7d9-bfb2-4e2f-9044-8b7d1b325ec6"
+          "b122c7d9-bfb2-4e2f-9044-8b7d1b325ec6",
+          "c3d4e5f6-7890-abcd-ef12-345678901234",
+          "d4e5f6a7-8901-bcde-f123-456789012345"
         ],
         "settings": {
-          "announcement_bar": false,
+          "announcement_bar": true,
           "announcement_bar_homepage_only": false,
+          "announcement_bar_layout": "marquee",
           "direction": "left",
           "speed": "20s"
         }
@@ -216,7 +238,19 @@
         }
       }
     },
-    "content_for_index": []
+    "content_for_index": [],
+    "blocks": {
+      "12948015482042402483": {
+        "type": "shopify://apps/mercado-pago-antifraud-plus/blocks/embed-block/b19ea721-f94a-4308-bee5-0057c043bac5",
+        "disabled": false,
+        "settings": {}
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      }
+    }
   },
   "presets": {
     "Default": {
@@ -725,9 +759,6 @@
       "section_spacing_mobile": 35,
       "section_spacing_desktop": 60,
       "button_border_radius": 50,
-      "social_facebook_link": "https://facebook.com/shopify",
-      "social_twitter_link": "https://twitter.com/shopify",
-      "social_instagram_link": "https://instagram.com/shopify",
       "product_card_spacing": "small",
       "product_content_alignment": "center",
       "product_aspect_ratio": "portrait",

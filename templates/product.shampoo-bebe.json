@@ -16,10 +16,21 @@
     "main-product": {
       "type": "main-product",
       "blocks": {
-        "sku_shampoo": {
+        "sku_ghdKTc": {
           "type": "sku",
           "settings": {
             "sku_style": "style_vendor"
+          }
+        },
+        "rating_stars_KGbTcc": {
+          "type": "rating_stars",
+          "settings": {
+            "rating": 4.8,
+            "label": "4.8/5 (120 reviews)",
+            "star_color": "#ffb800",
+            "bg_star_color": "#e0e0e0",
+            "size": 18,
+            "alignment": "flex-start"
           }
         },
         "title": {
@@ -30,26 +41,72 @@
             "show_custom_badges": false
           }
         },
+        "urgency_text_bk4yJw": {
+          "type": "urgency_text",
+          "settings": {
+            "text": "250ml FORMATO DE LANZAMIENTO",
+            "icon": "sell",
+            "filled_icon": true,
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "bold"
+          }
+        },
+        "text_nkpTCr": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "style_body"
+          }
+        },
         "seqes_it_skin_badge": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "Limpieza suave para cuero cabelludo sensible",
-            "text_color": "#FAA525",
+            "text": "Limpieza e hidratación para el cabello",
+            "text_color": "#faa525",
             "font_size": 17,
             "font_weight": "500",
             "font_style": "normal",
             "icon_type": "none",
+            "emoji": "",
+            "icon": "none",
             "icon_color": "#00393b",
             "enable_animation": false
+          }
+        },
+        "seqes_it_claim_5": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Permitido su uso en niños menores de 6 años",
+            "text_color": "",
+            "font_size": 14,
+            "font_weight": "400",
+            "font_style": "normal",
+            "icon_type": "none",
+            "emoji": "",
+            "icon": "none",
+            "icon_color": "#00393b",
+            "enable_animation": true
+          }
+        },
+        "text_ntWDmi": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "style_body"
           }
         },
         "seqes_it_claim_1": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "100% libre de sulfatos",
+            "text": "Dermatológicamente testeado",
+            "text_color": "",
             "font_size": 15,
             "font_weight": "500",
+            "font_style": "normal",
             "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
             "icon_color": "#00393b",
             "enable_animation": true
           }
@@ -57,10 +114,14 @@
         "seqes_it_claim_2": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "Activo anticaída COSMOS Approved",
+            "text": "Hipoalergénico — estudio clínico",
+            "text_color": "",
             "font_size": 15,
             "font_weight": "500",
+            "font_style": "normal",
             "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
             "icon_color": "#00393b",
             "enable_animation": true
           }
@@ -68,10 +129,14 @@
         "seqes_it_claim_3": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "Base limpiadora derivada del azúcar",
+            "text": "Sin aroma ni colorantes",
+            "text_color": "",
             "font_size": 15,
             "font_weight": "500",
+            "font_style": "normal",
             "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
             "icon_color": "#00393b",
             "enable_animation": true
           }
@@ -79,31 +144,73 @@
         "seqes_it_claim_4": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "96% ingredientes de origen natural",
+            "text": "Más de 95 % de origen natural",
+            "text_color": "",
             "font_size": 15,
             "font_weight": "500",
+            "font_style": "normal",
             "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
             "icon_color": "#00393b",
             "enable_animation": true
           }
         },
-        "seqes_it_claim_5": {
-          "type": "seqes_icon_text",
+        "text_dFTTTa": {
+          "type": "text",
           "settings": {
-            "text": "Hipoalergénico — estudio clínico",
-            "font_size": 15,
-            "font_weight": "500",
-            "icon_type": "bullet",
-            "icon_color": "#00393b",
-            "enable_animation": true
+            "text": "",
+            "text_style": "style_body"
           }
         },
-        "description_shampoo": {
+        "description_rTYcfB": {
           "type": "description",
           "settings": {
             "seo_text_max_height": 400,
             "seo_text_read_more": "Leer más",
             "seo_text_read_less": "Leer menos"
+          }
+        },
+        "reviews_slideshow_qrrpKE": {
+          "type": "reviews_slideshow",
+          "settings": {
+            "bg_color": "#f5f0eb",
+            "bg_opacity": 100,
+            "text_color": "#003b3d",
+            "star_color": "#faa525",
+            "photo_size": 44,
+            "text_size": 14,
+            "max_chars": 200,
+            "autoplay_speed": 5,
+            "badge_logo": "shopify://shop_images/Logo_Google.webp",
+            "badge_text": "Reseñas verificadas de Google",
+            "review_1_image": "shopify://shop_images/Foto_Mujer_Chilena_2.webp",
+            "review_1_name": "Rossana Ergas",
+            "review_1_text": "me tincó altiro, le dejó el pelo suave y no se le irritó nada el cuerito",
+            "review_1_stars": 5,
+            "review_2_image": "shopify://shop_images/Foto_Hombre_Chileno_3.webp",
+            "review_2_name": "Sebastián Arriagada",
+            "review_2_text": "había probado varios y siempre le quedaba medio seco… con este no, se nota la diferencia",
+            "review_2_stars": 4,
+            "review_3_image": "shopify://shop_images/Mujer_webp_4.webp",
+            "review_3_name": "Fernanda Soto",
+            "review_3_text": "al fin uno que no le deja la piel roja dsp del baño, me dio ene tranquilidad",
+            "review_3_stars": 5,
+            "review_4_name": "",
+            "review_4_text": "",
+            "review_4_stars": 5,
+            "review_5_name": "",
+            "review_5_text": "",
+            "review_5_stars": 5,
+            "review_6_name": "",
+            "review_6_text": "",
+            "review_6_stars": 5
+          }
+        },
+        "klaviyo_email_marketing_sms_form_embed_block_YHdU6T": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "01KP7F7SFN0PV4054WN2XZ8J9S"
           }
         },
         "variant_picker": {
@@ -129,90 +236,156 @@
             "show_gift_card_recipient": false
           }
         },
-        "text_guarantee": {
-          "type": "text",
-          "settings": {
-            "text": "GARANTÍA DE 30 DÍAS · DESPACHO GRATIS SOBRE $50.000",
-            "text_style": "style_vendor"
-          }
-        },
-        "faq_safe_shampoo": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "¿Es seguro para bebés y recién nacidos?",
-            "open": false,
-            "content": "<p>Sí. La fórmula fue evaluada en un <strong>estudio clínico con 50 voluntarios</strong> (Instituto Orlandi), confirmando su perfil hipoalergénico con <strong>0% de reacciones adversas</strong>. Su base limpiadora de glucósidos derivados del azúcar es mucho más suave que los sulfatos convencionales.</p>",
-            "page": "",
-            "custom_liquid": ""
-          }
-        },
-        "faq_sulfate_free": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "¿Por qué es libre de sulfatos?",
-            "open": false,
-            "content": "<p>Los sulfatos (SLS, SLES) son detergentes agresivos que pueden resecar el cuero cabelludo sensible del bebé. Seqes utiliza <strong>glucósidos de origen vegetal</strong> — tensioactivos derivados del azúcar — que limpian eficazmente sin irritar ni alterar el pH natural de la piel.</p>",
-            "page": "",
-            "custom_liquid": ""
-          }
-        },
-        "faq_hair_loss": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "¿Qué es el activo anticaída AnaGain?",
-            "open": false,
-            "content": "<p><strong>AnaGain</strong> es un activo obtenido del guisante orgánico (<em>Pisum sativum</em>) con certificación <strong>COSMOS Approved</strong>. Actúa estimulando las señales de crecimiento del folículo capilar. En nuestro shampoo, contribuye a fortalecer el cabello desde la raíz.</p>",
-            "page": "",
-            "custom_liquid": ""
-          }
-        },
-        "side_panel_shampoo": {
+        "95b7e00a-0453-4eb0-9cf0-1dae84d8b822": {
           "type": "side_panel",
           "settings": {
             "side_panel_1_label": "Ingredientes",
-            "side_panel_1_icon": "check_mark",
+            "side_panel_1_icon": "seqes_formula",
             "side_panel_1_content": "<p>{{ product.metafields.custom.ingredientes | metafield_tag }}</p>",
             "side_panel_1_page": "",
             "side_panel_2_label": "Modo de Uso",
-            "side_panel_2_icon": "question_mark",
+            "side_panel_2_icon": "seqes_instructions",
             "side_panel_2_content": "<p>{{ product.metafields.custom.modo_de_uso | metafield_tag }}</p>",
             "side_panel_2_page": "",
             "side_panel_3_label": "Advertencias",
-            "side_panel_3_icon": "return",
+            "side_panel_3_icon": "seqes_warning",
             "side_panel_3_content": "<p>{{ product.metafields.custom.advertencias | metafield_tag }}</p>",
-            "side_panel_3_page": ""
+            "side_panel_3_page": "",
+            "layout": "horizontal",
+            "center_icons": true,
+            "button_font_size": 12,
+            "content_font_size": 14
           }
         },
-        "share_shampoo": {
+        "seqes_it_guarantee": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Garantía de 30 días sin preguntas",
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "theme_icon",
+            "emoji": "",
+            "icon": "return",
+            "icon_color": "#003b3d",
+            "enable_animation": false
+          }
+        },
+        "seqes_it_shipping": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Despacho gratis en compras sobre $50.000",
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "theme_icon",
+            "emoji": "",
+            "icon": "truck",
+            "icon_color": "#003b3d",
+            "enable_animation": false
+          }
+        },
+        "faq_safe": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Es apto para piel sensible?",
+            "open": false,
+            "content": "<p>Sí. Está formulado justamente para eso. Sabemos que muchas guaguas reaccionan fácil, por eso usamos ingredientes más suaves y evitamos lo que normalmente irrita.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "faq_fragrance": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Le puede arder en los ojos?",
+            "open": false,
+            "content": "<p>Está formulado para ser suave, pero igual recomendamos evitar el contacto directo. En general no genera molestia, pero cada guagua es distinta.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "faq_dry_skin": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Se puede usar todos los días?",
+            "open": false,
+            "content": "<p>Sí. Está pensado para uso frecuente, ya que limpia sin resecar ni alterar el equilibrio natural del cuero cabelludo.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "image_fbM9GA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Ciencia_e_Innovacion.png",
+            "position": "text-center",
+            "image_link": ""
+          }
+        },
+        "side_panel_YWimqF": {
+          "type": "side_panel",
+          "settings": {
+            "side_panel_1_label": "Método de Pago",
+            "side_panel_1_icon": "price_tag",
+            "side_panel_1_content": "<p>Puedes pagar todas tus compras de manera segura con Redcompra y Tarjeta de Crédito a través de Mercado Pago. </p><p>Pago 3 cuotas sin interés con Tarjeta de Débito, pago 24 cuotas con Tarjeta de Crédito o transferencia bancaria a través de Fintoc seleccionando la opción de pago vía Ventipay.</p><p>Tu pago está 100% protegido con nosotros. Contamos con certificado de seguridad SSL para proteger todos los datos de nuestros clientes.</p>",
+            "side_panel_1_page": "",
+            "side_panel_2_label": "Despacho",
+            "side_panel_2_icon": "truck",
+            "side_panel_2_content": "<p>Despachamos con <strong>Blue Express</strong> a todo Chile continental.</p><p><strong>Tiempo de envío:</strong></p><ul><li><strong>Región Metropolitana:</strong> 2 a 5 días hábiles.</li><li><strong>Regiones norte, centro y sur:</strong> 3 a 7 días hábiles.</li><li><strong>Regiones extremas:</strong> 10 a 15 días hábiles.</li></ul><p>Durante eventos de alta demanda como <strong>Cyber Days, Navidad o Black Friday</strong>, los tiempos de<strong> despacho pueden extenderse</strong> debido al alto volumen de pedidos y la saturación de las empresas de transporte. Considera <strong>entre 2 y 3 días hábiles adicionales</strong> al plazo habitual.</p>",
+            "side_panel_2_page": "",
+            "side_panel_3_label": "Garantias",
+            "side_panel_3_icon": "return",
+            "side_panel_3_content": "<p>Puedes optar a la garantía de cambio o devolución<strong> </strong><em><strong>siempre que el producto esté sellado, con su empaque original intacto y sin uso</strong></em>, <em>hasta 30 días después de la fecha en que este haya sido recibido</em>, en el lugar donde el producto fue despachado.</p><p>Para cambios por motivos personales, será necesario realizar el pago del envío de la devolución hacia el lugar de origen, así como también el pago del reenvío del producto cambiado. El valor de cada uno va acorde a las tarifas establecidas en nuestra página web.</p><p>Si tu producto cumple con las condiciones de cambio y devolución, por favor escríbenos a contacto@seqes.cl para guiarte en el proceso.</p>",
+            "side_panel_3_page": "",
+            "layout": "horizontal",
+            "center_icons": true,
+            "button_font_size": 12,
+            "content_font_size": 14
+          }
+        },
+        "4fd23485-293f-46a0-8a4c-34d0e25ea41b": {
           "type": "share",
           "settings": {}
         }
       },
       "block_order": [
-        "sku_shampoo",
+        "sku_ghdKTc",
+        "rating_stars_KGbTcc",
         "title",
+        "urgency_text_bk4yJw",
+        "text_nkpTCr",
         "seqes_it_skin_badge",
+        "seqes_it_claim_5",
+        "text_ntWDmi",
         "seqes_it_claim_1",
         "seqes_it_claim_2",
         "seqes_it_claim_3",
         "seqes_it_claim_4",
-        "seqes_it_claim_5",
-        "description_shampoo",
+        "text_dFTTTa",
+        "description_rTYcfB",
+        "reviews_slideshow_qrrpKE",
+        "klaviyo_email_marketing_sms_form_embed_block_YHdU6T",
         "variant_picker",
         "buy_buttons",
-        "text_guarantee",
-        "faq_safe_shampoo",
-        "faq_sulfate_free",
-        "faq_hair_loss",
-        "side_panel_shampoo",
-        "share_shampoo"
+        "95b7e00a-0453-4eb0-9cf0-1dae84d8b822",
+        "seqes_it_guarantee",
+        "seqes_it_shipping",
+        "faq_safe",
+        "faq_fragrance",
+        "faq_dry_skin",
+        "image_fbM9GA",
+        "side_panel_YWimqF",
+        "4fd23485-293f-46a0-8a4c-34d0e25ea41b"
       ],
       "settings": {
         "full_width": true,
         "enable_sticky_info": true,
         "enable_sticky_add_to_cart": true,
         "show_taxes_included": true,
-        "media_layout": "thumbnails",
+        "media_layout": "grid",
         "display_slider_pagination": true,
         "media_aspect_ratio": "adapt",
         "display_captions": true,
@@ -221,161 +394,186 @@
         "enable_video_looping": false
       }
     },
-    "logo_list_shampoo": {
+    "logo_list_3g4EtA": {
       "type": "logo-list",
       "blocks": {
-        "logo_sulfatos": {
+        "logo_RLLtmX": {
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_sulfatos.webp",
             "link": ""
           }
         },
-        "logo_siliconas": {
+        "logo_Pw4iVy": {
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_siliconas.webp",
             "link": ""
           }
         },
-        "logo_parabenos": {
+        "logo_CwQrwD": {
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_parabenos.webp",
             "link": ""
           }
         },
-        "logo_gluten": {
+        "logo_PGm3XA": {
           "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/logo_libre_de_gluten.webp",
-            "link": ""
-          }
-        },
-        "logo_vegano": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/logo_producto_vegano.webp",
+            "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
             "link": ""
           }
         }
       },
-      "block_order": [
-        "logo_sulfatos",
-        "logo_siliconas",
-        "logo_parabenos",
-        "logo_gluten",
-        "logo_vegano"
-      ],
+      "block_order": ["logo_RLLtmX", "logo_Pw4iVy", "logo_CwQrwD", "logo_PGm3XA"],
       "settings": {
-        "heading": "",
-        "description": "",
-        "columns": 5,
-        "mobile_swipe": true,
+        "sq_animar": true,
+        "heading": "Libre de lo que sobra, llena de lo que importa",
+        "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
+        "columns": 4,
+        "mobile_swipe": false,
         "center_align": true,
-        "disable_top_spacing": false,
-        "disable_bottom_spacing": true
-      }
-    },
-    "customer_reviews_shampoo": {
-      "type": "seqes-testimonials",
-      "blocks": {
-        "review_1": {
-          "type": "testimonial",
-          "settings": {
-            "stars": 5,
-            "text": "Mi hija tenía el cuero cabelludo muy reseco y con escamas. Desde que usamos Seqes, limpia super suave y ya no le queda irritado. Se nota que es diferente a los shampoos de farmacia.",
-            "author": "Catalina G., mamá de Sofía (10 meses)",
-            "verified": true
-          }
-        },
-        "review_2": {
-          "type": "testimonial",
-          "settings": {
-            "stars": 5,
-            "text": "No tiene olor a nada y eso me encanta. La mayoría de los shampoos de bebé tienen fragancias innecesarias. Este limpia bien, no irrita y el pelo queda suavecito. Muy contenta.",
-            "author": "María José S., mamá de Benjamín (16 meses)",
-            "verified": true
-          }
-        },
-        "review_3": {
-          "type": "testimonial",
-          "settings": {
-            "stars": 5,
-            "text": "Buscaba un shampoo sin sulfatos de verdad para mi bebé. Seqes cumple y además tiene activos anticaída. Lo uso también yo y noto la diferencia. Muy buena calidad.",
-            "author": "Daniela V., mamá de Amanda (2 años)",
-            "verified": true
-          }
-        },
-        "review_4": {
-          "type": "testimonial",
-          "settings": {
-            "stars": 5,
-            "text": "La espuma es suave, no como otros que hacen un montón de espuma con sulfatos. Se nota que es un producto pensado de verdad para pieles sensibles. Lo recomiendo totalmente.",
-            "author": "Constanza M., mamá de Lucas (7 meses)",
-            "verified": true
-          }
-        }
-      },
-      "block_order": [
-        "review_1",
-        "review_2",
-        "review_3",
-        "review_4"
-      ],
-      "settings": {
-        "subheading": "Lo que dicen las mamás",
-        "heading": "Opiniones reales de quienes ya probaron Seqes",
-        "columns": 2,
-        "bg_color": "#f5f0eb",
-        "text_color": "#003b3d",
-        "accent_color": "#FAA525",
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
     },
-    "layered_images_shampoo": {
-      "type": "layered-images-with-text",
+    "section_divider_Bky4ga": {
+      "type": "section-divider",
+      "name": "Section divider",
+      "settings": {
+        "shape": "waves_3",
+        "flip_horizontal": false,
+        "flip_vertical": false,
+        "shape_color": "#003b3d",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "insta_stories_HYTmaT": {
+      "type": "insta-stories",
       "blocks": {
-        "subheading_shampoo": {
-          "type": "subheading",
+        "user_iktzdg": {
+          "type": "user",
           "settings": {
-            "text": "Cuero cabelludo delicado"
+            "username": "cl89santeli",
+            "verified": true,
+            "profile_picture": "shopify://shop_images/Mujer_webp_3.webp",
+            "close_friends": false,
+            "story_1_video": "shopify://files/videos/Shampoo IG Video 1 webm.webm",
+            "story_1_media_fit": "cover",
+            "story_1_time_posted": "10m",
+            "story_1_bg": "#282828",
+            "story_2_media_fit": "contain",
+            "story_2_time_posted": "1h",
+            "story_2_bg": "#282828",
+            "story_3_media_fit": "contain",
+            "story_3_time_posted": "4h",
+            "story_3_bg": "#282828"
           }
         },
-        "heading_shampoo": {
-          "type": "heading",
+        "user_aDnHLC": {
+          "type": "user",
           "settings": {
-            "text": "El cuero cabelludo del bebé necesita limpieza sin agresión",
-            "heading_size": "h3"
+            "username": "ramosilla",
+            "verified": false,
+            "profile_picture": "shopify://shop_images/Mujer_webp_8.webp",
+            "close_friends": false,
+            "story_1_video": "shopify://files/videos/Shampoo Video 2 webm_b543055d-f884-4bf1-a731-4ce2f805c212.webm",
+            "story_1_media_fit": "contain",
+            "story_1_time_posted": "10m",
+            "story_1_bg": "#282828",
+            "story_2_media_fit": "contain",
+            "story_2_time_posted": "1h",
+            "story_2_bg": "#282828",
+            "story_3_media_fit": "contain",
+            "story_3_time_posted": "4h",
+            "story_3_bg": "#282828"
           }
         },
-        "text_shampoo": {
-          "type": "text",
+        "user_dTXRUG": {
+          "type": "user",
           "settings": {
-            "text": "<p>El cuero cabelludo de los bebés es <strong>más fino y permeable</strong> que el de un adulto. Los sulfatos y detergentes agresivos pueden alterar su pH natural, provocar <strong>resequedad, descamación o costra láctea</strong>.</p><p>Un shampoo suave con <strong>tensioactivos derivados del azúcar</strong> limpia eficazmente sin comprometer la barrera protectora del cuero cabelludo.</p>"
-          }
-        },
-        "button_shampoo": {
-          "type": "button",
-          "settings": {
-            "button_text": "Conoce nuestra fórmula",
-            "button_link": ""
+            "username": "arosa83",
+            "verified": true,
+            "profile_picture": "shopify://shop_images/Mujer_webp_9.webp",
+            "close_friends": true,
+            "story_1_video": "shopify://files/videos/Shampoo Video 3 webm.webm",
+            "story_1_media_fit": "contain",
+            "story_1_time_posted": "10m",
+            "story_1_bg": "#282828",
+            "story_2_media_fit": "contain",
+            "story_2_time_posted": "1h",
+            "story_2_bg": "#282828",
+            "story_3_media_fit": "contain",
+            "story_3_time_posted": "4h",
+            "story_3_bg": "#282828"
           }
         }
       },
-      "block_order": [
-        "subheading_shampoo",
-        "heading_shampoo",
-        "text_shampoo",
-        "button_shampoo"
-      ],
+      "block_order": ["user_iktzdg", "user_aDnHLC", "user_dTXRUG"],
+      "name": "Instagram stories",
       "settings": {
-        "image": "shopify://shop_images/Baby_Lotion_Webp.webp",
+        "visibility": "always-display",
+        "title": "Más que opiniones, resultados",
+        "heading_size": "h1",
+        "text": "<p>Testimonios reales de uso en piel sensible, donde la formulación hace la diferencia.</p>",
+        "button_label": "",
+        "link": "",
+        "bg_color": "#003b3d",
+        "text_color": "#ffffff",
+        "heading_color": "#ffffff",
+        "bubble_size_desktop": 5.5,
+        "bubble_size_mobile": 6,
+        "autoplay_speed": 5,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "section_divider_LrJCFH": {
+      "type": "section-divider",
+      "name": "Section divider",
+      "settings": {
+        "shape": "waves_3",
+        "flip_horizontal": true,
+        "flip_vertical": true,
+        "shape_color": "#003b3d",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "layered_images_with_text_tXj8WJ": {
+      "type": "layered-images-with-text",
+      "blocks": {
+        "subheading_gULkCL": {
+          "type": "subheading",
+          "settings": {
+            "text": "Más sensible de lo que parece"
+          }
+        },
+        "heading_jMdrqh": {
+          "type": "heading",
+          "settings": {
+            "text": "El cuero cabelludo también necesita cuidado",
+            "heading_size": "h3"
+          }
+        },
+        "text_RnzK9d": {
+          "type": "text",
+          "settings": {
+            "text": "<p>El cuero cabelludo del bebé es <strong>más delgado y sensible que el de un adulto</strong>, por lo que puede perder hidratación con mayor facilidad y reaccionar frente a productos demasiado agresivos.<br/><br/>Esto puede generar <strong>resequedad, irritación o incomodidad</strong>, incluso cuando no es evidente a simple vista.<br/><br/>Un shampoo adecuado ayuda a limpiar suavemente, <strong>respetar el equilibrio natural de la piel y mantener el cuero cabelludo protegido</strong> desde los primeros usos.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": ["subheading_gULkCL", "heading_jMdrqh", "text_RnzK9d"],
+      "settings": {
+        "image": "shopify://shop_images/baby-scratching-head_webp.webp",
         "image_ratio": "square",
-        "image_2": "shopify://shop_images/2616858.webp",
+        "image_2": "shopify://shop_images/Baby_Bathing_1_Webp.webp",
         "image_ratio_2": "adapt",
-        "image_3": "shopify://shop_images/newborn-skin-peeling-1165471859-770x533-1_jpg.webp",
+        "image_3": "shopify://shop_images/Baby_Bathing_2_Webp.webp",
         "image_ratio_3": "adapt",
         "full_width": true,
         "layout": "image_first",
@@ -385,146 +583,164 @@
         "disable_bottom_spacing": false
       }
     },
-    "seqes_claims_marquee_shampoo": {
-      "type": "seqes-claims-marquee",
-      "blocks": {
-        "claim_1": {
-          "type": "claim",
-          "settings": {
-            "text": "Libre de Sulfatos"
-          }
-        },
-        "claim_2": {
-          "type": "claim",
-          "settings": {
-            "text": "Libre de Siliconas"
-          }
-        },
-        "claim_3": {
-          "type": "claim",
-          "settings": {
-            "text": "Libre de Parabenos"
-          }
-        },
-        "claim_4": {
-          "type": "claim",
-          "settings": {
-            "text": "Base de Glucósidos"
-          }
-        },
-        "claim_5": {
-          "type": "claim",
-          "settings": {
-            "text": "COSMOS Approved"
-          }
-        },
-        "claim_6": {
-          "type": "claim",
-          "settings": {
-            "text": "Libre de Fragancia"
-          }
-        },
-        "claim_7": {
-          "type": "claim",
-          "settings": {
-            "text": "Vegano"
-          }
-        },
-        "claim_8": {
-          "type": "claim",
-          "settings": {
-            "text": "Biodegradable"
-          }
-        }
-      },
-      "block_order": [
-        "claim_1",
-        "claim_2",
-        "claim_3",
-        "claim_4",
-        "claim_5",
-        "claim_6",
-        "claim_7",
-        "claim_8"
-      ],
+    "background_video_H6Feae": {
+      "type": "background-video",
+      "name": "Background video",
       "settings": {
-        "speed": "22s",
-        "check_color": "#8E9F78",
-        "font_size": 20,
-        "section_width": "full-width-row"
-      }
-    },
-    "image_with_text_overlay_shampoo": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "subheading_science": {
-          "type": "subheading",
-          "settings": {
-            "text": "Activos con certificación internacional"
-          }
-        },
-        "heading_science": {
-          "type": "heading",
-          "settings": {
-            "text": "AnaGain — Activo anticaída COSMOS Approved",
-            "heading_size": "h1-large"
-          }
-        },
-        "text_science": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Obtenido del guisante orgánico (<em>Pisum sativum</em>), <strong>AnaGain</strong> estimula las señales moleculares del folículo capilar para promover el crecimiento del cabello. Un activo validado científicamente con certificación <strong>COSMOS</strong> para cosmética natural.</p>",
-            "description_size": "medium"
-          }
-        },
-        "button_science": {
-          "type": "button",
-          "settings": {
-            "button_text": "Descubre más",
-            "button_link": "",
-            "button_outline": false
-          }
-        }
-      },
-      "block_order": [
-        "subheading_science",
-        "heading_science",
-        "text_science",
-        "button_science"
-      ],
-      "settings": {
-        "section_width": "grid",
-        "image": "shopify://shop_images/long-forest-path.jpg",
-        "image_parallax": false,
         "desktop_height": "desktop-height-550",
         "mobile_height": "mobile-height-500",
-        "content_width": "large",
-        "content_position": "bottom-center",
-        "text_alignment": "center",
-        "overlay_color": "#003b3d",
-        "overlay_opacity": 50,
+        "full_width": true,
+        "subheading": "Biotecnología vegetal avanzada",
+        "heading": "Péptidos de arveja de alta pureza",
+        "text": "Mediante procesos de biotecnología, las proteínas de arveja (Pisum sativum) se transforman en péptidos de bajo peso molecular capaces de interactuar con la fibra capilar y el cuero cabelludo.\nEste activo ayuda a mejorar la resistencia del cabello, aportar suavidad y mantener el equilibrio natural de la piel, combinando eficacia y origen vegetal en una sola fórmula.",
+        "lightbox_button": false,
+        "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_hosted": "shopify://files/videos/Video Pissum Sativum Runway Webm.webm",
+        "overlay_opacity": 25,
         "disable_top_spacing": true,
         "disable_bottom_spacing": true
       }
     },
-    "gradient_fade_down_shampoo": {
-      "type": "seqes-gradient-divider",
-      "settings": {
-        "color": "#003B3D",
-        "height": 100,
-        "direction": "bottom_to_top"
-      }
-    },
-    "ingredients_gallery_shampoo": {
-      "type": "gallery",
+    "before_after_image_Qf9kMC": {
+      "type": "before-after-image",
       "blocks": {
-        "ingredient_anagain": {
+        "image_VVqgxA": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Alerce_Webp_Square.webp",
-            "subheading": "Activo anticaída certificado",
-            "title": "AnaGain (Pisum Sativum)",
-            "text": "Péptido vegetal COSMOS Approved que estimula las señales de crecimiento del folículo capilar. Fortalece el cabello desde la raíz.",
+            "image": "shopify://shop_images/allergiic_scalp_webp.webp",
+            "title": "Cuero Cabelludo Dañado",
+            "heading_size": "h3",
+            "heading_position": "top",
+            "text_color": "#ffffff",
+            "overlay_color": "#ffffff",
+            "overlay_opacity": 0
+          }
+        },
+        "image_cRFMkT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/healthy_scalp_webp.webp",
+            "title": "Cuero Cabelludo Sano",
+            "heading_size": "h3",
+            "heading_position": "top",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": ["image_VVqgxA", "image_cRFMkT"],
+      "settings": {
+        "heading": "¿Has visto esto en el cuero cabelludo de tu bebé?",
+        "heading_left": false,
+        "description": "<p>La <strong>resequedad, descamación o falta de suavidad</strong> pueden ser señales de un cuero cabelludo desequilibrado que necesita limpieza suave y cuidado adecuado.<br/></p>",
+        "desktop_height": "desktop-height-450",
+        "mobile_height": "mobile-height-350",
+        "full_width": true,
+        "initial_position": 75,
+        "line_color": "#ffffff",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": true
+      }
+    },
+    "text_with_icons_q7yjEd": {
+      "type": "text-with-icons",
+      "blocks": {
+        "icon_MQMEz6": {
+          "type": "icon",
+          "settings": {
+            "icon": "truck",
+            "image": "shopify://shop_images/Icon_Delivery_Truck.webp",
+            "heading": "DESPACHOS GRATIS",
+            "text": "<p>Por compras sobre $50.000</p>"
+          }
+        },
+        "icon_JTNVmQ": {
+          "type": "icon",
+          "settings": {
+            "icon": "ruler",
+            "image": "shopify://shop_images/Icon_Chile.webp",
+            "heading": "A TODO CHILE",
+            "text": "<p>De Arica a Punta Arenas</p>"
+          }
+        },
+        "icon_nrMNYB": {
+          "type": "icon",
+          "settings": {
+            "icon": "ruler",
+            "image": "shopify://shop_images/Icon_Warranty.webp",
+            "heading": "Pago 100% seguro",
+            "text": "<p>Tarjeta de Crédito, débito o transferencia</p>"
+          }
+        }
+      },
+      "block_order": ["icon_MQMEz6", "icon_JTNVmQ", "icon_nrMNYB"],
+      "name": "Text with icons",
+      "settings": {
+        "text_alignment": "left",
+        "icon_position": "left",
+        "icon_size": "large",
+        "heading_size": "large",
+        "mobile_swipe": true,
+        "color_bg": "#ffffff",
+        "color_heading": "#003b3d",
+        "color_text": "#003b3d",
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "testimonials_3eWjHg": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_ENNa6W": {
+          "type": "quote",
+          "settings": {
+            "stars": "4.5",
+            "text": "me pasaba que le lavaba el pelo y le quedaba como áspero, y a veces medio seco el cuerito… probé varios shampoos de guagua y eran todos más o menos iguales. Con este noté el cambio altiro, le deja el pelo suave y no le irrita nada. Me dio mucha más tranquilidad seguir usándolo.",
+            "author": "Raquel Espinoza, mamá de Emilia (8 meses)"
+          }
+        },
+        "quote_NPKM3M": {
+          "type": "quote",
+          "settings": {
+            "stars": "5",
+            "text": "al principio dudé caleta porque hay miles de shampoos y todos dicen ser suaves… pero este se siente distinto. No hace tanta espuma como otros, pero deja el pelo limpio de verdad y no le reseca. Siento que está mejor formulado, no es solo marketing.",
+            "author": "Camilo Rojas, papá de Mateo (1 año)"
+          }
+        },
+        "quote_D3waLP": {
+          "type": "quote",
+          "settings": {
+            "stars": "4",
+            "text": "mi hija tiene la piel súper sensible y siempre me daba miedo probar cosas nuevas… pero este me tincó por los ingredientes. Lo probé de a poco y cero reacción, al contrario, le dejó el pelo más suave y el cuero cabelludo mucho más normal. Ya no lo cambio.",
+            "author": "Javiera Morales, mamá de Sofía (19 meses)"
+          }
+        }
+      },
+      "block_order": ["quote_ENNa6W", "quote_NPKM3M", "quote_D3waLP"],
+      "name": "Testimonials",
+      "settings": {
+        "full_width": true,
+        "text_size": "small",
+        "pagination": "dots",
+        "autoplay": true,
+        "autoplay_length": 7,
+        "color_bg": "#ffffff",
+        "color_text": "#003b3d",
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "ingredients_gallery": {
+      "type": "gallery",
+      "blocks": {
+        "ddd1f3e8-2747-4567-b26e-30f23493a5cf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Pissum_Sativum_Webp.webp",
+            "subheading": "Fortaleza y suavidad",
+            "title": "Péptidos de Arveja",
+            "text": "Ayudan a fortalecer la fibra capilar, mejorar la suavidad del cabello y proteger el cuero cabelludo sin alterar su equilibrio natural.",
             "link_label": "",
             "link": "",
             "use_text_button": false,
@@ -532,13 +748,13 @@
             "product_list": []
           }
         },
-        "ingredient_murta": {
+        "6bdc1221-3d9f-4be8-b482-80341e02abcf": {
           "type": "image",
           "settings": {
             "image": "shopify://shop_images/Murta_Webp_Square.webp",
             "subheading": "Fruto nativo chileno",
             "title": "Extracto de Murta",
-            "text": "Rico en antioxidantes y vitamina C. Protege el cuero cabelludo y aporta vitalidad al cabello del bebé.",
+            "text": "Ingrediente botánico reconocido por sus propiedades antioxidantes, que ayudan a proteger el cuero cabelludo y mantener su equilibrio.",
             "link_label": "",
             "link": "",
             "use_text_button": false,
@@ -546,13 +762,13 @@
             "product_list": []
           }
         },
-        "ingredient_glucosides": {
+        "94831cdf-9641-4e12-9506-e140c83f2870": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Skin_Hydration_Webp_Square.webp",
-            "subheading": "Limpieza ultra-suave",
-            "title": "Glucósidos vegetales",
-            "text": "Tensioactivos derivados del azúcar y del coco — 100% origen vegetal. Limpian sin agredir, respetando el pH natural del cuero cabelludo.",
+            "image": "shopify://shop_images/Aceite_de_Almendras_Webp.webp",
+            "subheading": "Nutrición y cuidado",
+            "title": "Aceite de Almendras",
+            "text": "Aporta nutrición y suavidad al cabello, ayudando a mantener la hidratación y a evitar la resequedad del cuero cabelludo.",
             "link_label": "",
             "link": "",
             "use_text_button": false,
@@ -562,9 +778,9 @@
         }
       },
       "block_order": [
-        "ingredient_anagain",
-        "ingredient_murta",
-        "ingredient_glucosides"
+        "ddd1f3e8-2747-4567-b26e-30f23493a5cf",
+        "6bdc1221-3d9f-4be8-b482-80341e02abcf",
+        "94831cdf-9641-4e12-9506-e140c83f2870"
       ],
       "settings": {
         "columns_desktop": 3,
@@ -581,323 +797,142 @@
         "disable_bottom_spacing": true
       }
     },
-    "gradient_fade_up_shampoo": {
-      "type": "seqes-gradient-divider",
-      "settings": {
-        "color": "#003B3D",
-        "height": 100,
-        "direction": "top_to_bottom"
-      }
-    },
-    "results_stats_shampoo": {
-      "type": "results",
+    "logo_list_7UUDBA": {
+      "type": "logo-list",
       "blocks": {
-        "stat_natural": {
-          "type": "row",
+        "logo_eVJG3L": {
+          "type": "logo",
           "settings": {
-            "percentage": 96,
-            "row_text": "<p><strong>Ingredientes de origen natural</strong> certificados bajo norma ISO 16128. Base limpiadora de glucósidos vegetales + activos botánicos chilenos.</p>"
-          }
-        },
-        "stat_clinical": {
-          "type": "row",
-          "settings": {
-            "percentage": 100,
-            "row_text": "<p><strong>Tolerancia cutánea confirmada</strong> en estudio clínico con 50 voluntarios (Instituto Orlandi). Cero reacciones adversas reportadas.</p>"
-          }
-        },
-        "stat_surfactants": {
-          "type": "row",
-          "settings": {
-            "percentage": 100,
-            "row_text": "<p><strong>Tensioactivos de origen vegetal.</strong> Lauryl, Decyl y Coco Glucoside — derivados del azúcar y coco, 100% origen natural.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "stat_natural",
-        "stat_clinical",
-        "stat_surfactants"
-      ],
-      "settings": {
-        "visibility": "always-display",
-        "title": "Respaldado por la ciencia",
-        "heading_size": "h1",
-        "text": "<p>Cada ingrediente y cada afirmación está documentada en fichas técnicas y estudios clínicos independientes.</p>",
-        "bg_color": "#003b3d",
-        "text_color": "#ffffff",
-        "layout": "results_second",
-        "results_headline": "Nuestros números",
-        "results_headline_size": "h2",
-        "results_headline_alignment": "left",
-        "caption": "<p>Fuentes: Estudio Hipoalergénico Orlandi, Ficha Técnica AnaGain (Pisum Sativum), Índice de Naturalidad ISO 16128.</p>",
-        "button_label": "",
-        "button_style_secondary": false,
-        "atc_button_label": "",
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "comparison_table_shampoo": {
-      "type": "seqes-comparison-table",
-      "blocks": {
-        "row_surfactants": {
-          "type": "row",
-          "settings": {
-            "feature": "Base limpiadora",
-            "seqes_text": "Glucósidos vegetales derivados del azúcar (sin sulfatos)",
-            "market_text": "Sulfatos (SLS/SLES) — detergentes agresivos"
-          }
-        },
-        "row_fragrance": {
-          "type": "row",
-          "settings": {
-            "feature": "Fragancia",
-            "seqes_text": "Sin fragancia ni perfume",
-            "market_text": "Frecuentemente con perfume sintético"
-          }
-        },
-        "row_actives": {
-          "type": "row",
-          "settings": {
-            "feature": "Activos capilares",
-            "seqes_text": "AnaGain anticaída (COSMOS Approved) + Murta + Inulina",
-            "market_text": "Sin activos diferenciados"
-          }
-        },
-        "row_natural": {
-          "type": "row",
-          "settings": {
-            "feature": "Origen natural",
-            "seqes_text": "96% ingredientes de origen natural (ISO 16128)",
-            "market_text": "Porcentaje no declarado"
-          }
-        },
-        "row_clinical": {
-          "type": "row",
-          "settings": {
-            "feature": "Testeo clínico",
-            "seqes_text": "Estudio hipoalergénico con 50 voluntarios (Inst. Orlandi)",
-            "market_text": "Sin estudios clínicos publicados"
-          }
-        },
-        "row_silicones": {
-          "type": "row",
-          "settings": {
-            "feature": "Siliconas",
-            "seqes_text": "Libre de siliconas — no deja residuos en el cabello",
-            "market_text": "Frecuentemente con siliconas que acumulan residuos"
-          }
-        }
-      },
-      "block_order": [
-        "row_surfactants",
-        "row_fragrance",
-        "row_actives",
-        "row_natural",
-        "row_clinical",
-        "row_silicones"
-      ],
-      "settings": {
-        "eyebrow": "Lo que hace diferente a Seqes",
-        "title": "¿Por qué elegir nuestro shampoo?",
-        "intro": "<p>No todos los shampoos para bebé son iguales. La base limpiadora, los activos y la seguridad clínica marcan la diferencia.</p>",
-        "seqes_heading": "Seqes",
-        "market_heading": "Muchos shampoos del mercado",
-        "content_width": 1200,
-        "padding_top": 48,
-        "padding_bottom": 48,
-        "background_color": "#00393b",
-        "frame_color": "#a8e0c0",
-        "text_color": "#ffffff",
-        "muted_color": "#d4e1df",
-        "divider_color": "#2f5c5e"
-      }
-    },
-    "video_shampoo": {
-      "type": "video",
-      "settings": {
-        "heading": "Así se ve la diferencia",
-        "heading_left": false,
-        "description": "<p>Espuma suave, limpieza efectiva y cero irritación. Un shampoo pensado para lo más delicado.</p>",
-        "section_width": "grid",
-        "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "video_autoplay": false,
-        "aspect_ratio": "16-9",
-        "disable_top_spacing": false,
-        "disable_bottom_spacing": false
-      }
-    },
-    "multicolumn_shampoo": {
-      "type": "multicolumn",
-      "blocks": {
-        "col_sulfate_free": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/logo_libre_de_sulfatos.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "100% libre de sulfatos",
-            "text": "<p><strong>Base de glucósidos vegetales.</strong> Tensioactivos derivados del azúcar y coco que limpian sin agredir el cuero cabelludo sensible del bebé.</p>",
-            "link_label": "",
+            "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
             "link": ""
           }
         },
-        "col_cosmos": {
-          "type": "column",
+        "logo_MHyfdt": {
+          "type": "logo",
           "settings": {
-            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "Activo COSMOS Approved",
-            "text": "<p><strong>AnaGain (Pisum sativum).</strong> Péptido vegetal con certificación internacional que estimula el crecimiento capilar desde la raíz.</p>",
-            "link_label": "",
+            "image": "shopify://shop_images/logo_indice_origen_natural.webp",
             "link": ""
           }
         },
-        "col_clinical": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/logo_materiales_sustentables.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "Clínicamente testeado",
-            "text": "<p><strong>Estudio con 50 voluntarios.</strong> Evaluación hipoalergénica del Instituto Orlandi confirma 0% de reacciones adversas.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "col_clean": {
-          "type": "column",
+        "logo_Bxei7j": {
+          "type": "logo",
           "settings": {
             "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
-            "image_full_width": false,
-            "image_link": "",
-            "retina": true,
-            "title": "Clean Beauty vegano",
-            "text": "<p><strong>Fórmula biodegradable.</strong> Sin sulfatos, sin siliconas, sin parabenos, sin fragancia. Vegano y libre de crueldad animal.</p>",
-            "link_label": "",
+            "link": ""
+          }
+        },
+        "logo_CLnNBN": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
             "link": ""
           }
         }
       },
-      "block_order": [
-        "col_sulfate_free",
-        "col_cosmos",
-        "col_clinical",
-        "col_clean"
-      ],
+      "block_order": ["logo_eVJG3L", "logo_MHyfdt", "logo_Bxei7j", "logo_CLnNBN"],
       "settings": {
-        "heading": "¿Confiarías cualquier shampoo para tu guagua?",
-        "heading_left": false,
-        "description": "",
-        "full_width": true,
-        "display_type": "carousel",
-        "image_ratio": "adapt",
-        "columns_desktop": 4,
-        "text_alignment": "center",
-        "heading_size": "h5",
-        "mobile_swipe": true,
-        "show_progress_bar": true,
+        "sq_animar": true,
+        "heading": "¿Confiarías cualquier jabón y champú para el cabello de tu guagua?",
+        "description": "<p>Compromisos que puedes verificar</p>",
+        "columns": 4,
+        "mobile_swipe": false,
+        "center_align": true,
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
     },
-    "faq_shampoo": {
+    "collapsible_content_KNxP6C": {
       "type": "collapsible-content",
       "blocks": {
-        "faq_sulfates": {
+        "faq_ingredients_avoid": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Qué son los sulfatos y por qué evitarlos?",
+            "heading": "¿Este shampoo para bebé es apto para piel sensible?",
             "open": false,
-            "content": "<p>Los <strong>sulfatos (SLS, SLES)</strong> son detergentes económicos que generan mucha espuma pero pueden ser agresivos para el cuero cabelludo. Eliminan los aceites naturales de la piel, causando <strong>resequedad, irritación y descamación</strong>.</p><p>Seqes utiliza <strong>glucósidos de origen vegetal</strong> (Lauryl, Decyl y Coco Glucoside) — tensioactivos derivados del azúcar que limpian eficazmente sin alterar el pH ni resecar el cuero cabelludo del bebé.</p>",
+            "content": "<p>Sí. Este shampoo para bebé está formulado especialmente para piel sensible, utilizando ingredientes suaves que ayudan a limpiar el cuero cabelludo sin irritar ni alterar su equilibrio natural. Está pensado para bebés que reaccionan fácilmente a productos más agresivos.</p>",
             "page": "",
             "custom_liquid": ""
           }
         },
-        "faq_hypo_shampoo": {
+        "faq_hypoallergenic": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Es hipoalergénico? ¿Cómo lo saben?",
+            "heading": "¿Se puede usar este shampoo de bebé todos los días?",
             "open": false,
-            "content": "<p>Sí. El perfil hipoalergénico de nuestro shampoo fue confirmado en un <strong>estudio clínico independiente realizado por el Instituto Orlandi</strong> con 50 voluntarios. Los resultados mostraron <strong>0% de reacciones adversas</strong>.</p><p>Esto significa que la fórmula fue diseñada y validada científicamente para minimizar el riesgo de irritación o alergia.</p>",
+            "content": "<p>Sí, este shampoo para bebé puede usarse a diario. Su fórmula limpia suavemente sin resecar el cuero cabelludo, ayudando a mantener la hidratación y el equilibrio natural de la piel incluso con uso frecuente.</p>",
             "page": "",
             "custom_liquid": ""
           }
         },
-        "faq_cradle_cap": {
+        "faq_natural_better": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Puede ayudar con la costra láctea?",
+            "heading": "¿Este shampoo para bebé puede causar irritación en los ojos?",
             "open": false,
-            "content": "<p>La costra láctea es una forma de <strong>dermatitis seborreica</strong> común en recién nacidos. Aunque no es una condición médica que un shampoo pueda curar, usar una fórmula <strong>sin sulfatos, sin fragancia y con activos suaves</strong> puede ayudar a no agravar la condición y a mantener el cuero cabelludo limpio sin irritarlo.</p><p>Seqes limpia con glucósidos vegetales suaves e incluye <strong>inulina prebiótica</strong> que apoya el equilibrio del microbioma del cuero cabelludo.</p>",
+            "content": "<p>Está formulado para ser suave y respetuoso con la piel del bebé, pero siempre recomendamos evitar el contacto directo con los ojos. En general, no genera molestias, ya que no contiene agentes limpiadores agresivos.</p>",
             "page": "",
             "custom_liquid": ""
           }
         },
-        "faq_age_shampoo": {
+        "faq_age": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Desde qué edad se puede usar?",
+            "heading": "¿Desde qué edad se puede usar un shampoo para bebé como este?",
             "open": false,
-            "content": "<p>Seqes puede utilizarse <strong>desde los primeros meses de vida</strong>. Al no contener sulfatos, fragancia ni ingredientes agresivos, es seguro para el cuero cabelludo delicado de recién nacidos y bebés.</p>",
+            "content": "<p>Este shampoo para bebé puede utilizarse desde los primeros meses de vida, ya que está diseñado para la piel delicada del cuero cabelludo del bebé y no contiene ingredientes agresivos que puedan afectar su barrera cutánea.</p>",
             "page": "",
             "custom_liquid": ""
           }
         },
-        "faq_glucosides": {
+        "faq_atopic": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Qué son los glucósidos y de dónde vienen?",
+            "heading": "¿Por qué este shampoo hace menos espuma que otros shampoos de bebé?",
             "open": false,
-            "content": "<p>Los <strong>glucósidos</strong> son tensioactivos (agentes limpiadores) derivados de azúcares y aceites vegetales como el coco. A diferencia de los sulfatos, los glucósidos son <strong>100% de origen natural</strong>, biodegradables y especialmente suaves.</p><p>En nuestro shampoo usamos Lauryl Glucoside, Decyl Glucoside y Coco Glucoside — una combinación que limpia eficazmente sin agredir la piel ni el cabello.</p>",
+            "content": "<p>Este shampoo utiliza agentes de limpieza más suaves, por lo que genera una espuma más ligera. A diferencia de otros shampoos con tensioactivos más fuertes, limpia eficazmente sin resecar ni dañar el cuero cabelludo del bebé.</p>",
             "page": "",
             "custom_liquid": ""
           }
         },
-        "faq_anagain_detail": {
+        "faq_pharmacy": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿El activo anticaída funciona en bebés?",
+            "heading": "¿Este shampoo para bebé ayuda a evitar la resequedad del cuero cabelludo?",
             "open": false,
-            "content": "<p><strong>AnaGain</strong> es un péptido del guisante orgánico (<em>Pisum sativum</em>) con certificación <strong>COSMOS Approved</strong> que estimula las señales de crecimiento del folículo capilar.</p><p>En bebés, su función principal es <strong>fortalecer el cabello desde la raíz</strong> y apoyar un crecimiento saludable. Es un activo seguro, suave y de origen natural que complementa la limpieza delicada del shampoo.</p>",
+            "content": "<p>Sí. Su fórmula incluye ingredientes humectantes que ayudan a mantener la hidratación natural del cuero cabelludo del bebé, evitando la resequedad y ayudando a proteger la barrera cutánea.</p>",
             "page": "",
             "custom_liquid": ""
           }
         },
-        "faq_pharmacy_shampoo": {
+        "faq_when_apply": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "¿Cuál es la diferencia con shampoos de farmacia?",
+            "heading": "¿Qué hace diferente a este shampoo para bebé frente a otros del mercado?",
             "open": false,
-            "content": "<p>La mayoría de shampoos de farmacia para bebé usan <strong>sulfatos como base limpiadora</strong> y contienen fragancias sintéticas. Seqes se diferencia por:</p><p>• <strong>Glucósidos vegetales</strong> en vez de sulfatos<br/>• <strong>Activo anticaída AnaGain</strong> con certificación COSMOS<br/>• <strong>96% ingredientes de origen natural</strong> (ISO 16128)<br/>• <strong>Estudio hipoalergénico</strong> con 0% reacciones adversas<br/>• <strong>Sin fragancia, sin siliconas, sin parabenos</strong></p>",
+            "content": "<p>La diferencia está en la formulación. Este shampoo para bebé está desarrollado para respetar la barrera cutánea, utilizar ingredientes de alta calidad y cuidar la piel sensible del bebé, no solo limpiar. Está pensado para un uso seguro y constante.</p>",
             "page": "",
             "custom_liquid": ""
           }
         }
       },
       "block_order": [
-        "faq_sulfates",
-        "faq_hypo_shampoo",
-        "faq_cradle_cap",
-        "faq_age_shampoo",
-        "faq_glucosides",
-        "faq_anagain_detail",
-        "faq_pharmacy_shampoo"
+        "faq_ingredients_avoid",
+        "faq_hypoallergenic",
+        "faq_natural_better",
+        "faq_age",
+        "faq_atopic",
+        "faq_pharmacy",
+        "faq_when_apply"
       ],
       "settings": {
         "heading": "Preguntas frecuentes",
-        "description": "<p>Todo lo que necesitas saber sobre nuestro shampoo y el cuidado del cuero cabelludo de tu bebé.</p>",
+        "description": "<p>Todo lo que necesitas saber sobre nuestro jabón y champú y el cuidado del cuero cabelludo y pelo de tu bebé.</p>",
         "uppercase_heading": true,
-        "disable_top_spacing": false,
+        "disable_top_spacing": true,
         "disable_bottom_spacing": true
       }
     },
-    "spacer_bottom_shampoo": {
+    "spacer_bottom": {
       "type": "spacer",
       "settings": {
         "spacer_mobile": 0,
@@ -908,10 +943,11 @@
     },
     "product-recommendations": {
       "type": "product-recommendations",
+      "disabled": true,
       "settings": {
         "heading": "Completa el cuidado de tu bebé",
         "heading_left": false,
-        "description": "<p>Combina nuestro shampoo con la crema corporal Seqes para una rutina completa de protección e hidratación.</p>",
+        "description": "<p>Descubre más productos Seqes diseñados para la piel más delicada.</p>",
         "full_width": false,
         "mobile_swipe": true,
         "disable_top_spacing": false,
@@ -922,20 +958,19 @@
   "order": [
     "breadcrumbs",
     "main-product",
-    "logo_list_shampoo",
-    "customer_reviews_shampoo",
-    "layered_images_shampoo",
-    "seqes_claims_marquee_shampoo",
-    "image_with_text_overlay_shampoo",
-    "gradient_fade_down_shampoo",
-    "ingredients_gallery_shampoo",
-    "gradient_fade_up_shampoo",
-    "results_stats_shampoo",
-    "comparison_table_shampoo",
-    "video_shampoo",
-    "multicolumn_shampoo",
-    "faq_shampoo",
-    "spacer_bottom_shampoo",
+    "logo_list_3g4EtA",
+    "section_divider_Bky4ga",
+    "insta_stories_HYTmaT",
+    "section_divider_LrJCFH",
+    "layered_images_with_text_tXj8WJ",
+    "background_video_H6Feae",
+    "before_after_image_Qf9kMC",
+    "text_with_icons_q7yjEd",
+    "testimonials_3eWjHg",
+    "ingredients_gallery",
+    "logo_list_7UUDBA",
+    "collapsible_content_KNxP6C",
+    "spacer_bottom",
     "product-recommendations"
   ]
 }

@@ -1,0 +1,237 @@
+/* Sellos animados (Seqes, 2026-12): el anillo de texto da una vuelta, el centro queda fijo.
+   Dos copias de la misma imagen recortadas con máscara; el borde interior del anillo está al 64 % del radio. */
+/* Centro real del círculo y radio del corte entre anillo y centro: vienen por imagen en el style del sello
+   (snippet sq-sello-trazo, modo 'estilo'); el corte cae en la franja blanca, donde no se nota. */
+.sq-sello {
+  --sq-cx: 50%;
+  --sq-cy: 50%;
+  --sq-r: 32%;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  margin: 0 auto;
+  line-height: 0;
+}
+/* El anillo va en el flujo normal: el sello mide exactamente lo mismo que la imagen original. */
+.sq-sello__anillo {
+  display: block;
+}
+.sq-sello__anillo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+/* Disco del color del anillo detrás de lo que gira: tapa el borde que la imagen trae recortado. */
+.sq-sello__anillo {
+  position: relative;
+}
+.sq-sello__anillo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    var(--sq-ro, 49.5%) var(--sq-ro, 49.5%) at var(--sq-cx) var(--sq-cy),
+    #00383a 0 99%,
+    transparent 100%
+  );
+}
+.sq-sello__anillo img {
+  position: relative;
+}
+/* Fondo blanco del centro: el ícono se dibuja sobre blanco mientras la imagen todavía no aparece. */
+.sq-sello__centro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), #fff 0 101%, transparent 102%);
+}
+.sq-sello__centro img {
+  position: relative;
+}
+/* El centro es la misma imagen encima, del mismo tamaño. */
+.sq-sello__centro {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.sq-sello__centro img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.sq-sello__anillo img {
+  transform-origin: var(--sq-cx) var(--sq-cy);
+  /* Dos cortes: adentro (el centro queda fijo) y afuera, justo pasado el borde del anillo, para que el fondo
+     casi blanco de la imagen no se vea girar como un cuadrado tenue. */
+  -webkit-mask:
+    radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), transparent 0 99%, #000 100%),
+    radial-gradient(calc(var(--sq-ro, 49.05%) + 0.7%) calc(var(--sq-ro, 49.05%) + 0.7%) at var(--sq-cx) var(--sq-cy), #000 0 99%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), transparent 0 99%, #000 100%) intersect,
+    radial-gradient(calc(var(--sq-ro, 49.05%) + 0.7%) calc(var(--sq-ro, 49.05%) + 0.7%) at var(--sq-cx) var(--sq-cy), #000 0 99%, transparent 100%);
+  mask-composite: intersect;
+}
+.sq-sello__centro img {
+  -webkit-mask: radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), #000 0 101%, transparent 102%);
+  mask: radial-gradient(var(--sq-r) var(--sq-r) at var(--sq-cx) var(--sq-cy), #000 0 101%, transparent 102%);
+}
+
+/* En el celular, los sellos van todos en una fila (sin deslizar) y de tamaño moderado. */
+@media only screen and (max-width: 767px) {
+  .logo-list__inner.sq-sellos,
+  .logo-list__inner.sq-sellos.swipe-on-mobile {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--logo-columns, 4), minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    width: 100%;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@keyframes sq-sello-vuelta {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sq-sello-otra {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sq-sellos.sq-visible .sq-sello__anillo img {
+  animation: sq-sello-vuelta 0.5s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+.sq-sellos.sq-visible > :nth-child(2) .sq-sello__anillo img {
+  animation-delay: 0.08s;
+}
+.sq-sellos.sq-visible > :nth-child(3) .sq-sello__anillo img {
+  animation-delay: 0.16s;
+}
+.sq-sellos.sq-visible > :nth-child(4) .sq-sello__anillo img {
+  animation-delay: 0.24s;
+}
+.sq-sellos.sq-visible > :nth-child(5) .sq-sello__anillo img {
+  animation-delay: 0.32s;
+}
+.sq-sellos .sq-girando .sq-sello__anillo img {
+  animation: sq-sello-otra 0.5s cubic-bezier(0.45, 0.05, 0.3, 1) both !important;
+}
+
+/* El ícono del centro se dibuja: la imagen real está siempre debajo y encima va una tapa del color del fondo
+   (snippet sq-sello-trazo). Cada línea del trazo abre la tapa (máscara), así que lo que aparece es la imagen
+   misma, no una segunda copia; al terminar, la tapa se desvanece. Sin JS o con movimiento reducido la tapa
+   nunca se muestra. Largos en unidades del dibujo. */
+.sq-sello__trazo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Colores fijados aquí (y no solo en el SVG) para que ninguna regla del tema sobre svg/path los cambie.
+   El guion parte 4 unidades antes del inicio de la línea: si partiera justo en el inicio, la punta redonda
+   dejaría un punto destapado antes de empezar. */
+.sq-sello__trazo path {
+  fill: none;
+  stroke: #000;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* Con px (= unidades del dibujo dentro del SVG): Firefox descarta un calc() sin unidades aquí y dejaba
+     el trazo entero, sin dibujo (2026-12-03). */
+  stroke-dasharray: calc(var(--l) * 1px) calc((var(--l) + 8) * 1px);
+  stroke-dashoffset: calc((var(--l) + 4) * 1px);
+}
+.sq-sello__trazo rect {
+  fill: #fff;
+  stroke: none;
+}
+.sq-sello__trazo circle {
+  fill: var(--sq-tapa, #fefefe);
+  stroke: none;
+}
+.logo-list__logo:nth-child(2) {
+  --sq-retraso: 0.12s;
+}
+.logo-list__logo:nth-child(3) {
+  --sq-retraso: 0.24s;
+}
+.logo-list__logo:nth-child(4) {
+  --sq-retraso: 0.36s;
+}
+.logo-list__logo:nth-child(5) {
+  --sq-retraso: 0.48s;
+}
+.text-with-icons__block:nth-child(2) {
+  --sq-retraso: 0.12s;
+}
+.text-with-icons__block:nth-child(3) {
+  --sq-retraso: 0.24s;
+}
+.text-with-icons__block:nth-child(4) {
+  --sq-retraso: 0.36s;
+}
+/* Sección "Texto con íconos": el sello ocupa exactamente la caja del ícono que fija el tema (icon-small a
+   icon-xlarge), con la imagen al mismo tamaño y en el mismo lugar que sin animación. Las reglas del tema
+   para img y svg dentro del ícono (alto 100 %, ancho auto, relleno del color del texto) no aplican aquí. */
+.text-with-icons__icon .sq-sello {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+}
+.text-with-icons__icon .sq-sello img {
+  width: 100%;
+  height: auto;
+}
+.text-with-icons__icon .sq-sello__trazo {
+  height: 100%;
+  fill: none;
+}
+@keyframes sq-trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* La tapa cubre el ícono mientras la lista espera a entrar en pantalla y durante el dibujo. */
+.sq-sellos.sq-pendiente .sq-sello__trazo {
+  opacity: 1;
+}
+.sq-sellos.sq-visible .sq-sello__trazo {
+  opacity: 1;
+  /* Terminado el dibujo, la tapa se va y queda la imagen entera (lo que faltara por destapar aparece aquí). */
+  animation: sq-sello-se-va 0.3s ease forwards;
+  animation-delay: calc(1.15s + var(--sq-retraso, 0s));
+}
+.sq-sellos.sq-visible .sq-sello__trazo path {
+  animation: sq-trazo var(--t) linear forwards;
+  animation-delay: calc(var(--d) + var(--sq-retraso, 0s) + 0.1s);
+}
+@keyframes sq-sello-se-va {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-sello__anillo img {
+    animation: none !important;
+  }
+  .sq-sello__trazo {
+    display: none;
+  }
+}
+
+/* Respaldo: si la sección no entrega el número de columnas, igual van 4 sellos por fila en el computador. */
+@media only screen and (min-width: 768px) {
+  .logo-list__inner.sq-sellos {
+    grid-template-columns: repeat(var(--logo-columns, 4), minmax(100px, 200px));
+  }
+}

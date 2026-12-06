@@ -1,0 +1,243 @@
+{%- comment -%}
+  Sección independiente "Ofertas por cantidad" (Seqes, 2026-12): foto, nombre, texto, opciones de 1, 2 o 3
+  unidades, cuotas, medios de pago y un botón que agrega al carrito y lleva al carrito.
+  Sirve para la portada o una landing. En la ficha de producto se usa el bloque "Seqes ofertas por cantidad".
+  El descuento real lo pone Shopify (descuentos automáticos nativos).
+{%- endcomment -%}
+{%- assign producto = section.settings.producto -%}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="sq-of-seccion section-{{ section.id }}-padding">
+  <div class="row">
+    <div class="small-12 columns">
+      {%- if producto == blank -%}
+        <p>Elige un producto en la configuración de la sección.</p>
+      {%- else -%}
+        {%- liquid
+          assign foto = section.settings.imagen | default: producto.featured_media.preview_image
+          assign variante = producto.selected_or_first_available_variant
+          assign precio = variante.price | divided_by: 100
+        -%}
+        <div class="sq-of-seccion__grid">
+          <div class="sq-of-seccion__foto">
+            {%- if foto != blank -%}
+              {{-
+                foto
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '400, 600, 800, 1000, 1200',
+                  sizes: '(min-width: 768px) 50vw, 100vw'
+              -}}
+            {%- endif -%}
+          </div>
+          <div class="sq-of-seccion__info">
+            {%- if section.settings.antetitulo != blank -%}
+              <p class="subheading">{{ section.settings.antetitulo | escape }}</p>
+            {%- endif -%}
+            <h2 class="sq-of-seccion__nombre h3">{{ section.settings.nombre | default: producto.title | escape }}</h2>
+            {%- if section.settings.texto != blank -%}
+              <div class="sq-of-seccion__texto rte">{{ section.settings.texto }}</div>
+            {%- endif -%}
+            {%- render 'sq-cuotas',
+              precio: precio,
+              uid: section.id
+            -%}
+            {%- render 'sq-ofertas-cantidad',
+              product: producto,
+              cfg: section.settings,
+              uid: section.id,
+              form_id: '',
+              modo: 'seccion'
+            -%}
+            {%- if variante.available -%}
+              <button type="button" class="button sq-of-seccion__boton" data-sq-of-comprar>
+                <span>{{ section.settings.boton | default: 'Agregar al carrito' | escape }}</span>
+              </button>
+            {%- else -%}
+              <button type="button" class="button sq-of-seccion__boton sold-out" disabled>
+                <span>{{ 'products.product.sold_out' | t }}</span>
+              </button>
+            {%- endif -%}
+            <p class="sq-of-seccion__error" data-sq-of-error role="alert" hidden></p>
+            {%- if section.settings.medios_pago and shop.enabled_payment_types != empty -%}
+              <div class="payment-icons">
+                {%- for type in shop.enabled_payment_types -%}
+                  <figure>{{ type | payment_type_svg_tag: class: 'payment-icons__icon' }}</figure>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Seqes ofertas cantidad",
+  "class": "section-sq-ofertas",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Con 'Descuento vinculado' el precio sale del descuento de Shopify (lo sincroniza el AIOS cada hora). Sin vínculo, los % son solo para mostrar: si cambias un %, cambia también el descuento."
+    },
+    { "type": "product", "id": "producto", "label": "Producto" },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Foto",
+      "info": "Si queda vacía, se usa la foto principal del producto."
+    },
+    { "type": "text", "id": "antetitulo", "label": "Antetítulo" },
+    { "type": "text", "id": "nombre", "label": "Nombre", "info": "Si queda vacío, se usa el nombre del producto." },
+    { "type": "richtext", "id": "texto", "label": "Texto" },
+    { "type": "text", "id": "boton", "label": "Texto del botón", "default": "Agregar al carrito" },
+    { "type": "checkbox", "id": "medios_pago", "label": "Mostrar medios de pago", "default": true },
+    { "type": "header", "content": "Opciones" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuántas cremas quieres llevar?" },
+    {
+      "type": "text",
+      "id": "nota",
+      "label": "Nota bajo las opciones",
+      "default": "El descuento se aplica en el carrito."
+    },
+    {
+      "type": "select",
+      "id": "seleccion_inicial",
+      "label": "Opción marcada al cargar",
+      "options": [
+        { "value": "1", "label": "1 unidad" },
+        { "value": "2", "label": "2 unidades" },
+        { "value": "3", "label": "3 unidades" }
+      ],
+      "default": "2"
+    },
+    { "type": "text", "id": "n1_texto", "label": "1 unidad: texto", "default": "1 unidad" },
+    { "type": "inline_richtext", "id": "n1_beneficio", "label": "1 unidad: beneficio" },
+    { "type": "image_picker", "id": "n1_imagen", "label": "1 unidad: foto" },
+    {
+      "type": "range",
+      "id": "n2_pct",
+      "label": "Descuento de la 2ª unidad",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 20,
+          "info": "Se muestra como '2ª al X %'. Shopify cobra la mitad parejo sobre las 2 (20 % → descuento automático de 10 % con mínimo 2 unidades)."
+    },
+    {
+      "type": "text",
+      "id": "n2_descuento",
+      "label": "Descuento vinculado (2 unidades)",
+      "info": "Código o nombre del descuento de Shopify (ej. PRUEBA2X u Oferta 2 cremas). Si se llena, el precio sale del descuento (% o monto fijo) y el % de arriba no se usa. Si es un código, el carrito lo pone y lo cambia solo según las unidades."
+    },
+    {
+      "type": "text",
+      "id": "n2_texto_desc",
+      "label": "Cinta adhesiva (2 unidades)",
+      "default": "{unidad} dcto. en la 2ª",
+      "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
+    },
+    { "type": "text", "id": "n2_texto", "label": "Texto principal (2 unidades)", "default": "2 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+    { "type": "inline_richtext", "id": "n2_beneficio", "label": "Texto explicativo (2 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+    { "type": "image_picker", "id": "n2_imagen", "label": "2 unidades: foto" },
+    {
+      "type": "range",
+      "id": "n3_pct",
+      "label": "Descuento de la 3ª unidad",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 25,
+          "info": "Se muestra como '3ª al Y %'. Shopify cobra (2ª + 3ª) / 3 parejo sobre las 3 (20 + 25 → descuento automático de 15 % con mínimo 3 unidades)."
+    },
+    {
+      "type": "text",
+      "id": "n3_descuento",
+      "label": "Descuento vinculado (3 unidades)",
+      "info": "Código o nombre del descuento de Shopify (ej. PRUEBA3X u Oferta 3 cremas). Si se llena, el precio sale del descuento (% o monto fijo) y el % de arriba no se usa. Si es un código, el carrito lo pone y lo cambia solo según las unidades."
+    },
+    {
+      "type": "text",
+      "id": "n3_texto_desc",
+      "label": "Cinta adhesiva (3 unidades)",
+      "default": "{unidad} dcto. en la 3ª",
+      "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
+    },
+    { "type": "text", "id": "n3_texto", "label": "Texto principal (3 unidades)", "default": "3 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+    { "type": "inline_richtext", "id": "n3_beneficio", "label": "Texto explicativo (3 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+    { "type": "image_picker", "id": "n3_imagen", "label": "3 unidades: foto" },
+    { "type": "header", "content": "4 a 6 unidades (solo carrito)" },
+    { "type": "paragraph", "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6." },
+    { "type": "text", "id": "n4_descuento", "label": "Código para 4 unidades" },
+    { "type": "text", "id": "n5_descuento", "label": "Código para 5 unidades" },
+    { "type": "text", "id": "n6_descuento", "label": "Código para 6 unidades" },
+    {
+      "type": "product",
+      "id": "regalo_producto",
+      "label": "Extra con 3 unidades (producto)",
+      "info": "Regalo, libro u otro producto: entra solo al carrito como una línea propia del pedido. Necesita un descuento automático 'Compra X, lleva Y' con el mismo %."
+    },
+    {
+      "type": "range",
+      "id": "regalo_pct",
+      "label": "Descuento del extra",
+      "info": "100 % = de regalo. Menos de 100 = el producto con ese %, sumado al total de la opción.",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "text",
+      "id": "regalo_etiqueta",
+      "label": "Texto del extra en el carrito y el pedido",
+      "default": "Por llevar 3 unidades"
+    },
+    { "type": "text", "id": "n1_cinta", "label": "1 unidad: etiqueta" },
+    { "type": "text", "id": "n2_cinta", "label": "2 unidades: etiqueta", "default": "La más comprada" },
+    { "type": "text", "id": "n3_cinta", "label": "3 unidades: etiqueta", "default": "La más conveniente" },
+    {
+      "type": "paragraph",
+      "content": "Cuotas sin interés: se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés."
+    },
+    { "type": "header", "content": "Espaciado" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Arriba",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Abajo",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [{ "name": "Seqes ofertas cantidad" }]
+}
+{% endschema %}

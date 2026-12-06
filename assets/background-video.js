@@ -27,8 +27,8 @@ if (!customElements.get('background-video')) {
 		}
 		disconnectedCallback() {
 			if ( document.body.classList.contains('animations-true') && typeof gsap !== 'undefined') {
-				this.tl.kill();
-				this.splittext.revert();
+				if (this.tl) this.tl.kill();
+				if (this.splittext) this.splittext.revert();
 			}
 		}
 		videoPlay(video_container) {
@@ -41,22 +41,22 @@ if (!customElements.get('background-video')) {
 			}, 10);
 		}
 		prepareAnimations() {
-			let section = this,
-					button_offset = 0;
+			let section = this;
 
-			section.tl = gsap.timeline({
-				scrollTrigger: {
-					trigger: section,
-					start: "top center"
-				}
-			});
+			const fontsReady = (typeof window.SeqesFontsReady === 'function')
+				? window.SeqesFontsReady(1500)
+				: (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve());
 
-			document.fonts.ready.then(function() {
+			fontsReady.then(function() {
+				let button_offset = 0;
+
 				section.splittext = new SplitText( section.querySelectorAll('h3, p'), {
 						type: 'lines, words',
 						linesClass: 'line-child'
 					}
 				);
+
+				section.tl = gsap.timeline({ paused: true });
 
 				if ( section.querySelector('h3')) {
 					let h3_duration = 0.7 + ( ( section.querySelectorAll('h3 .line-child div').length - 1 ) * 0.05 );
@@ -88,7 +88,38 @@ if (!customElements.get('background-video')) {
 						}, button_offset * 0.4);
 				}
 
+				if (typeof ScrollTrigger !== 'undefined') {
+					ScrollTrigger.create({
+						trigger: section,
+						start: "top center",
+						onEnter: function () { section.tl.play(); }
+					});
+				}
+
+				const rect = section.getBoundingClientRect();
+				if (rect.top < window.innerHeight && rect.bottom > 0) {
+					section.tl.play();
+				}
+
+				setTimeout(function () {
+					if (section.tl && !section.tl.isActive() && section.tl.progress() === 0) {
+						const r = section.getBoundingClientRect();
+						if (r.top < window.innerHeight && r.bottom > 0) {
+							section.tl.progress(1);
+						}
+					}
+				}, 2500);
 			});
+
+			setTimeout(function () {
+				section.querySelectorAll('h3, p, .video-lightbox-modal__button').forEach(function (el) {
+					const cs = getComputedStyle(el);
+					if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+						el.style.visibility = 'visible';
+						el.style.opacity = '';
+					}
+				});
+			}, 3000);
 		}
 	}
 	customElements.define('background-video', BackgroundVideo);

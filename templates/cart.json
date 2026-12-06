@@ -1,1 +1,65 @@
-{"sections":{"main-cart":{"type":"main-cart","settings":{"cart_notes_enable":true}},"product-recommendations":{"type":"product-recommendations","settings":{"heading":"You may also like","heading_left":false,"description":"<p>Describe your featured collection here<\/p>","full_width":true,"mobile_swipe":true,"disable_top_spacing":true,"disable_bottom_spacing":true}}},"order":["main-cart","product-recommendations"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-cart": {
+      "type": "main-cart",
+      "settings": {
+        "cart_notes_enable": true
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "heading_left": false,
+        "description": "<p>Describe your featured collection here</p>",
+        "full_width": true,
+        "mobile_swipe": true,
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "1796415920ca5919e5": {
+      "type": "apps",
+      "blocks": {
+        "blue_express_pickup_blue_ftNxtz": {
+          "type": "shopify://apps/blue-express/blocks/pickup_blue/26138e3a-a8c3-4fea-bd08-3a91b6bc16f3",
+          "settings": {
+            "status": true,
+            "titulo": "Selecciona tu método de envío más económico con Blue Express",
+            "descripcion": "<p>Retirando en un <strong>Punto Blue Express</strong> tu envío sale más barato. Esta opción solo la puedes elegir aquí.</p>",
+            "keyGoogle": "",
+            "idSeller": "",
+            "text_color": "#FCFCFC",
+            "button_background": "#146CFD",
+            "icon_color": "#FCFCFC",
+            "outline_color": "#146CFD",
+            "text_alignment": "right",
+            "button_alignment": "right"
+          }
+        }
+      },
+      "block_order": [
+        "blue_express_pickup_blue_ftNxtz"
+      ],
+      "settings": {
+        "section_width": "full-width-row",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
+    }
+  },
+  "order": [
+    "main-cart",
+    "product-recommendations",
+    "1796415920ca5919e5"
+  ]
+}

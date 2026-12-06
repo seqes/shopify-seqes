@@ -1,0 +1,252 @@
+{% doc %}
+  Guarda el primer y el ultimo contacto de la visita (UTM, ID de clic, referente, pagina de entrada)
+  y los IDs de GA4, y los escribe como atributos privados del carro (prefijo __sq_) para que lleguen
+  al pedido (order.customAttributes). Los atributos con __ no se ven en el checkout ni en Liquid.
+
+  Respeta el consentimiento de Shopify (Customer Privacy API): sin permiso de analitica no guarda
+  ni envia nada; sin permiso de marketing omite los IDs de clic y de anuncio.
+
+  El boton de pago dinamico ("Comprar ahora") crea su propio checkout sin pasar por el carro, asi
+  que la atribucion tambien va como propiedades privadas de linea (_sq_first, _sq_last, _sq_ga_cid).
+  Esos inputs quedan deshabilitados y solo se habilitan al tocar ese boton, para que el alta normal
+  al carro no parta la misma variante en dos lineas (el carro ya lleva los atributos __sq_).
+  Desde 2026-12-04 sq-ofertas.js intercepta el boton sin marca: pasa por el carro, saca esas propiedades de la
+  linea y escribe los atributos con window.sqAtributosCarro() antes de ir al pago. Las propiedades de linea
+  quedan solo de respaldo para un boton de marca (Shop Pay u otro), que no se puede interceptar.
+
+  @param {string} ga_stream - ID de medicion de GA4 sin el prefijo G-, para leer la cookie de sesion
+
+  @example
+  {% render 'sq-attribution', ga_stream: 'GYECVBNCGG' %}
+{% enddoc %}
+<script>
+  (function () {
+    var KEY = 'sq_attr';
+    var SYNC = 'sq_attr_sync';
+    var VENTANA = 30 * 864e5;
+    var GA_STREAM = {{ ga_stream | json }};
+    var CART_ITEMS = {{ cart.item_count | default: 0 }};
+    var CLICKS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'msclkid'];
+    var NO_REFERENTES = /(mercadopago|mercadolibre|webpay|transbank|flow\.cl|khipu|paypal|shopify\.com|shop\.app)/i;
+
+    function leer(k) {
+      try {
+        return JSON.parse(localStorage.getItem(k) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+    function guardar(k, v) {
+      try {
+        localStorage.setItem(k, JSON.stringify(v));
+      } catch (e) {}
+    }
+    function cookie(nombre) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + nombre + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    function corto(v) {
+      return v ? String(v).slice(0, 255) : '';
+    }
+
+    var p = new URLSearchParams(location.search);
+    var clic = '';
+    for (var i = 0; i < CLICKS.length; i++) {
+      if (p.get(CLICKS[i])) {
+        clic = CLICKS[i] + ':' + p.get(CLICKS[i]);
+        break;
+      }
+    }
+    var referente = '';
+    try {
+      var r = document.referrer ? new URL(document.referrer) : null;
+      if (r && r.hostname !== location.hostname && !NO_REFERENTES.test(r.hostname)) referente = r.hostname;
+    } catch (e) {}
+    var ahora = Date.now();
+    var conParametros = p.get('utm_source') || p.get('utm_medium') || p.get('utm_campaign') || clic;
+    var landing = corto(location.pathname);
+
+    function permisos() {
+      var cp = window.Shopify && window.Shopify.customerPrivacy;
+      if (!cp || typeof cp.analyticsProcessingAllowed !== 'function') return { analitica: true, marketing: true };
+      return { analitica: !!cp.analyticsProcessingAllowed(), marketing: !!cp.marketingAllowed() };
+    }
+
+    function registrarToque(perm) {
+      var toque = null;
+      if (conParametros || referente) {
+        toque = {
+          source: corto(p.get('utm_source') || referente),
+          medium: corto(p.get('utm_medium') || (conParametros ? '' : 'referral')),
+          campaign: corto(p.get('utm_campaign')),
+          content: corto(p.get('utm_content')),
+          term: corto(p.get('utm_term')),
+          utm_id: corto(p.get('utm_id')),
+          click: perm.marketing ? corto(clic) : '',
+          ad: perm.marketing ? corto(p.get('sq_ad')) : '',
+          exp: corto(p.get('sq_exp')),
+          landing: landing,
+          ts: new Date(ahora).toISOString(),
+        };
+      }
+      var st = leer(KEY) || {};
+      var inicio = st.ft ? Date.parse(st.ft.ts) : NaN;
+      var vencido = !st.ft || isNaN(inicio) || ahora - inicio > VENTANA;
+      if (vencido) {
+        st.ft = toque || { source: '(direct)', medium: '(none)', landing: landing, ts: new Date(ahora).toISOString() };
+        st.lt = toque || null;
+      } else if (toque) {
+        st.lt = toque;
+      }
+      if (toque || vencido) guardar(KEY, st);
+      return st;
+    }
+
+    function atributos(st, perm) {
+      var ft = Object.assign({}, st.ft || {});
+      var lt = Object.assign({}, st.lt || st.ft || {});
+      if (!perm.marketing) {
+        ft.click = ft.ad = lt.click = lt.ad = '';
+      }
+      var ga = cookie('_ga').split('.');
+      var gs = cookie('_ga_' + GA_STREAM);
+      var sid = (gs.match(/^GS2\.\d+\.s(\d+)/) || gs.match(/^GS1\.\d+\.(\d+)/) || [])[1] || '';
+      return {
+        __sq_first: JSON.stringify(ft),
+        __sq_last: JSON.stringify(lt),
+        __sq_ga_cid: ga.length >= 4 ? ga.slice(-2).join('.') : '',
+        __sq_ga_sid: sid,
+      };
+    }
+
+    var PROPIEDADES = { _sq_first: '__sq_first', _sq_last: '__sq_last', _sq_ga_cid: '__sq_ga_cid' };
+
+    function rellenarFormulario(form, habilitar) {
+      if (!listo || !form || !form.matches || !form.matches('form[action*="/cart/add"]')) return;
+      var perm = permisos();
+      var a = perm.analitica ? atributos(leer(KEY) || {}, perm) : null;
+      Object.keys(PROPIEDADES).forEach(function (prop) {
+        var nombre = 'properties[' + prop + ']';
+        var input = form.querySelector('input[name="' + nombre + '"]');
+        if (!a) {
+          if (input) input.remove();
+          return;
+        }
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = nombre;
+          form.appendChild(input);
+        }
+        input.value = a[PROPIEDADES[prop]];
+        input.disabled = !habilitar;
+      });
+    }
+
+    function rellenarTodos() {
+      document.querySelectorAll('form[action*="/cart/add"]').forEach(function (form) {
+        rellenarFormulario(form, false);
+      });
+    }
+
+    function formularioDe(el) {
+      var form = el && el.closest ? el.closest('form') : null;
+      if (!form && el && el.closest) {
+        var contenedor = el.closest('product-form, .product-form, [data-product-form]');
+        form = contenedor ? contenedor.querySelector('form[action*="/cart/add"]') : null;
+      }
+      return form;
+    }
+
+    document.addEventListener(
+      'submit',
+      function (ev) {
+        rellenarFormulario(ev.target, false);
+      },
+      true
+    );
+    ['pointerover', 'pointerdown', 'touchstart', 'focusin', 'click', 'keydown'].forEach(function (tipo) {
+      document.addEventListener(
+        tipo,
+        function (ev) {
+          var boton = ev.target && ev.target.closest ? ev.target.closest('.shopify-payment-button') : null;
+          if (boton) rellenarFormulario(formularioDe(boton), true);
+        },
+        true
+      );
+    });
+
+    var listo = false;
+    var pendiente = false;
+
+    function sincronizar(forzar) {
+      if (!listo) {
+        pendiente = pendiente || forzar;
+        return;
+      }
+      var perm = permisos();
+      if (!perm.analitica) return;
+      var a = atributos(leer(KEY) || {}, perm);
+      var firma = cookie('cart') + '|' + JSON.stringify(a);
+      if (!forzar && leer(SYNC) === firma) return;
+      var raiz = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+      fetch(raiz + 'cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ attributes: a }),
+        keepalive: true,
+      })
+        .then(function (res) {
+          if (res.ok) guardar(SYNC, firma);
+        })
+        .catch(function () {});
+    }
+
+    function arrancar() {
+      if (listo) return;
+      listo = true;
+      var perm = permisos();
+      if (perm.analitica) registrarToque(perm);
+      rellenarTodos();
+      if (pendiente) sincronizar(true);
+      else if (CART_ITEMS > 0) sincronizar(false);
+    }
+
+    function cargarConsentimiento() {
+      var s = window.Shopify;
+      if (s && typeof s.loadFeatures === 'function') {
+        try {
+          s.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], function () {
+            arrancar();
+          });
+          return;
+        } catch (e) {}
+      }
+      arrancar();
+    }
+
+    /* Para "Comprar ahora" de sq-ofertas.js, que pasa por el carrito antes del pago (Rai, 2026-12-04): entrega los
+       atributos __sq_* del carrito con el consentimiento de ahora, o null sin permiso de analítica. */
+    window.sqAtributosCarro = function () {
+      var perm = permisos();
+      if (!perm.analitica) return null;
+      if (!listo) registrarToque(perm);
+      return atributos(leer(KEY) || {}, perm);
+    };
+
+    document.addEventListener('cart:item-added', function () {
+      sincronizar(true);
+    });
+    document.addEventListener('visitorConsentCollected', function () {
+      var perm = permisos();
+      if (perm.analitica) registrarToque(perm);
+      rellenarTodos();
+      sincronizar(false);
+    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', cargarConsentimiento, { once: true });
+    } else {
+      cargarConsentimiento();
+    }
+  })();
+</script>

@@ -1,34 +1,38 @@
 {{- 'product.css' | asset_url | stylesheet_tag -}}
 {%- liquid
-	assign first_3d_model = product.media | where: "media_type", "model" | first
+  assign first_3d_model = product.media | where: 'media_type', 'model' | first
   assign media_aspect_ratio = section.settings.media_aspect_ratio
-	assign full_width = section.settings.full_width
-	assign media_layout = section.settings.media_layout
-	assign display_slider_pagination = section.settings.display_slider_pagination
+  assign full_width = section.settings.full_width
+  assign media_layout = section.settings.media_layout
+  assign main_sizes_attr = '(min-width: 1068px) calc((100vw - 540px) / 2), 100vw'
+  if media_layout != 'grid'
+    assign main_sizes_attr = '(min-width: 1068px) calc(100vw - 540px), 100vw'
+  endif
+  assign display_slider_pagination = section.settings.display_slider_pagination
 
-	assign image_index = -1
+  assign image_index = -1
 
-	assign display_captions = section.settings.display_captions
-	assign hide_variants = section.settings.hide_variants
-	assign featured_media = product.selected_or_first_available_variant.featured_media
+  assign display_captions = section.settings.display_captions
+  assign hide_variants = section.settings.hide_variants
+  assign featured_media = product.selected_or_first_available_variant.featured_media
 
-	assign first_image = nil
-	assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
+  assign first_image = null
+  assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
 
-	assign sizes = '375x375,640x640,960x960,1280x1280'
-	if media_aspect_ratio == 'adapt'
-		assign sizes = '375x0,640x0,960x0,1280x0'
-	elsif media_aspect_ratio == 'portrait'
-		assign sizes = '375x469,640x800,960x1200,1280x1600'
-	elsif media_aspect_ratio == 'landscape'
-		assign sizes = '375x281,640x480,960x720,1280x960'
-	endif
+  assign sizes = '375x375,640x640,960x960,1280x1280'
+  if media_aspect_ratio == 'adapt'
+    assign sizes = '375x0,640x0,960x0,1280x0'
+  elsif media_aspect_ratio == 'portrait'
+    assign sizes = '375x469,640x800,960x1200,1280x1600'
+  elsif media_aspect_ratio == 'landscape'
+    assign sizes = '375x281,640x480,960x720,1280x960'
+  endif
 
-	if hide_variants and variant_images.size == product.media.size
+  if hide_variants and variant_images.size == product.media.size
     assign single_media_visible = true
   endif
 
-	assign media_count = product.media.size
+  assign media_count = product.media.size
   if hide_variants and media_count > 1 and variant_images.size > 0
     assign media_count = media_count | minus: variant_images.size | plus: 1
   endif
@@ -42,27 +46,63 @@
   {{- 'product-thumbnails.css' | asset_url | stylesheet_tag -}}
 {%- endif -%}
 {%- if first_3d_model -%}
-  <link id="ModelViewerStyle" rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css" media="print" onload="this.media='all'">
-  <link id="ModelViewerOverride" rel="stylesheet" href="{{ 'product-model-viewer-ui.css' | asset_url }}" media="print" onload="this.media='all'">
+  <link
+    id="ModelViewerStyle"
+    rel="stylesheet"
+    href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+    media="print"
+    onload="this.media='all'"
+  >
+  <link
+    id="ModelViewerOverride"
+    rel="stylesheet"
+    href="{{ 'product-model-viewer-ui.css' | asset_url }}"
+    media="print"
+    onload="this.media='all'"
+  >
 {%- endif -%}
 
 <div class="thb-product-detail product" data-handle="{{ product.handle }}">
   <div class="row {% if full_width %}full-width-row{% endif %}">
-		<div class="small-12 columns">
-			<div class="product-grid-container">
-		    <div id="MediaGallery-{{ section.id }}" data-hide-variants="{{ hide_variants }}">
-					<div class="product-image-container product-image-container--{{ media_layout }}">
-		        <product-slider{{ slider_prefix }} id="Product-Slider" class="product-images product-images--{{ media_layout }}" data-captions="{{ display_captions }}" data-hide-variants="{{ hide_variants }}">
-							{%- if featured_media != null -%}
-	              {%- liquid
-									assign image_index = image_index | plus: 1
-									assign first_image = featured_media.preview_image
-								-%}
-	              {%- render 'product-media', product: product, section: section, forloop: false, media: featured_media, sizes: sizes, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, priority: 'high', display_captions: display_captions -%}
-	            {%- endif -%}
-		          {%- for media in product.media -%}
-								{%- unless media.id == featured_media.id -%}
-									{%- liquid
+    <div class="small-12 columns">
+      <div class="product-grid-container">
+        <div id="MediaGallery-{{ section.id }}" data-hide-variants="{{ hide_variants }}">
+          <div class="product-image-container product-image-container--{{ media_layout }}">
+            <product-slider{{ slider_prefix }}
+              id="Product-Slider"
+              class="product-images product-images--{{ media_layout }}"
+              data-captions="{{ display_captions }}"
+              data-hide-variants="{{ hide_variants }}"
+            >
+              {%- if featured_media != null -%}
+                {%- liquid
+                  assign image_index = image_index | plus: 1
+                  assign first_image = featured_media.preview_image
+                -%}
+                {%- if featured_media.media_type == 'image' -%}
+                  {%- render 'responsive-preload',
+                    image: featured_media.preview_image,
+                    sizes: sizes,
+                    sizes_attr: main_sizes_attr
+                  -%}
+                {%- endif -%}
+                {%- render 'product-media',
+                  product: product,
+                  section: section,
+                  forloop: false,
+                  media: featured_media,
+                  sizes: sizes,
+                  sizes_attr: main_sizes_attr,
+                  variant_images: variant_images,
+                  media_aspect_ratio: media_aspect_ratio,
+                  hide_variants: hide_variants,
+                  priority: 'high',
+                  display_captions: display_captions
+                -%}
+              {%- endif -%}
+              {%- for media in product.media -%}
+                {%- unless media.id == featured_media.id -%}
+                  {%- liquid
                     if media.media_type == 'image'
                       assign image_index = image_index | default: 0 | plus: 1
                     endif
@@ -73,116 +113,164 @@
                       assign priority = 'high'
                     endif
                   -%}
-                  {%- render 'product-media', product: product, section: section, forloop: forloop, media: media, sizes: sizes, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, priority: priority, display_captions: display_captions -%}
-								{%- endunless -%}
-		          {%- endfor -%}
-		        </product-slider{{ slider_prefix }}>
+                  {%- if priority == 'high' and media.media_type == 'image' -%}
+                    {%- render 'responsive-preload',
+                      image: media.preview_image,
+                      sizes: sizes,
+                      sizes_attr: main_sizes_attr
+                    -%}
+                  {%- endif -%}
+                  {%- render 'product-media',
+                    product: product,
+                    section: section,
+                    forloop: forloop,
+                    media: media,
+                    sizes_attr: main_sizes_attr,
+                    sizes: sizes,
+                    variant_images: variant_images,
+                    media_aspect_ratio: media_aspect_ratio,
+                    hide_variants: hide_variants,
+                    priority: priority,
+                    display_captions: display_captions
+                  -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            </product-slider{{ slider_prefix }}>
             {%- if media_layout == 'thumbnails' -%}
               <scroll-shadow>
-								<div id="Product-Thumbnails" class="product-thumbnail-container" data-hide-variants="{{ hide_variants }}">
-									{%- if featured_media != null -%}
-										{%- render 'product-thumbnail', product: product, media: featured_media, forloop: false, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants -%}
-									{%- endif -%}
-									{%- for media in product.media -%}
-										{%- unless media.id == featured_media.id -%}
-                    {%- render 'product-thumbnail', product: product, media: media, forloop: forloop, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants -%}
-										{%- endunless -%}
-									{%- endfor -%}
-								</div>
-							</scroll-shadow>
+                <div
+                  id="Product-Thumbnails"
+                  class="product-thumbnail-container"
+                  data-hide-variants="{{ hide_variants }}"
+                >
+                  {%- if featured_media != null -%}
+                    {%- render 'product-thumbnail',
+                      product: product,
+                      media: featured_media,
+                      forloop: false,
+                      variant_images: variant_images,
+                      media_aspect_ratio: media_aspect_ratio,
+                      hide_variants: hide_variants
+                    -%}
+                  {%- endif -%}
+                  {%- for media in product.media -%}
+                    {%- unless media.id == featured_media.id -%}
+                      {%- render 'product-thumbnail',
+                        product: product,
+                        media: media,
+                        forloop: forloop,
+                        variant_images: variant_images,
+                        media_aspect_ratio: media_aspect_ratio,
+                        hide_variants: hide_variants
+                      -%}
+                    {%- endunless -%}
+                  {%- endfor -%}
+                </div>
+              </scroll-shadow>
             {%- else -%}
               {%- if display_slider_pagination -%}
                 {%- unless single_media_visible_mobile -%}
-                <div class="product-images-buttons no-js-hidden">
-                  <button
-                    type="button"
-                    class="slider-button slider-button--prev"
-                    name="previous"
-                    aria-label="Previous"
-                  >
-                  {% render 'svg-icons' with 'thb-caret-left' %}
-                  </button>
-                  <div class="slider-counter caption">
-                    <span class="slider-counter--current">1</span>
-                    <span aria-hidden="true"> / </span>
-                    <span class="slider-counter--total">{{ media_count }}</span>
+                  <div class="product-images-buttons no-js-hidden">
+                    <button
+                      type="button"
+                      class="slider-button slider-button--prev"
+                      name="previous"
+                      aria-label="Previous"
+                    >
+                      {% render 'svg-icons' with 'thb-caret-left' %}
+                    </button>
+                    <div class="slider-counter caption">
+                      <span class="slider-counter--current">1</span>
+                      <span aria-hidden="true"> / </span>
+                      <span class="slider-counter--total">{{ media_count }}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="slider-button slider-button--next"
+                      name="next"
+                      aria-label="Next"
+                    >
+                      {% render 'svg-icons' with 'thb-caret-right' %}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    class="slider-button slider-button--next"
-                    name="next"
-                    aria-label="Next"
-                  >
-                    {% render 'svg-icons' with 'thb-caret-right' %}
-                  </button>
-                </div>
                 {%- endunless -%}
               {%- endif -%}
             {%- endif -%}
-					</div>
-		    </div>
-		    <div class="product-information">
-          {%- render 'product-information', product: product, section: section, update_url: true, pickup: true, first_image: first_image -%}
-		    </div>
-			</div>
-		</div>
+          </div>
+        </div>
+        <div class="product-information">
+          {%- render 'product-information',
+            product: product,
+            section: section,
+            update_url: true,
+            pickup: true,
+            first_image: first_image
+          -%}
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="side-panel side-availability" id="Pickup-Availability"></div>
-{%- assign side_panels = section.blocks | where: "type", "side_panel" -%}
+{%- assign side_panels = section.blocks | where: 'type', 'side_panel' -%}
 {%- if side_panels.size > 0 -%}
-<script src="{{ 'side-panel-links.js' | asset_url }}" defer="defer"></script>
-{%- for sp_block in side_panels -%}
-<div class="side-panel product-information-drawer" id="Product-Information-Drawer-{{ sp_block.id }}" tabindex="-1">
-	<div class="side-panel-inner">
-		<div class="side-panel-header">
-			<div>
-				<h4 class="body-font">{{ 'products.product.product_information' | t }}</h4>
-				<side-panel-close class="side-panel-close">{%- render 'svg-icons' with 'close' -%}</side-panel-close>
-			</div>
-		</div>
-		<div class="side-panel-content side-panel-content--has-tabs"{% if sp_block.settings.content_font_size != blank and sp_block.settings.content_font_size != 14 %} style="font-size: {{ sp_block.settings.content_font_size }}px"{% endif %}>
-			<side-panel-content-tabs class="side-panel-content--tabs">
-				{%- if sp_block.settings.side_panel_1_label != '' -%}
-					<button class="tab-active">{{ sp_block.settings.side_panel_1_label }}</button>
-				{%- endif -%}
-				{%- if sp_block.settings.side_panel_2_label != '' -%}
-					<button>{{ sp_block.settings.side_panel_2_label }}</button>
-				{%- endif -%}
-				{%- if sp_block.settings.side_panel_3_label != '' -%}
-					<button>{{ sp_block.settings.side_panel_3_label }}</button>
-				{%- endif -%}
-			</side-panel-content-tabs>
-			<div class="side-panel-content--inner">
-				{%- if sp_block.settings.side_panel_1_label != '' -%}
-				<div class="side-panel-content--tab-panel rte tab-active">
-					{{ sp_block.settings.side_panel_1_content }}
-				  {{ sp_block.settings.side_panel_1_page.content }}
-				</div>
-				{%- endif -%}
-				{%- if sp_block.settings.side_panel_2_label != '' -%}
-				<div class="side-panel-content--tab-panel rte">
-					{{ sp_block.settings.side_panel_2_content }}
-				  {{ sp_block.settings.side_panel_2_page.content }}
-				</div>
-				{%- endif -%}
-				{%- if sp_block.settings.side_panel_3_label != '' -%}
-				<div class="side-panel-content--tab-panel rte">
-					{{ sp_block.settings.side_panel_3_content }}
-				  {{ sp_block.settings.side_panel_3_page.content }}
-				</div>
-				{%- endif -%}
-			</div>
-		</div>
-	</div>
-</div>
-{%- endfor -%}
+  <script src="{{ 'side-panel-links.js' | asset_url }}" defer="defer"></script>
+  {%- for sp_block in side_panels -%}
+    <div class="side-panel product-information-drawer" id="Product-Information-Drawer-{{ sp_block.id }}" tabindex="-1">
+      <div class="side-panel-inner">
+        <div class="side-panel-header">
+          <div>
+            <h4 class="body-font">{{ 'products.product.product_information' | t }}</h4>
+            <side-panel-close class="side-panel-close">{%- render 'svg-icons' with 'close' -%}</side-panel-close>
+          </div>
+        </div>
+        <div
+          class="side-panel-content side-panel-content--has-tabs"
+          {% if sp_block.settings.content_font_size != blank and sp_block.settings.content_font_size != 14 %}
+            style="font-size: {{ sp_block.settings.content_font_size }}px"
+          {% endif %}
+        >
+          <side-panel-content-tabs class="side-panel-content--tabs">
+            {%- if sp_block.settings.side_panel_1_label != '' -%}
+              <button class="tab-active">{{ sp_block.settings.side_panel_1_label }}</button>
+            {%- endif -%}
+            {%- if sp_block.settings.side_panel_2_label != '' -%}
+              <button>{{ sp_block.settings.side_panel_2_label }}</button>
+            {%- endif -%}
+            {%- if sp_block.settings.side_panel_3_label != '' -%}
+              <button>{{ sp_block.settings.side_panel_3_label }}</button>
+            {%- endif -%}
+          </side-panel-content-tabs>
+          <div class="side-panel-content--inner">
+            {%- if sp_block.settings.side_panel_1_label != '' -%}
+              <div class="side-panel-content--tab-panel rte tab-active">
+                {{ sp_block.settings.side_panel_1_content }}
+                {{ sp_block.settings.side_panel_1_page.content }}
+              </div>
+            {%- endif -%}
+            {%- if sp_block.settings.side_panel_2_label != '' -%}
+              <div class="side-panel-content--tab-panel rte">
+                {{ sp_block.settings.side_panel_2_content }}
+                {{ sp_block.settings.side_panel_2_page.content }}
+              </div>
+            {%- endif -%}
+            {%- if sp_block.settings.side_panel_3_label != '' -%}
+              <div class="side-panel-content--tab-panel rte">
+                {{ sp_block.settings.side_panel_3_content }}
+                {{ sp_block.settings.side_panel_3_page.content }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
 {%- endif -%}
 
 {%- if section.settings.lightbox != blank -%}
-{% render 'photoswipe' %}
-<link rel="stylesheet" href="{{ 'photoswipe.css' | asset_url }}" media="print" onload="this.media='all'">
+  {% render 'photoswipe' %}
+  <link rel="stylesheet" href="{{ 'photoswipe.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
@@ -198,8 +286,30 @@
   <script src="{{ 'product-model.js' | asset_url }}" defer></script>
 {%- endif -%}
 
+{%- comment -%}
+  Politica de devoluciones en cada Offer, con los datos de la Politica de reembolso de la tienda (2026-11-19):
+  7 dias corridos desde la recepcion, producto sin uso y sellado, devolucion por envio, solo Chile.
+  Sin returnFees: el costo de retorno depende del motivo y la politica no da un monto.
+  Sin shippingDetails: las tarifas de la Politica de despacho no coinciden con las del checkout.
+{%- endcomment -%}
+{%- liquid
+  assign offer_type = '"@type":"Offer",'
+  assign offer_with_policy = offer_type
+  if shop.refund_policy.url != blank
+    assign return_link = shop.url | append: shop.refund_policy.url | json
+    capture offer_with_policy
+      echo offer_type
+      echo '"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CL","returnPolicyCountry":"CL",'
+      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,'
+      echo '"returnMethod":"https://schema.org/ReturnByMail","itemCondition":"https://schema.org/NewCondition",'
+      echo '"merchantReturnLink":'
+      echo return_link
+      echo '},'
+    endcapture
+  endif
+-%}
 <script type="application/ld+json">
-  {{ product | structured_data }}
+  {{ product | structured_data | replace: offer_type, offer_with_policy }}
 </script>
 
 {% schema %}
@@ -207,114 +317,114 @@
   "name": "Product information",
   "tag": "section",
   "class": "product-section",
-	"settings": [
-		{
-			"type": "checkbox",
-			"id": "full_width",
-			"default": false,
-			"label": "Make section full width"
-		},
-		{
-			"type": "checkbox",
-			"id": "enable_sticky_info",
-			"default": true,
-			"label": "Enable sticky content on desktop"
-		},
-		{
-			"type": "checkbox",
-			"id": "enable_sticky_add_to_cart",
-			"default": true,
-			"label": "Show sticky add to cart"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_taxes_included",
-			"default": true,
-			"label": "Show tax and shipping information",
-			"info": "Tax and shipping information will be displayed if [taxes are included in the price](https://help.shopify.com/en/manual/taxes/location#include-taxes-in-product-prices) or [shipping policy](https://help.shopify.com/en/manual/checkout-settings/refund-privacy-tos#add-or-generate-store-policies) is added"
-		},
-		{
-			"type": "header",
-			"content": "Media"
-		},
-		{
-			"type": "paragraph",
-			"content": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media)"
-		},
-		{
-			"type": "select",
-			"id": "media_layout",
-			"options": [
-				{
-					"value": "grid",
-					"label": "Grid"
-				},
-				{
-					"value": "list",
-					"label": "List"
-				},
-				{
-					"value": "collage",
-					"label": "Collage"
-				},
-				{
-					"value": "thumbnails",
-					"label": "Thumbnails"
-				}
-			],
-			"default": "grid",
-			"label": "Layout"
-		},
-		{
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": false,
+      "label": "Make section full width"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "Enable sticky content on desktop"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_add_to_cart",
+      "default": true,
+      "label": "Show sticky add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_taxes_included",
+      "default": true,
+      "label": "Show tax and shipping information",
+      "info": "Tax and shipping information will be displayed if [taxes are included in the price](https://help.shopify.com/en/manual/taxes/location#include-taxes-in-product-prices) or [shipping policy](https://help.shopify.com/en/manual/checkout-settings/refund-privacy-tos#add-or-generate-store-policies) is added"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "paragraph",
+      "content": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media)"
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "list",
+          "label": "List"
+        },
+        {
+          "value": "collage",
+          "label": "Collage"
+        },
+        {
+          "value": "thumbnails",
+          "label": "Thumbnails"
+        }
+      ],
+      "default": "grid",
+      "label": "Layout"
+    },
+    {
       "type": "checkbox",
       "id": "display_slider_pagination",
       "default": true,
       "label": "Display pagination on mobile"
     },
-		{
-			"type": "select",
-			"id": "media_aspect_ratio",
-			"options": [
-				{
-					"value": "adapt",
-					"label": "Adapt to image"
-				},
-				{
-					"value": "square",
-					"label": "Square"
-				},
-				{
-					"value": "portrait",
-					"label": "Portrait"
-				},
-				{
-					"value": "landscape",
-					"label": "Landscape"
-				}
-			],
-			"default": "adapt",
-			"label": "Image ratio"
-		},
-		{
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape"
+        }
+      ],
+      "default": "adapt",
+      "label": "Image ratio"
+    },
+    {
       "type": "checkbox",
       "id": "display_captions",
       "default": true,
       "label": "Display captions"
     },
-		{
+    {
       "type": "checkbox",
       "id": "hide_variants",
       "default": false,
       "label": "Hide unselected variants’ media",
-			"info": "Media for the unselected variants will be hidden."
+      "info": "Media for the unselected variants will be hidden."
     },
-		{
-			"type": "checkbox",
-			"id": "lightbox",
-			"default": true,
-			"label": "Enable image zoom"
-		},
-		{
+    {
+      "type": "checkbox",
+      "id": "lightbox",
+      "default": true,
+      "label": "Enable image zoom"
+    },
+    {
       "type": "checkbox",
       "id": "enable_video_looping",
       "default": false,
@@ -322,10 +432,10 @@
     }
   ],
   "blocks": [
-		{
-			"type": "@app"
-		},
-		{
+    {
+      "type": "@app"
+    },
+    {
       "type": "text",
       "name": "Text",
       "settings": [
@@ -361,61 +471,61 @@
       "type": "title",
       "name": "Title",
       "limit": 1,
-			"settings": [
-				{
-					"type": "checkbox",
-					"id": "uppercase",
-					"default": true,
-					"label": "Make title uppercase"
-				},
-				{
-					"type": "checkbox",
-					"id": "show_products_rating",
-					"default": true,
-					"label": "Show product rating",
-					"info": "To display a rating, add a product rating app. [Learn more](https://help.shopify.com/manual/online-store/themes/os20/themes-by-shopify/dawn/sections#featured-collection-show-product-rating)"
-				},
+      "settings": [
         {
-					"type": "header",
-					"content": "Badges"
-				},
+          "type": "checkbox",
+          "id": "uppercase",
+          "default": true,
+          "label": "Make title uppercase"
+        },
         {
-					"type": "checkbox",
-					"id": "show_custom_badges",
-					"default": true,
-					"label": "Show custom badges"
-				}
-			]
+          "type": "checkbox",
+          "id": "show_products_rating",
+          "default": true,
+          "label": "Show product rating",
+          "info": "To display a rating, add a product rating app. [Learn more](https://help.shopify.com/manual/online-store/themes/os20/themes-by-shopify/dawn/sections#featured-collection-show-product-rating)"
+        },
+        {
+          "type": "header",
+          "content": "Badges"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_custom_badges",
+          "default": true,
+          "label": "Show custom badges"
+        }
+      ]
     },
-		{
+    {
       "type": "inventory_level",
       "name": "Inventory level",
       "limit": 1,
       "settings": [
-				{
-					"type": "select",
-					"id": "show_inventory_notice",
-					"options": [
-						{
-							"value": "always",
-							"label": "Always"
-						},
-						{
-							"value": "low",
-							"label": "Only when inventory low"
-						}
-					],
-					"default": "always",
-					"label": "Show inventory notice"
-				},
+        {
+          "type": "select",
+          "id": "show_inventory_notice",
+          "options": [
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "low",
+              "label": "Only when inventory low"
+            }
+          ],
+          "default": "always",
+          "label": "Show inventory notice"
+        },
         {
           "type": "select",
           "id": "show_inventory_count",
           "options": [
-						{
-							"value": "never",
-							"label": "Never"
-						},
+            {
+              "value": "never",
+              "label": "Never"
+            },
             {
               "value": "always",
               "label": "Always"
@@ -428,35 +538,35 @@
           "default": "always",
           "label": "Show count in inventory notice"
         },
-				{
-					"type": "checkbox",
-					"id": "inventory_notice_pulse",
-					"default": true,
-					"label": "Show pulse"
-				},
-				{
-					"type": "checkbox",
-					"id": "inventory_notice_bar",
-					"default": true,
-					"label": "Show progress bar"
-				},
-				{
-				  "type": "number",
-				  "id": "inventory_notice_threshold",
-				  "label": "Low inventory threshold",
-				  "default": 10,
-					"info": "Set the product inventory quantity to alert customers when limited quantities are available. Insert a dynamic source to set different thresholds for multiple products."
-				},
-				{
-				  "type": "number",
-				  "id": "inventory_notice_base",
-				  "label": "Inventory base quantity",
-				  "default": 20,
-					"info": "Enter the initial quantity of your product inventory for progress bar. Insert a dynamic source to set different base quantities for multiple products"
-				}
+        {
+          "type": "checkbox",
+          "id": "inventory_notice_pulse",
+          "default": true,
+          "label": "Show pulse"
+        },
+        {
+          "type": "checkbox",
+          "id": "inventory_notice_bar",
+          "default": true,
+          "label": "Show progress bar"
+        },
+        {
+          "type": "number",
+          "id": "inventory_notice_threshold",
+          "label": "Low inventory threshold",
+          "default": 10,
+          "info": "Set the product inventory quantity to alert customers when limited quantities are available. Insert a dynamic source to set different thresholds for multiple products."
+        },
+        {
+          "type": "number",
+          "id": "inventory_notice_base",
+          "label": "Inventory base quantity",
+          "default": 20,
+          "info": "Enter the initial quantity of your product inventory for progress bar. Insert a dynamic source to set different base quantities for multiple products"
+        }
       ]
     },
-		{
+    {
       "type": "variant_picker",
       "name": "Variant picker",
       "limit": 1,
@@ -477,13 +587,13 @@
           "default": "button",
           "label": "Type"
         },
-				{
-					"type": "checkbox",
-					"id": "color_picker",
-					"default": true,
-					"label": "Enable color swatches",
-					"info": "[Learn more about color swatches.](https://documentation.fuelthemes.net/kb/how-do-i-set-up-product-variant-swatches-2/)"
-				},
+        {
+          "type": "checkbox",
+          "id": "color_picker",
+          "default": true,
+          "label": "Enable color swatches",
+          "info": "[Learn more about color swatches.](https://documentation.fuelthemes.net/kb/how-do-i-set-up-product-variant-swatches-2/)"
+        },
         {
           "type": "select",
           "id": "color_picker_size",
@@ -505,36 +615,36 @@
           "default": "regular"
         },
         {
-					"type": "checkbox",
-					"id": "color_picker_use_variants",
-					"default": false,
-					"label": "Use variant images for color swatches",
-					"info": "Color swatches will use variant featured images if available."
-				},
-				{
-					"type": "checkbox",
-					"id": "variant_is_disabled",
-					"default": true,
-					"label": "Show availability in selectors",
-					"info": "When an option is selected, unavailable variants will be crossed-out."
-				},
-				{
-					"type": "header",
-					"content": "Sizing guide"
-				},
+          "type": "checkbox",
+          "id": "color_picker_use_variants",
+          "default": false,
+          "label": "Use variant images for color swatches",
+          "info": "Color swatches will use variant featured images if available."
+        },
+        {
+          "type": "checkbox",
+          "id": "variant_is_disabled",
+          "default": true,
+          "label": "Show availability in selectors",
+          "info": "When an option is selected, unavailable variants will be crossed-out."
+        },
+        {
+          "type": "header",
+          "content": "Sizing guide"
+        },
         {
           "type": "text",
           "id": "sizing_guide_variant",
           "default": "Size",
           "label": "Sizing guide variant name",
-					"info": "Name of the variant to show the sizing guide link. [Learn more about sizing guide](https://documentation.fuelthemes.net/kb/how-do-i-add-a-size-chart-to-my-products/)"
+          "info": "Name of the variant to show the sizing guide link. [Learn more about sizing guide](https://documentation.fuelthemes.net/kb/how-do-i-add-a-size-chart-to-my-products/)"
         },
-				{
+        {
           "type": "text",
           "id": "sizing_guide_text",
           "default": "Sizing guide",
           "label": "Sizing guide label",
-					"info": "Leave empty to remove the sizing guide link."
+          "info": "Leave empty to remove the sizing guide link."
         },
         {
           "type": "select",
@@ -722,28 +832,28 @@
         },
         {
           "type": "page",
-	        "id": "sizing_guide_page",
+          "id": "sizing_guide_page",
           "label": "Sizing guide page"
         }
       ]
     },
-		{
+    {
       "type": "buy_buttons",
       "name": "Product form",
       "limit": 1,
-			"settings": [
-				{
-					"type": "checkbox",
-					"id": "show_quantity_selector",
-					"default": true,
-					"label": "Show quantity selector"
-				},
+      "settings": [
         {
-					"type": "checkbox",
-					"id": "outline_button",
-					"default": true,
-					"label": "Make button outline"
-				},
+          "type": "checkbox",
+          "id": "show_quantity_selector",
+          "default": true,
+          "label": "Show quantity selector"
+        },
+        {
+          "type": "checkbox",
+          "id": "outline_button",
+          "default": true,
+          "label": "Make button outline"
+        },
         {
           "type": "checkbox",
           "id": "show_dynamic_checkout",
@@ -764,7 +874,7 @@
       "type": "description",
       "name": "Description",
       "limit": 1,
-			"settings": [
+      "settings": [
         {
           "type": "range",
           "id": "seo_text_max_height",
@@ -791,22 +901,22 @@
         }
       ]
     },
-		{
+    {
       "type": "share",
       "name": "Share",
       "limit": 1,
-			"settings": [
-				{
-					"type": "paragraph",
-					"content": "If you include a link in social media posts, the page’s featured image will be shown as the preview image. [Learn more](https://help.shopify.com/en/manual/online-store/images/showing-social-media-thumbnail-images)."
-				},
-				{
-					"type": "paragraph",
-					"content": "A store title and description are included with the preview image. [Learn more](https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords#set-a-title-and-description-for-your-online-store)."
-				}
-			]
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "If you include a link in social media posts, the page’s featured image will be shown as the preview image. [Learn more](https://help.shopify.com/en/manual/online-store/images/showing-social-media-thumbnail-images)."
+        },
+        {
+          "type": "paragraph",
+          "content": "A store title and description are included with the preview image. [Learn more](https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords#set-a-title-and-description-for-your-online-store)."
+        }
+      ]
     },
-		{
+    {
       "type": "custom_liquid",
       "name": "Custom liquid",
       "settings": [
@@ -818,15 +928,15 @@
         }
       ]
     },
-		{
+    {
       "type": "side_panel",
       "name": "Information side panel",
       "limit": 3,
       "settings": [
-				{
-					"type": "header",
-					"content": "Panel 1"
-				},
+        {
+          "type": "header",
+          "content": "Panel 1"
+        },
         {
           "type": "text",
           "id": "side_panel_1_label",
@@ -1029,22 +1139,22 @@
           "default": "ruler",
           "label": "Icon"
         },
-				{
+        {
           "type": "richtext",
           "id": "side_panel_1_content",
           "label": "Side panel content",
-					"info": "When using metafields, your metafield type should be multi-line or rich-text"
+          "info": "When using metafields, your metafield type should be multi-line or rich-text"
         },
         {
           "type": "page",
-	        "id": "side_panel_1_page",
+          "id": "side_panel_1_page",
           "label": "Page",
-					"info": "When using metafields, your metafield type should be page."
+          "info": "When using metafields, your metafield type should be page."
         },
-				{
-					"type": "header",
-					"content": "Panel 2"
-				},
+        {
+          "type": "header",
+          "content": "Panel 2"
+        },
         {
           "type": "text",
           "id": "side_panel_2_label",
@@ -1247,22 +1357,22 @@
           "default": "box",
           "label": "Icon"
         },
-				{
+        {
           "type": "richtext",
           "id": "side_panel_2_content",
           "label": "Side panel content",
-					"info": "When using metafields, your metafield type should be multi-line or rich-text"
+          "info": "When using metafields, your metafield type should be multi-line or rich-text"
         },
         {
           "type": "page",
-	        "id": "side_panel_2_page",
+          "id": "side_panel_2_page",
           "label": "Page",
-					"info": "When using metafields, your metafield type should be page."
+          "info": "When using metafields, your metafield type should be page."
         },
-				{
-					"type": "header",
-					"content": "Panel 3"
-				},
+        {
+          "type": "header",
+          "content": "Panel 3"
+        },
         {
           "type": "text",
           "id": "side_panel_3_label",
@@ -1465,17 +1575,17 @@
           "default": "washing",
           "label": "Icon"
         },
-				{
+        {
           "type": "richtext",
           "id": "side_panel_3_content",
           "label": "Side panel content",
-					"info": "When using metafields, your metafield type should be multi-line or rich-text"
+          "info": "When using metafields, your metafield type should be multi-line or rich-text"
         },
         {
           "type": "page",
-	        "id": "side_panel_3_page",
+          "id": "side_panel_3_page",
           "label": "Page",
-					"info": "When using metafields, your metafield type should be page."
+          "info": "When using metafields, your metafield type should be page."
         },
         {
           "type": "header",
@@ -1521,89 +1631,89 @@
       ]
     },
     {
-  "type": "shipping_checkpoints",
-  "name": "Shipping checkpoints",
-  "limit": 1,
-  "settings": [
-    {
-      "type": "text",
-      "id": "ordered_day",
-      "label": "Ordered day",
-      "default": "Today"
+      "type": "shipping_checkpoints",
+      "name": "Shipping checkpoints",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "ordered_day",
+          "label": "Ordered day",
+          "default": "Today"
+        },
+        {
+          "type": "text",
+          "id": "ordered_label",
+          "label": "Ordered label",
+          "default": "Ordered"
+        },
+        {
+          "type": "text",
+          "id": "shipped_day",
+          "label": "Shipped day",
+          "default": "Tomorrow"
+        },
+        {
+          "type": "text",
+          "id": "shipped_label",
+          "label": "Shipped label",
+          "default": "Shipped"
+        },
+        {
+          "type": "text",
+          "id": "delivered_day",
+          "label": "Delivered day",
+          "default": "2–4 days"
+        },
+        {
+          "type": "text",
+          "id": "delivered_label",
+          "label": "Delivered label",
+          "default": "Delivered"
+        },
+        {
+          "type": "color",
+          "id": "accent_color",
+          "label": "Accent color",
+          "default": "#00393b"
+        },
+        {
+          "type": "color",
+          "id": "muted_color",
+          "label": "Muted text color",
+          "default": "#7d7d7d"
+        },
+        {
+          "type": "color",
+          "id": "line_color",
+          "label": "Line color",
+          "default": "#d9d9d9"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#ffffff"
+        }
+      ]
     },
-    {
-      "type": "text",
-      "id": "ordered_label",
-      "label": "Ordered label",
-      "default": "Ordered"
-    },
-    {
-      "type": "text",
-      "id": "shipped_day",
-      "label": "Shipped day",
-      "default": "Tomorrow"
-    },
-    {
-      "type": "text",
-      "id": "shipped_label",
-      "label": "Shipped label",
-      "default": "Shipped"
-    },
-    {
-      "type": "text",
-      "id": "delivered_day",
-      "label": "Delivered day",
-      "default": "2–4 days"
-    },
-    {
-      "type": "text",
-      "id": "delivered_label",
-      "label": "Delivered label",
-      "default": "Delivered"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Accent color",
-      "default": "#00393b"
-    },
-    {
-      "type": "color",
-      "id": "muted_color",
-      "label": "Muted text color",
-      "default": "#7d7d7d"
-    },
-    {
-      "type": "color",
-      "id": "line_color",
-      "label": "Line color",
-      "default": "#d9d9d9"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background color",
-      "default": "#ffffff"
-    }
-  ]
-},
     {
       "type": "specifications_tab",
       "name": "Product specifications",
       "settings": [
-				{
-					"type": "text",
-					"id": "heading",
-					"default": "Product specifications",
-					"info": "Include a heading that explains the content.",
-					"label": "Heading"
-				},
-				{
-					"type": "checkbox",
-					"id": "open",
-					"default": false,
-					"label": "Open by default"
-				},
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Product specifications",
+          "info": "Include a heading that explains the content.",
+          "label": "Heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "default": false,
+          "label": "Open by default"
+        },
         {
           "type": "textarea",
           "id": "content",
@@ -1611,31 +1721,31 @@
           "info": "Include a list of labels and product metafield keys below, separated by a colon, one per line. Example: Color:custom.color"
         },
         {
-					"type": "text",
-					"id": "empty_field_label",
-					"default": "N/A",
-					"label": "Empty field text",
-					"info": "Text to use for empty fields"
-				}
+          "type": "text",
+          "id": "empty_field_label",
+          "default": "N/A",
+          "label": "Empty field text",
+          "info": "Text to use for empty fields"
+        }
       ]
     },
-		{
+    {
       "type": "collapsible_tab",
       "name": "Collapsible row",
       "settings": [
-				{
-					"type": "text",
-					"id": "heading",
-					"default": "Collapsible row",
-					"info": "Include a heading that explains the content.",
-					"label": "Heading"
-				},
-				{
-					"type": "checkbox",
-					"id": "open",
-					"default": false,
-					"label": "Open by default"
-				},
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Collapsible row",
+          "info": "Include a heading that explains the content.",
+          "label": "Heading"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "default": false,
+          "label": "Open by default"
+        },
         {
           "type": "richtext",
           "id": "content",
@@ -1654,7 +1764,7 @@
         }
       ]
     },
-		{
+    {
       "type": "complementary",
       "name": "Complementary products",
       "limit": 1,
@@ -1728,42 +1838,42 @@
         }
       ]
     },
-		{
-			"type": "image",
+    {
+      "type": "image",
       "name": "Image",
-			"settings": [
-				{
-					"type": "image_picker",
-					"id": "image",
-					"label": "Image"
-				},
-				{
-					 "type": "select",
-					 "id": "position",
-					 "label": "Position",
-					 "options": [
-						 { "value": "text-center", "label": "Center" },
-						 { "value": "text-left", "label": "Left" },
-						 { "value": "text-right", "label": "Right" }
-					 ],
-					 "default": "text-left"
-				},
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position",
+          "options": [
+            { "value": "text-center", "label": "Center" },
+            { "value": "text-left", "label": "Left" },
+            { "value": "text-right", "label": "Right" }
+          ],
+          "default": "text-left"
+        },
         {
           "id": "image_link",
           "type": "url",
           "label": "Link"
         }
-			]
-		},
-		{
+      ]
+    },
+    {
       "type": "custom_option",
       "name": "Line item property",
       "settings": [
-				{
-					"type": "paragraph",
-					"content": "Line item properties are used to collect customization information for an item added to the cart."
-				},
-				{
+        {
+          "type": "paragraph",
+          "content": "Line item properties are used to collect customization information for an item added to the cart."
+        },
+        {
           "type": "select",
           "id": "type",
           "label": "Type",
@@ -1800,12 +1910,12 @@
           "info": "Only works with 'Add to cart' button",
           "default": false
         },
-				{
+        {
           "type": "header",
           "content": "Text",
-					"info": "Requires line item property type to be Text or Textarea."
+          "info": "Requires line item property type to be Text or Textarea."
         },
-				{
+        {
           "type": "text",
           "id": "text_placeholder",
           "label": "Placeholder",
@@ -1814,7 +1924,7 @@
         {
           "type": "header",
           "content": "Checkbox",
-					"info": "Requires line item property type to be Checkbox."
+          "info": "Requires line item property type to be Checkbox."
         },
         {
           "type": "text",
@@ -1831,7 +1941,7 @@
         {
           "type": "header",
           "content": "Multiple options",
-					"info": "Requires line item property type to be Multiple options."
+          "info": "Requires line item property type to be Multiple options."
         },
         {
           "type": "select",
@@ -1858,30 +1968,30 @@
         }
       ]
     },
-		{
+    {
       "type": "sku",
       "name": "SKU",
       "settings": [
-				{
-					"type": "select",
-					"id": "sku_style",
-					"options": [
-						{
-							"value": "style_body",
-							"label": "Body"
-						},
-						{
-							"value": "subheading",
-							"label": "Subheading"
-						},
-						{
-							"value": "style_vendor",
-							"label": "Vendor"
-						}
-					],
-					"default": "style_vendor",
-					"label": "SKU style"
-				}
+        {
+          "type": "select",
+          "id": "sku_style",
+          "options": [
+            {
+              "value": "style_body",
+              "label": "Body"
+            },
+            {
+              "value": "subheading",
+              "label": "Subheading"
+            },
+            {
+              "value": "style_vendor",
+              "label": "Vendor"
+            }
+          ],
+          "default": "style_vendor",
+          "label": "SKU style"
+        }
       ]
     },
     {
@@ -1942,29 +2052,739 @@
       ]
     },
     {
-			"type": "shipping_estimator",
-			"name": "Shipping estimator",
-			"limit": 1,
-			"settings": [
-				{
-					"type": "text",
-					"id": "default_country",
-					"info": "If the customer is logged in, the country of their shipping address will be used.",
-					"label": "Default country"
-				},
+      "type": "shipping_estimator",
+      "name": "Shipping estimator",
+      "limit": 1,
+      "settings": [
         {
-					"type": "checkbox",
-					"id": "open",
-					"default": false,
-					"label": "Open by default"
-				}
-			]
-		},
+          "type": "text",
+          "id": "default_country",
+          "info": "If the customer is logged in, the country of their shipping address will be used.",
+          "label": "Default country"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "default": false,
+          "label": "Open by default"
+        }
+      ]
+    },
     {
       "type": "payment_icons",
       "name": "Payment icons",
       "limit": 1,
       "settings": []
+    },
+    {
+      "type": "sq_ofertas",
+      "name": "Seqes ofertas cantidad",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Con 'Descuento vinculado' el precio sale del descuento de Shopify (lo sincroniza el AIOS cada hora). Sin vínculo, los % son solo para mostrar: si cambias un %, cambia también el descuento. (platform/shopify/analisis/2026-12-02/ofertas-por-cantidad.md)"
+        },
+        {
+          "type": "select",
+          "id": "activacion",
+          "label": "Mostrar en",
+          "options": [
+            { "value": "todos", "label": "Todos los productos de esta plantilla" },
+            { "value": "marcados", "label": "Solo productos marcados" }
+          ],
+          "default": "todos",
+          "info": "Por producto manda el metacampo 'Ofertas por cantidad: mostrar' (Sí / No). Título, % y regalo también se pueden cambiar por producto con sus metacampos."
+        },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "¿Cuántas cremas quieres llevar?" },
+        {
+          "type": "text",
+          "id": "nota",
+          "label": "Nota bajo las opciones",
+          "default": "El descuento se aplica en el carrito."
+        },
+        {
+          "type": "select",
+          "id": "seleccion_inicial",
+          "label": "Opción marcada al cargar",
+          "options": [
+            { "value": "1", "label": "1 unidad" },
+            { "value": "2", "label": "2 unidades" },
+            { "value": "3", "label": "3 unidades" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "checkbox",
+          "id": "ocultar_cantidad",
+          "label": "Ocultar la caja de cantidad del tema",
+          "default": true
+        },
+        { "type": "header", "content": "1 unidad" },
+        { "type": "text", "id": "n1_texto", "label": "Texto", "default": "1 unidad" },
+        { "type": "inline_richtext", "id": "n1_beneficio", "label": "Beneficio" },
+        { "type": "image_picker", "id": "n1_imagen", "label": "Foto" },
+        { "type": "header", "content": "2 unidades" },
+        {
+          "type": "range",
+          "id": "n2_pct",
+          "label": "Descuento de la 2ª unidad",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "%",
+          "default": 20,
+          "info": "Se muestra como '2ª al X %'. Shopify cobra la mitad parejo sobre las 2 (20 % → descuento automático de 10 % con mínimo 2 unidades)."
+        },
+        {
+          "type": "text",
+          "id": "n2_descuento",
+          "label": "Descuento vinculado (2 unidades)",
+          "info": "Código o nombre del descuento de Shopify (ej. PRUEBA2X u Oferta 2 cremas). Si se llena, el precio sale del descuento (% o monto fijo) y el % de arriba no se usa. Si es un código, el carrito lo pone y lo cambia solo según las unidades."
+        },
+        {
+          "type": "text",
+          "id": "n2_texto_desc",
+          "label": "Cinta adhesiva (2 unidades)",
+          "default": "{unidad} dcto. en la 2ª",
+          "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
+        },
+        { "type": "text", "id": "n2_texto", "label": "Texto principal (2 unidades)", "default": "2 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        { "type": "inline_richtext", "id": "n2_beneficio", "label": "Texto explicativo (2 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        { "type": "image_picker", "id": "n2_imagen", "label": "Foto" },
+        { "type": "header", "content": "3 unidades" },
+        {
+          "type": "range",
+          "id": "n3_pct",
+          "label": "Descuento de la 3ª unidad",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "%",
+          "default": 25,
+          "info": "Se muestra como '3ª al Y %'. Shopify cobra (2ª + 3ª) / 3 parejo sobre las 3 (20 + 25 → descuento automático de 15 % con mínimo 3 unidades)."
+        },
+        {
+          "type": "text",
+          "id": "n3_descuento",
+          "label": "Descuento vinculado (3 unidades)",
+          "info": "Código o nombre del descuento de Shopify (ej. PRUEBA3X u Oferta 3 cremas). Si se llena, el precio sale del descuento (% o monto fijo) y el % de arriba no se usa. Si es un código, el carrito lo pone y lo cambia solo según las unidades."
+        },
+        {
+          "type": "text",
+          "id": "n3_texto_desc",
+          "label": "Cinta adhesiva (3 unidades)",
+          "default": "{unidad} dcto. en la 3ª",
+          "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
+        },
+        { "type": "text", "id": "n3_texto", "label": "Texto principal (3 unidades)", "default": "3 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        { "type": "inline_richtext", "id": "n3_beneficio", "label": "Texto explicativo (3 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        { "type": "image_picker", "id": "n3_imagen", "label": "Foto" },
+        { "type": "header", "content": "4 a 6 unidades (solo carrito)" },
+        { "type": "paragraph", "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6." },
+        { "type": "text", "id": "n4_descuento", "label": "Código para 4 unidades" },
+        { "type": "text", "id": "n5_descuento", "label": "Código para 5 unidades" },
+        { "type": "text", "id": "n6_descuento", "label": "Código para 6 unidades" },
+        {
+          "type": "product",
+          "id": "regalo_producto",
+          "label": "Extra con 3 unidades (producto)",
+          "info": "Regalo, libro u otro producto: entra solo al carrito como una línea propia del pedido. Necesita un descuento automático 'Compra X, lleva Y' con el mismo %."
+        },
+        {
+          "type": "range",
+          "id": "regalo_pct",
+          "label": "Descuento del extra",
+          "info": "100 % = de regalo. Menos de 100 = el producto con ese %, sumado al total de la opción.",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        {
+          "type": "text",
+          "id": "regalo_etiqueta",
+          "label": "Texto del extra en el carrito y el pedido",
+          "default": "Por llevar 3 unidades"
+        },
+        {
+          "type": "checkbox",
+          "id": "ocultar_comprar_ahora",
+          "label": "Ocultar 'Comprar ahora' cuando la opción trae regalo",
+          "info": "'Comprar ahora' va directo al pago sin pasar por el carrito: el regalo no alcanzaría a entrar.",
+          "default": true
+        },
+        { "type": "header", "content": "Etiquetas (arriba a la izquierda de cada opción)" },
+        { "type": "text", "id": "n1_cinta", "label": "1 unidad" },
+        { "type": "text", "id": "n2_cinta", "label": "2 unidades", "default": "La más comprada" },
+        { "type": "text", "id": "n3_cinta", "label": "3 unidades", "default": "La más conveniente" }
+      ]
+    },
+    {
+      "type": "sq_medios_pago",
+      "name": "Seqes medios de pago",
+      "limit": 2,
+      "settings": [
+        {"type": "range", "id": "espacio_arriba", "label": "Espacio arriba", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 12},
+        {"type": "range", "id": "espacio_abajo", "label": "Espacio abajo", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 12},
+        {
+          "type": "paragraph",
+          "content": "Hasta 8 logos, en el orden de los espacios. Si no caben en una línea se achican y luego pasan a una segunda."
+        },
+        {
+          "type": "select",
+          "id": "alineacion",
+          "label": "Alineación",
+          "options": [
+            {
+              "value": "flex-start",
+              "label": "Izquierda"
+            },
+            {
+              "value": "center",
+              "label": "Centro"
+            },
+            {
+              "value": "flex-end",
+              "label": "Derecha"
+            }
+          ],
+          "default": "flex-start"
+        },
+        {"type": "range", "id": "tamano", "label": "Tamaño de todos los logos (alto)", "min": 12, "max": 40, "step": 1, "unit": "px", "default": 24, "info": "En pantallas angostas se achican solos hasta 2/3 de este alto antes de pasar a una segunda línea."},
+        {
+          "type": "header",
+          "content": "Logo 1"
+        },
+        {
+          "type": "select",
+          "id": "tipo_1",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_1",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_1", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 2"
+        },
+        {
+          "type": "select",
+          "id": "tipo_2",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_2",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_2", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 3"
+        },
+        {
+          "type": "select",
+          "id": "tipo_3",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_3",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_3", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 4"
+        },
+        {
+          "type": "select",
+          "id": "tipo_4",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_4",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_4", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 5"
+        },
+        {
+          "type": "select",
+          "id": "tipo_5",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_5",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_5", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 6"
+        },
+        {
+          "type": "select",
+          "id": "tipo_6",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_6",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_6", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 7"
+        },
+        {
+          "type": "select",
+          "id": "tipo_7",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_7",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_7", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "header",
+          "content": "Logo 8"
+        },
+        {
+          "type": "select",
+          "id": "tipo_8",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "",
+              "label": "(vacío)"
+            },
+            {
+              "value": "imagen",
+              "label": "Imagen propia"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": ""
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen_8",
+          "label": "Imagen (solo con 'Imagen propia')"
+        },
+        {"type": "range", "id": "escala_8", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100}
+      ]
+    },
+    {
+      "type": "sq_cuotas",
+      "name": "Seqes cuotas sin interés",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "El número de cuotas y el medio de pago se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés. Con 0 no se muestra. Los logos de pago van en el bloque 'Seqes medios de pago'."
+        }
+      ]
+    },
+    {
+      "type": "sq_bundle",
+      "name": "Seqes lleva también",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Ofrece un segundo producto con descuento. El % es solo para mostrar: lo cobra el código de abajo (o un descuento automático) con el mismo %."
+        },
+        {
+          "type": "select",
+          "id": "activacion",
+          "label": "Mostrar en",
+          "options": [
+            { "value": "todos", "label": "Todos los productos de esta plantilla" },
+            { "value": "marcados", "label": "Solo productos marcados" }
+          ],
+          "default": "todos",
+          "info": "Por producto mandan los metacampos 'Lleva también: mostrar', 'Lleva también: producto' y 'Lleva también: %'."
+        },
+        {
+          "type": "product",
+          "id": "producto",
+          "label": "Complemento",
+          "info": "Se usa si el producto no tiene su propio complemento en el metacampo."
+        },
+        {
+          "type": "range",
+          "id": "pct",
+          "label": "Descuento del complemento",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "default": 10
+        },
+        {
+          "type": "text",
+          "id": "codigo",
+          "label": "Código del descuento",
+          "info": "Código simple ('Monto de descuento en productos', % solo sobre el complemento, combinable con 'Descuentos en productos'). El carrito lo pone cuando el complemento entra con este producto y lo saca si sale. No uses 'Compra X, lleva Y': fuera de Plus no se combina con los códigos de cantidad."
+        },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Complétalo con" },
+        { "type": "inline_richtext", "id": "texto", "label": "Texto" },
+        { "type": "image_picker", "id": "imagen", "label": "Foto", "info": "Si queda vacía, se usa la del complemento." },
+        { "type": "text", "id": "cinta_texto", "label": "Cinta" },
+        { "type": "checkbox", "id": "marcado", "label": "Casilla marcada al cargar", "default": false },
+        {
+          "type": "checkbox",
+          "id": "ocultar_comprar_ahora",
+          "label": "Ocultar 'Comprar ahora' con la casilla marcada",
+          "info": "'Comprar ahora' va directo al pago sin pasar por el carrito: el complemento no alcanzaría a entrar.",
+          "default": true
+        }
+      ]
     },
     {
       "type": "seqes_icon_text",
@@ -2656,17 +3476,49 @@
           "unit": "px",
           "default": 12,
           "label": "Review text size",
-          "info": "Smaller text fits more content in 2 lines."
+          "info": "Smaller text fits more content per line."
+        },
+        {
+          "type": "range",
+          "id": "max_lines",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 2,
+          "label": "Max review text lines",
+          "info": "Number of lines of review text shown before truncating with ellipsis."
         },
         {
           "type": "range",
           "id": "max_chars",
           "min": 60,
-          "max": 200,
+          "max": 500,
           "step": 10,
-          "default": 120,
+          "default": 180,
           "label": "Max characters per review",
-          "info": "Text is truncated to fit neatly in each slide."
+          "info": "Hard cap per review (truncated with ellipsis)."
+        },
+        {
+          "type": "range",
+          "id": "desktop_extra_width",
+          "min": 0,
+          "max": 400,
+          "step": 20,
+          "unit": "px",
+          "default": 0,
+          "label": "Extra width on desktop",
+          "info": "Widens the block beyond its column to fit longer reviews. Applied symmetrically (split between left and right)."
+        },
+        {
+          "type": "range",
+          "id": "mobile_extra_width",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "unit": "px",
+          "default": 0,
+          "label": "Extra width on mobile",
+          "info": "Widens the block beyond its column on mobile. Keep small to avoid clipping on narrow screens."
         },
         {
           "type": "range",

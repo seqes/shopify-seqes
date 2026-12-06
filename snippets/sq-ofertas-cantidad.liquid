@@ -1,0 +1,386 @@
+{%- comment -%}
+  Selector de ofertas por cantidad (1, 2 o 3 unidades). Seqes, 2026-12.
+
+  Solo muestra y elige cuántas unidades se agregan: el descuento real lo pone Shopify en el carrito
+  (descuentos automáticos nativos). Los % de aquí son para mostrar y deben coincidir con esos descuentos.
+
+  Parámetros:
+  - product: el producto
+  - cfg: settings del bloque o de la sección (titulo, nota, n2_pct, n3_pct, n1_beneficio...)
+  - uid: id único (block.id o section.id)
+  - form_id: id del formulario de compra al que se le cambia la cantidad (modo ficha)
+  - modo: 'ficha' (dentro de main-product) o 'seccion' (sección independiente con su propio botón)
+
+  Por producto (metacampos del producto, namespace seqes; vacíos = manda el bloque):
+  - ofertas_cantidad (Sí/No): mostrar u ocultar en la ficha. Con el bloque en "Solo productos marcados",
+    se muestra solo con Sí. No aplica a la sección independiente (ahí el producto se elige a mano).
+  - ofertas_titulo, ofertas_n2_pct, ofertas_n3_pct, ofertas_regalo, ofertas_regalo_pct: reemplazan a los
+    del bloque.
+
+  Extra del nivel 3: un producto (regalo, libro, otro producto con descuento) que entra al carrito como
+  una línea propia, con la propiedad visible "Oferta" para que se lea en el pedido. regalo_pct = 100 es
+  gratis; menos de 100 es el producto con ese % (se suma al total de la opción). El cobro lo hace un
+  descuento automático "Compra X, lleva Y" con el mismo %.
+
+  Descuento por unidad (Rai, 2026-12-03): n2_pct es el % de la 2ª unidad y n3_pct el de la 3ª. Se muestra así
+  ("2ª al 20 %") porque el número es más grande, pero Shopify lo cobra como un % parejo sobre todas las
+  unidades, que da el mismo ahorro: con 2 unidades n2_pct / 2 (20 → 10 %) y con 3 (n2_pct + n3_pct) / 3
+  (20 + 25 → 15 %). Los descuentos automáticos se crean con esos % parejos (mínimo 2 y mínimo 3 unidades).
+
+  Precio: Shopify descuenta el % parejo por unidad y redondea hacia abajo al peso; aquí se calcula igual.
+
+  Descuento vinculado (Rai, 2026-12-03): n2_descuento / n3_descuento = código o nombre de un descuento de
+  Shopify. Sus datos (tipo, %, monto, mínimo, productos, fechas) los deja platform/shopify/admin/descuentos_sync.py
+  (AIOS) en el metacampo de la tienda seqes.descuentos (JSON, clave en mayúsculas). Con vínculo mandan los datos
+  del descuento y no n2_pct/n3_pct ni los metacampos del producto. Si el vínculo no es válido (no existe, no está
+  activo, venció, no cubre el producto o pide más unidades) no se anuncia descuento en ese nivel y en el editor
+  sale un aviso. Si el vínculo es un código (no automático), el carrito lo cambia solo según las unidades.
+  Texto del descuento (n2_texto_desc / n3_texto_desc), con marcadores: {unidad} = lo que se ahorra en esa unidad
+  frente al nivel anterior (% si el descuento es %, monto si es monto fijo), {descuento} = el valor del descuento
+  tal cual, {ahorro} = ahorro total del nivel.
+{%- endcomment -%}
+{%- liquid
+  assign mf = product.metafields.seqes
+  assign sq_ver = true
+  if modo == 'ficha'
+    if cfg.activacion == 'marcados'
+      assign sq_ver = false
+    endif
+    if mf.ofertas_cantidad.value == true
+      assign sq_ver = true
+    elsif mf.ofertas_cantidad.value == false
+      assign sq_ver = false
+    endif
+  endif
+-%}
+{%- if sq_ver -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign precio = variant.price | divided_by: 100
+  assign lista = variant.compare_at_price | default: 0 | divided_by: 100
+  assign inicial = cfg.seleccion_inicial | default: '1' | plus: 0
+  assign sq_titulo = mf.ofertas_titulo.value | default: cfg.titulo
+  assign sq_pct2 = mf.ofertas_n2_pct.value | default: cfg.n2_pct | default: 0
+  assign sq_pct3 = mf.ofertas_n3_pct.value | default: cfg.n3_pct | default: 0
+  assign sq_regalo = mf.ofertas_regalo.value | default: cfg.regalo_producto
+  assign regalo_variant = sq_regalo.selected_or_first_available_variant
+  if sq_regalo == blank or regalo_variant.available == false
+    assign regalo_variant = null
+  endif
+  assign extra_pct = mf.ofertas_regalo_pct.value | default: cfg.regalo_pct | default: 100 | round | at_least: 1 | at_most: 100
+  assign extra_lista = 0
+  assign extra_cobro = 0
+  if regalo_variant
+    assign extra_lista = regalo_variant.price | divided_by: 100
+    assign extra_desc = extra_lista | times: extra_pct | divided_by: 100
+    assign extra_cobro = extra_lista | minus: extra_desc
+  endif
+  assign extra_etiqueta = cfg.regalo_etiqueta | default: 'Por llevar 3 unidades'
+  assign sq_descs = shop.metafields.seqes.descuentos.value
+  assign ahora_s = 'now' | date: '%s' | plus: 0
+  assign sq_codigos = ''
+  assign sq_avisos = ''
+  assign prev_desc = 0
+-%}
+{{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+<sq-ofertas
+  class="sq-of sq-of--{{ modo }}"
+  id="sq-of-{{ uid }}"
+  data-form="{{ form_id }}"
+  data-producto="{{ product.id }}"
+  data-variante="{{ variant.id }}"
+  data-modo="{{ modo }}"
+  data-ocultar-cantidad="{{ cfg.ocultar_cantidad }}"
+  {%- if regalo_variant %}
+    data-regalo="{{ regalo_variant.id }}"
+    data-regalo-desde="3"
+    data-regalo-etiqueta="{{ extra_etiqueta | escape }}"
+    data-ocultar-comprar-ahora="{{ cfg.ocultar_comprar_ahora }}"
+  {%- endif %}
+>
+  {%- if sq_titulo != blank -%}
+    <p class="sq-of__titulo">{{ sq_titulo | escape }}</p>
+  {%- endif -%}
+  <div class="sq-of__opciones" role="radiogroup" aria-label="{{ sq_titulo | default: 'Cantidad' | escape }}">
+    {%- for n in (1..3) -%}
+      {%- liquid
+        case n
+          when 1
+            assign pct = 0
+            assign suma = 0
+            assign imagen = cfg.n1_imagen
+            assign beneficio = cfg.n1_beneficio
+          when 2
+            assign pct = sq_pct2
+            assign suma = sq_pct2
+            assign imagen = cfg.n2_imagen
+            assign beneficio = cfg.n2_beneficio
+          when 3
+            assign pct = sq_pct3
+            assign suma = sq_pct2 | plus: sq_pct3
+            assign imagen = cfg.n3_imagen
+            assign beneficio = cfg.n3_beneficio
+        endcase
+        # suma = % de todas las unidades con descuento; Shopify lo reparte parejo: suma / n por unidad.
+        assign divisor = n | times: 100
+        assign clave_cinta = 'n' | append: n | append: '_cinta'
+        assign etiqueta = cfg[clave_cinta]
+        assign con_extra = false
+        if n == 3 and regalo_variant
+          assign con_extra = true
+        endif
+        assign desc_unidad = precio | times: suma | divided_by: divisor
+        assign desc_total = desc_unidad | times: n
+        assign tipo = 'manual'
+        assign d_bp = 0
+        assign d_monto = 0
+        assign d_cada = false
+        assign d_txt = ''
+
+        # Descuento vinculado: manda sobre el % manual. Si no es válido, el nivel queda sin descuento.
+        assign clave_vinc = 'n' | append: n | append: '_descuento'
+        assign vinc = cfg[clave_vinc] | strip | upcase
+        if n > 1 and vinc != blank
+          assign tipo = 'ninguno'
+          assign pct = 0
+          assign suma = 0
+          assign desc_total = 0
+          assign d = sq_descs[vinc]
+          assign problema = ''
+          if sq_descs == blank
+            assign problema = 'falta sincronizar los descuentos (descuentos_sync.py)'
+          elsif d == blank
+            assign problema = 'no existe o no está sincronizado'
+          elsif d.desde_s > ahora_s
+            assign problema = 'todavía no empieza'
+          elsif d.hasta_s > 0 and d.hasta_s <= ahora_s
+            assign problema = 'ya terminó'
+          elsif d.estado != 'ACTIVE' and d.estado != 'SCHEDULED'
+            assign problema = 'no está activo'
+          elsif d.todos != true and d.productos contains product.handle
+            assign problema = ''
+          elsif d.todos != true
+            assign problema = 'no incluye este producto'
+          endif
+          if problema == '' and d.minimo > n
+            assign problema = 'pide un mínimo de ' | append: d.minimo | append: ' unidades'
+          endif
+          assign subtotal_n = precio | times: n
+          if problema == '' and d.min_subtotal > subtotal_n
+            assign problema = 'pide una compra mínima mayor que este nivel'
+          endif
+          if problema == '' and d.tipo != 'porcentaje' and d.tipo != 'monto'
+            assign problema = 'tipo de descuento no sirve para un nivel (usa "Monto de descuento en productos")'
+          endif
+          if problema == ''
+            assign tipo = d.tipo
+            if d.tipo == 'porcentaje'
+              assign d_bp = d.bp
+              assign desc_unidad = precio | times: d_bp | divided_by: 10000
+              assign desc_total = desc_unidad | times: n
+              assign d_txt = d_bp | divided_by: 100.0 | append: ' %' | replace: '.0 %', ' %' | replace: '.', ','
+            elsif d.tipo == 'monto'
+              assign d_monto = d.monto
+              assign d_cada = d.cada_uno
+              if d_cada
+                assign desc_unidad = d_monto | at_most: precio
+                assign desc_total = desc_unidad | times: n
+              else
+                assign tope = precio | times: n
+                assign desc_total = d_monto | at_most: tope
+              endif
+              assign d_txt = d_monto | times: 100 | money
+            endif
+            if d.automatico != true and d.codigo != blank
+              assign sq_codigos = sq_codigos | append: n | append: ':' | append: d.codigo | append: ','
+            endif
+          else
+            assign sq_avisos = sq_avisos | append: n | append: ' unidades → «' | append: vinc | append: '»: ' | append: problema | append: '|'
+          endif
+        endif
+
+        assign total = precio | times: n | minus: desc_total
+        assign sin_desc = precio | times: n
+        if con_extra
+          assign total = total | plus: extra_cobro
+          assign sin_desc = sin_desc | plus: extra_lista
+        endif
+        assign ahorro = sin_desc | minus: total
+        assign ahorro_txt = ahorro | times: 100 | money
+        if n == 1 and lista > precio
+          assign tachado = lista
+        elsif ahorro > 0
+          assign tachado = sin_desc
+        else
+          assign tachado = 0
+        endif
+
+        # Texto del descuento ({unidad}, {descuento}, {ahorro}).
+        assign marg = desc_total | minus: prev_desc
+        if tipo == 'manual'
+          assign u_txt = pct | append: ' %'
+          assign d_txt = u_txt
+        elsif tipo == 'monto'
+          assign u_txt = marg | times: 100 | money
+        else
+          assign u_txt = marg | times: 100.0 | divided_by: precio | round | append: ' %'
+        endif
+        assign clave_txt = 'n' | append: n | append: '_texto_desc'
+        assign txt_def = '{unidad} dcto. en la ' | append: n | append: 'ª'
+        assign txt_desc = cfg[clave_txt] | default: txt_def
+        assign txt_desc = txt_desc | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
+        assign prev_desc = desc_total
+        assign con_desc = false
+        if n > 1 and desc_total > 0
+          assign con_desc = true
+        endif
+      -%}
+      <label class="sq-of__opt{% if con_desc %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if etiqueta != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
+        {%- if etiqueta != blank -%}
+          <span class="sq-of__cinta">{{ etiqueta | escape }}</span>
+        {%- endif -%}
+        <input
+          type="radio"
+          form="sq-of-sin-formulario"
+          name="sq-of-{{ uid }}"
+          value="{{ n }}"
+          data-total="{{ total }}"
+          data-suma="{{ suma }}"
+          data-tipo="{{ tipo }}"
+          {% if tipo == 'porcentaje' %}
+            data-bp="{{ d_bp }}"
+          {% elsif tipo == 'monto' %}
+            data-monto="{{ d_monto }}"
+            data-cada="{{ d_cada }}"
+          {% endif %}
+          {% if con_extra %}
+            data-extra="{{ extra_cobro }}"
+            data-extra-lista="{{ extra_lista }}"
+          {% endif %}
+          {% if n == inicial %}
+            checked
+          {% endif %}
+        >
+        {%- if con_desc and txt_desc != blank -%}
+          <span class="sq-of__badge">{{ txt_desc | escape }}</span>
+        {%- endif -%}
+        <span class="sq-of__radio" aria-hidden="true"></span>
+        {%- if imagen != blank -%}
+          <span class="sq-of__img">
+            {{-
+              imagen
+              | image_url: width: 160
+              | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: ''
+            -}}
+          </span>
+        {%- endif -%}
+        <span class="sq-of__main">
+          <span class="sq-of__unidades">
+            {%- liquid
+              assign clave_texto = 'n' | append: n | append: '_texto'
+              assign texto_def = n | append: ' unidades'
+              if n == 1
+                assign texto_def = '1 unidad'
+              endif
+              assign texto_n = cfg[clave_texto] | default: texto_def
+              assign texto_n = texto_n | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
+              # El texto explicativo acepta los mismos marcadores. Se arma aquí: en Shopify un {{ }} se corta en la
+              # primera llave de cierre, aunque esté entre comillas.
+              assign beneficio_txt = beneficio | replace: '{unidad}', u_txt | replace: '{descuento}', d_txt | replace: '{ahorro}', ahorro_txt
+            -%}
+            {{- texto_n | escape -}}
+          </span>
+          {%- if ahorro > 0 -%}
+            <span class="sq-of__ahorro">Ahorras {{ ahorro | times: 100 | money }}</span>
+          {%- endif -%}
+          {%- if beneficio != blank -%}
+            <span class="sq-of__beneficio">{{ beneficio_txt }}</span>
+          {%- endif -%}
+          {%- if con_extra -%}
+            <span class="sq-of__extra">
+              {%- if sq_regalo.featured_image != blank -%}
+                {{-
+                  sq_regalo.featured_image
+                  | image_url: width: 80
+                  | image_tag: loading: 'lazy', widths: '40, 80', sizes: '32px', alt: '', class: 'sq-of__extra-img'
+                -}}
+              {%- endif -%}
+              <span class="sq-of__extra-txt">
+                + {{ sq_regalo.title | escape }}
+                {% if extra_cobro == 0 -%}
+                  <b>de regalo</b>
+                {%- else -%}
+                  <b>a {{ extra_cobro | times: 100 | money }}</b>
+                  <span class="sq-of__extra-pct">({{ extra_pct }}% dcto.)</span>
+                {%- endif -%}
+              </span>
+            </span>
+          {%- endif -%}
+        </span>
+        <span class="sq-of__precio">
+          <span class="sq-of__ahora">{{ total | times: 100 | money }}</span>
+          {%- if tachado > total -%}
+            <s class="sq-of__antes">{{ tachado | times: 100 | money }}</s>
+          {%- endif -%}
+        </span>
+      </label>
+    {%- endfor -%}
+  </div>
+  {%- comment -%}
+    Más de 3 unidades (Rai, 2026-12-04): Shopify cobra un % parejo, así que "3ª en adelante al 25 %" necesita un
+    código por cantidad (n4_descuento..n6_descuento: 4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No tienen tarjeta: solo
+    entran al mapa para que el carrito ponga el código según las unidades. Con más de 6 queda el de 6 (el carrito toma el mayor mínimo cumplido).
+  {%- endcomment -%}
+  {%- for n in (4..6) -%}
+    {%- liquid
+      assign clave_vinc = 'n' | append: n | append: '_descuento'
+      assign vinc = cfg[clave_vinc] | strip | upcase
+      if vinc != blank
+        assign d = sq_descs[vinc]
+        assign problema = ''
+        if sq_descs == blank
+          assign problema = 'falta sincronizar los descuentos (descuentos_sync.py)'
+        elsif d == blank
+          assign problema = 'no existe o no está sincronizado'
+        elsif d.automatico == true or d.codigo == blank
+          assign problema = 'debe ser un código (no automático)'
+        elsif d.desde_s > ahora_s
+          assign problema = 'todavía no empieza'
+        elsif d.hasta_s > 0 and d.hasta_s <= ahora_s
+          assign problema = 'ya terminó'
+        elsif d.estado != 'ACTIVE' and d.estado != 'SCHEDULED'
+          assign problema = 'no está activo'
+        elsif d.todos != true and d.productos contains product.handle
+          assign problema = ''
+        elsif d.todos != true
+          assign problema = 'no incluye este producto'
+        endif
+        if problema == '' and d.minimo > n
+          assign problema = 'pide un mínimo de ' | append: d.minimo | append: ' unidades'
+        endif
+        if problema == ''
+          assign sq_codigos = sq_codigos | append: n | append: ':' | append: d.codigo | append: ','
+        else
+          assign sq_avisos = sq_avisos | append: n | append: ' unidades → «' | append: vinc | append: '»: ' | append: problema | append: '|'
+        endif
+      endif
+    -%}
+  {%- endfor -%}
+  {%- if sq_codigos != blank -%}
+    <span hidden data-sq-codigos="{{ sq_codigos | escape }}"></span>
+  {%- endif -%}
+  {%- if sq_avisos != blank and request.design_mode -%}
+    <div class="sq-of__aviso" role="note">
+      <b>Solo en el editor:</b> estos niveles no muestran descuento porque el descuento vinculado no sirve.
+      {%- assign lineas = sq_avisos | split: '|' -%}
+      <ul>
+        {%- for l in lineas -%}<li>{{ l | escape }}</li>{%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+  {%- if cfg.nota != blank -%}
+    <p class="sq-of__nota">{{ cfg.nota | escape }}</p>
+  {%- endif -%}
+</sq-ofertas>
+<script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

@@ -1,1 +1,59 @@
-{"type":"header","name":"Footer group","sections":{"footer":{"type":"footer","blocks":{"e9bfbc11-abdf-4291-b821-b57f5c59d29b":{"type":"text","settings":{"column_size":"medium","title":"","image":"shopify:\/\/shop_images\/Linea_de_arbol.png","text":"","text_size":"small","button_text":"","button_link":"","show_social_links":false}},"menu_nWDeMm":{"type":"menu","settings":{"column_size":"medium","title":"SEQES","menu":"footer-1"}},"social_EnGpgj":{"type":"social","settings":{"column_size":"medium","title":""}}},"block_order":["e9bfbc11-abdf-4291-b821-b57f5c59d29b","menu_nWDeMm","social_EnGpgj"],"settings":{"full_width":true,"copyright_text":"All rights reserved.","show_language_switcher":false,"show_currency_switcher":false,"show_payment_icons":false,"enable_follow_on_shop":false}}},"order":["footer"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "social_EnGpgj": {
+          "type": "social",
+          "settings": {
+            "column_size": "medium",
+            "title": ""
+          }
+        },
+        "signup_keJmdR": {
+          "type": "signup",
+          "settings": {
+            "column_size": "medium",
+            "title": "Únete a nuestra familia",
+            "text": "<p>Suscríbete para no perderte nuestras promociones del mes, stock limitado y lo último en fórmulas dermocosméticas.</p>"
+          }
+        },
+        "menu_nWDeMm": {
+          "type": "menu",
+          "settings": {
+            "column_size": "large",
+            "title": "SEQES",
+            "menu": "footer-1"
+          }
+        }
+      },
+      "block_order": [
+        "social_EnGpgj",
+        "signup_keJmdR",
+        "menu_nWDeMm"
+      ],
+      "settings": {
+        "full_width": true,
+        "copyright_text": "All rights reserved.",
+        "show_language_switcher": false,
+        "show_currency_switcher": false,
+        "show_payment_icons": true,
+        "enable_follow_on_shop": false
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

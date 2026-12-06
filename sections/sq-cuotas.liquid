@@ -1,0 +1,164 @@
+{%- comment -%}
+  Sección "Seqes cuotas sin interés" (Seqes, 2026-12): franja para la portada, una landing o el carrito
+  que dice "Paga en N cuotas sin interés con Mercado Pago". N, proveedor y letra chica vienen de
+  Configuración del tema → Seqes cuotas sin interés (un solo número para toda la tienda).
+  Con N = 0 no se muestra en la tienda; en el editor queda un aviso para ubicarla desde ya.
+{%- endcomment -%}
+{%- liquid
+  assign n_cuotas = settings.sq_cuotas_n | default: 0 | plus: 0
+  assign proveedor = settings.sq_cuotas_proveedor
+  assign condiciones = settings.sq_cuotas_condiciones
+  assign minimo = settings.sq_cuotas_minimo | default: 0 | plus: 0
+-%}
+{%- if n_cuotas > 1 or request.design_mode -%}
+  {{ 'sq-ofertas.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+    @media screen and (min-width: 768px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="sq-cu-seccion section-{{ section.id }}-padding">
+    <div class="row">
+      <div class="small-12 columns">
+        {%- if n_cuotas > 1 -%}
+          <div class="sq-cu-seccion__caja">
+            <svg class="sq-cu-seccion__icono" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 14.5h4"/>
+            </svg>
+            <div class="sq-cu-seccion__texto">
+              <p class="sq-cu-seccion__titulo">
+                {%- if section.settings.titulo != blank -%}
+                  {{- section.settings.titulo | replace: '[N]', n_cuotas | escape -}}
+                {%- else -%}
+                  Paga en {{ n_cuotas }} cuotas sin interés
+                  {%- if proveedor != blank %} con {{ proveedor | escape }}{% endif -%}
+                  {%- if minimo > 0 %} en compras desde {{ minimo | times: 100 | money }}{% endif -%}
+                {%- endif -%}
+              </p>
+              {%- if section.settings.texto != blank -%}
+                <div class="sq-cu-seccion__bajada rte">{{ section.settings.texto }}</div>
+              {%- endif -%}
+              {%- if condiciones != blank -%}
+                <p class="sq-cu-seccion__letra">{{ condiciones | escape }}</p>
+              {%- endif -%}
+            </div>
+            {%- render 'sq-medios-fila', bloques: section.blocks, alineacion: section.settings.alineacion, clase: 'sq-cu-seccion__medios' -%}
+          </div>
+        {%- else -%}
+          <p class="sq-cuotas sq-cuotas--apagado">
+            Cuotas sin interés apagadas: se encienden en Configuración del tema → Seqes cuotas sin interés. Esta
+            sección no se ve en la tienda mientras estén en 0.
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Seqes cuotas sin interés",
+  "class": "section-sq-cuotas",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "El número de cuotas, el medio de pago y la letra chica se configuran una sola vez en Configuración del tema → Seqes cuotas sin interés."
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "info": "Vacío = 'Paga en N cuotas sin interés con Mercado Pago'. Escribe [N] donde va el número."
+    },
+    { "type": "richtext", "id": "texto", "label": "Texto" },
+    {"type": "select", "id": "alineacion", "label": "Medios de pago: alineación", "options": [{"value": "flex-start", "label": "Izquierda"}, {"value": "center", "label": "Centro"}, {"value": "flex-end", "label": "Derecha"}], "default": "flex-start"},
+    { "type": "header", "content": "Espaciado" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Arriba",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Abajo",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "medio_pago",
+      "name": "Medio de pago",
+      "settings": [
+        {
+          "type": "select",
+          "id": "tipo",
+          "label": "Medio de pago",
+          "options": [
+            {
+              "value": "imagen",
+              "label": "Imagen propia (Webpay, Mercado Pago, Redcompra...)"
+            },
+            {
+              "value": "visa",
+              "label": "Visa"
+            },
+            {
+              "value": "master",
+              "label": "Mastercard"
+            },
+            {
+              "value": "american_express",
+              "label": "American Express"
+            },
+            {
+              "value": "diners_club",
+              "label": "Diners Club"
+            },
+            {
+              "value": "maestro",
+              "label": "Maestro"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "apple_pay",
+              "label": "Apple Pay"
+            },
+            {
+              "value": "google_pay",
+              "label": "Google Pay"
+            }
+          ],
+          "default": "imagen"
+        },
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Logo",
+          "info": "Solo con 'Imagen propia'. PNG, SVG o WebP con fondo transparente."
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Seqes cuotas sin interés" }]
+}
+{% endschema %}

@@ -1,246 +1,495 @@
 {%- liquid
-	assign desktop_height = section.settings.desktop_height
-	assign mobile_height = section.settings.mobile_height
-	assign full_width = section.settings.full_width
-	assign fallback_image = section.settings.fallback_image
-	assign overlay_opacity = section.settings.overlay_opacity
-	assign video = section.settings.video
-	assign video_hosted = section.settings.video_hosted
-	assign subheading = section.settings.subheading
-	assign heading = section.settings.heading
-	assign text = section.settings.text
-	assign lightbox_button = section.settings.lightbox_button
-	assign disable_top_spacing = section.settings.disable_top_spacing
-	assign disable_bottom_spacing = section.settings.disable_bottom_spacing
+  assign desktop_height = section.settings.desktop_height
+  assign mobile_height = section.settings.mobile_height
+  assign full_width = section.settings.full_width
+  assign fallback_image = section.settings.fallback_image
+  assign overlay_opacity = section.settings.overlay_opacity
+  assign video = section.settings.video
+  assign video_hosted = section.settings.video_hosted
+  assign subheading = section.settings.subheading
+  assign heading = section.settings.heading
+  assign text = section.settings.text
+  assign lightbox_button = section.settings.lightbox_button
+  assign disable_top_spacing = section.settings.disable_top_spacing
+  assign disable_bottom_spacing = section.settings.disable_bottom_spacing
+  assign use_fallback_image = section.settings.use_fallback_image
+  assign frame_left = section.settings.frame_left
+  assign frame_right = section.settings.frame_right
+  assign frame_wave = section.settings.frame_wave
+  assign frame_split = section.settings.frame_left_split | default: 0
+  comment
+    Marco en 3 capas (izquierda, derecha, ola), ancladas abajo por separado: al angostar la pantalla se
+    achican en vez de recortarse, y no suben hacia el texto.
+  endcomment
+  assign frame_on = false
+  if section.settings.show_frame
+    if frame_left != blank or frame_right != blank or frame_wave != blank
+      assign frame_on = true
+    endif
+  endif
 -%}
 <div class="row {% if full_width %}full-width-row-full{% endif %}">
-	<div class="small-12 columns">
-		<background-video class="background-video {{ mobile_height }} {{ desktop_height }} section-spacing{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}">
-			{%- if fallback_image != blank -%}
-			<div class="background-video__fallback-img">
-				<img data-src="{{ fallback_image | image_url }}" alt="{{ fallback_image.alt | escape }}" width="{{ fallback_image.width }}" height="{{ fallback_image.height }}" class="lazyload{% unless settings.lazy_loading %} no-blur{% endunless %}" />
-				<noscript>
-				<img src="{{ fallback_image | image_url }}" alt="{{ fallback_image.alt | escape }}" width="{{ fallback_image.width }}" height="{{ fallback_image.height }}" />
-				</noscript>
-			</div>
-			{%- endif -%}
-			<div class="background-video__iframe" data-provider="{{ video.type }}">
-				{%- if video_hosted == blank -%}
-					{%- if video != blank -%}
-						{%- if video.type == 'youtube' -%}
-							<iframe data-src="https://www.youtube.com/embed/{{ video.id }}?loop=1&autoplay=1&mute=1&playlist={{ video.id }}&iv_load_policy=3&disablekb=1&controls=0&playsinline=1&enablejsapi=1" frameborder="0" class="lazyload" allow="autoplay; encrypted-media" allowfullscreen title="{{ section.settings.heading | escape }}" tabindex="-1"></iframe>
-						{%- else -%}
-							<iframe data-src="https://player.vimeo.com/video/{{ video.id }}?background=1" frameborder="0" class="lazyload" allow="autoplay; encrypted-media" allowfullscreen title="{{ section.settings.heading | escape }}" tabindex="-1"></iframe>
-						{%- endif -%}
-					{%- endif -%}
-				{%- else -%}
-					{{ video_hosted | video_tag: autoplay: true, loop: true, controls: false, muted: true }}
-				{%- endif -%}
-			</div>
-			<div class="background-video__overlay" style="--overlay-opacity: {{ overlay_opacity | divided_by: 100.00 }}"></div>
-			<div class="background-video__content-wrap">
-				<div class="background-video__content">
-					{%- if subheading != blank -%}
-					<p class="subheading">{{ subheading }}</p>
-					{%- endif -%}
-					{%- if heading != blank -%}
-					<h3 class="h1">{{ heading | newline_to_br }}</h3>
-					{%- endif -%}
-					{%- if text != blank -%}
-					<p>{{ text }}</p>
-					{%- endif -%}
-					{%- if lightbox_button -%}
-					<modal-opener class="video-lightbox-modal__opener no-js-hidden" data-modal="#VideoLightbox-{{ section.id }}">
-						<button id="VideoLightboxToggle-{{ section.id }}" class="video-lightbox-modal__button" type="button" aria-haspopup="dialog">
-							{% render 'svg-icons' with 'thb-video-play' %}</button>
-					</modal-opener>
-					<a href="{{ video.url }}" class="video-lightbox-modal__button no-js" target="_blank">{% render 'svg-icons' with 'thb-video-play' %}</a>
-					<modal-dialog id="VideoLightbox-{{ section.id }}" class="video-lightbox-modal">
-				    <div role="dialog" aria-label="{{ heading }}" aria-modal="true" class="video-lightbox-modal__content" tabindex="-1">
-							<button id="ModalClose-{{ section.id }}" type="button" class="video-lightbox-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">{% render 'svg-icons' with 'close' %}</button>
-			        <div class="video-lightbox-modal__content-info">
-								{%- if video_hosted == blank -%}
-									{%- if video.type == 'youtube' -%}
-					          <iframe data-src="https://www.youtube.com/embed/{{ video.id }}?enablejsapi=1" class="js-youtube lazyload" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-					        {%- else -%}
-					          <iframe data-src="https://player.vimeo.com/video/{{ video.id }}" class="js-vimeo lazyload" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-					        {%- endif -%}
-								{%- else -%}
-									{{ video_hosted | video_tag: autoplay: false, loop: false, controls: true }}
-								{%- endif -%}
-			        </div>
-				    </div>
-				  </modal-dialog>
-					<script src="{{ 'modal-dialog.js' | asset_url }}" defer="defer"></script>
-					{%- endif -%}
-				</div>
-			</div>
-		</background-video>
-	</div>
+  <div class="small-12 columns">
+    <background-video
+      class="background-video {{ mobile_height }} {{ desktop_height }} section-spacing{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}{% if frame_on %} background-video--frame{% endif %}{% if section.index == 1 %} background-video--first{% endif %}"
+      {% if frame_on -%}
+        style="--frame-scale: {{ section.settings.frame_scale_desktop | divided_by: 100.0 }}; --frame-scale-mobile: {{ section.settings.frame_scale_mobile | divided_by: 100.0 }};{% if frame_split > 0 %} --frame-split: {{ frame_split }}%; --frame-part2-scale: {{ section.settings.frame_left_part2_scale | default: 100 | divided_by: 100.0 }};{% endif %}"
+      {%- endif %}
+    >
+      {%- if fallback_image != blank -%}
+        <div class="background-video__fallback-img">
+          {%- if section.index == 1 -%}
+            <img
+              src="{{ fallback_image | image_url }}"
+              alt="{{ fallback_image.alt | escape }}"
+              width="{{ fallback_image.width }}"
+              height="{{ fallback_image.height }}"
+              loading="eager"
+              fetchpriority="high"
+              class="no-blur"
+            />
+          {%- else -%}
+            <img
+              data-src="{{ fallback_image | image_url }}"
+              alt="{{ fallback_image.alt | escape }}"
+              width="{{ fallback_image.width }}"
+              height="{{ fallback_image.height }}"
+              class="lazyload{% unless settings.lazy_loading %} no-blur{% endunless %}"
+            />
+            <noscript>
+              <img
+                src="{{ fallback_image | image_url }}"
+                alt="{{ fallback_image.alt | escape }}"
+                width="{{ fallback_image.width }}"
+                height="{{ fallback_image.height }}"
+              />
+            </noscript>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- unless use_fallback_image and fallback_image != blank -%}
+        <div class="background-video__iframe" data-provider="{{ video.type }}">
+          {%- if video_hosted == blank -%}
+            {%- if video != blank -%}
+              {%- if video.type == 'youtube' -%}
+                <iframe
+                  data-src="https://www.youtube.com/embed/{{ video.id }}?loop=1&autoplay=1&mute=1&playlist={{ video.id }}&iv_load_policy=3&disablekb=1&controls=0&playsinline=1&enablejsapi=1"
+                  frameborder="0"
+                  class="lazyload"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title="{{ section.settings.heading | escape }}"
+                  tabindex="-1"
+                ></iframe>
+              {%- else -%}
+                <iframe
+                  data-src="https://player.vimeo.com/video/{{ video.id }}?background=1"
+                  frameborder="0"
+                  class="lazyload"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title="{{ section.settings.heading | escape }}"
+                  tabindex="-1"
+                ></iframe>
+              {%- endif -%}
+            {%- endif -%}
+          {%- else -%}
+            {{ video_hosted | video_tag: autoplay: true, loop: true, controls: false, muted: true }}
+          {%- endif -%}
+        </div>
+      {%- endunless -%}
+      <div
+        class="background-video__overlay"
+        style="--overlay-opacity: {{ overlay_opacity | divided_by: 100.00 }}"
+      ></div>
+      {%- if frame_on -%}
+        {%- comment -%}
+          Marco inferior: PNG transparentes sobre el video y el oscurecido, bajo el texto. Carga nativa (no
+          lazysizes): es decorativo y sin efecto de desenfoque. El alto de cada capa lo fija el CSS.
+        {%- endcomment -%}
+        {%- if section.index == 1 -%}
+          {%- assign frame_loading = 'eager' -%}
+        {%- else -%}
+          {%- assign frame_loading = 'lazy' -%}
+        {%- endif -%}
+        <div
+          class="background-video__frame{% if frame_split > 0 and frame_left != blank %} background-video__frame--split{% endif %}"
+          aria-hidden="true"
+        >
+          {%- if frame_wave != blank -%}
+            <img
+              class="background-video__frame-layer background-video__frame-layer--wave no-blur"
+              src="{{ frame_wave | image_url: width: 1440 }}"
+              srcset="{{ frame_wave | image_url: width: 750 }} 750w, {{ frame_wave | image_url: width: 1440 }} 1440w, {{ frame_wave | image_url: width: 2880 }} 2880w"
+              sizes="100vw"
+              alt=""
+              width="{{ frame_wave.width }}"
+              height="{{ frame_wave.height }}"
+              loading="{{ frame_loading }}"
+              decoding="async"
+            >
+          {%- endif -%}
+          {%- if frame_left != blank -%}
+            <img
+              class="background-video__frame-layer background-video__frame-layer--left no-blur"
+              src="{{ frame_left | image_url: width: 600 }}"
+              srcset="{{ frame_left | image_url: width: 300 }} 300w, {{ frame_left | image_url: width: 600 }} 600w, {{ frame_left | image_url: width: 900 }} 900w"
+              sizes="(max-width: 767px) 35vw, 32vw"
+              alt=""
+              width="{{ frame_left.width }}"
+              height="{{ frame_left.height }}"
+              loading="{{ frame_loading }}"
+              decoding="async"
+            >
+            {%- if frame_split > 0 -%}
+              {%- comment -%}
+                La misma imagen otra vez, recortada a la parte derecha (el frasco) y corrida hacia afuera para
+                que no se pegue a la mamá. Mismo src/srcset: el navegador no la descarga dos veces.
+              {%- endcomment -%}
+              <img
+                class="background-video__frame-layer background-video__frame-layer--left background-video__frame-layer--left-part2 no-blur"
+                src="{{ frame_left | image_url: width: 600 }}"
+                srcset="{{ frame_left | image_url: width: 300 }} 300w, {{ frame_left | image_url: width: 600 }} 600w, {{ frame_left | image_url: width: 900 }} 900w"
+                sizes="(max-width: 767px) 35vw, 32vw"
+                alt=""
+                width="{{ frame_left.width }}"
+                height="{{ frame_left.height }}"
+                loading="{{ frame_loading }}"
+                decoding="async"
+              >
+            {%- endif -%}
+          {%- endif -%}
+          {%- if frame_right != blank -%}
+            <img
+              class="background-video__frame-layer background-video__frame-layer--right no-blur"
+              src="{{ frame_right | image_url: width: 600 }}"
+              srcset="{{ frame_right | image_url: width: 300 }} 300w, {{ frame_right | image_url: width: 600 }} 600w, {{ frame_right | image_url: width: 880 }} 880w"
+              sizes="(max-width: 767px) 25vw, 31vw"
+              alt=""
+              width="{{ frame_right.width }}"
+              height="{{ frame_right.height }}"
+              loading="{{ frame_loading }}"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="background-video__content-wrap">
+        <div class="background-video__content">
+          {%- if subheading != blank -%}
+            <p class="subheading">{{ subheading }}</p>
+          {%- endif -%}
+          {%- if heading != blank -%}
+            {%- liquid
+              if section.index == 1
+                assign heading_tag = 'h1'
+              else
+                assign heading_tag = 'h3'
+              endif
+            -%}
+            <{{ heading_tag }} class="h1">{{ heading | newline_to_br }}</{{ heading_tag }}>
+          {%- endif -%}
+          {%- if text != blank -%}
+            <p>{{ text }}</p>
+          {%- endif -%}
+          {%- if lightbox_button -%}
+            <modal-opener
+              class="video-lightbox-modal__opener no-js-hidden"
+              data-modal="#VideoLightbox-{{ section.id }}"
+            >
+              <button
+                id="VideoLightboxToggle-{{ section.id }}"
+                class="video-lightbox-modal__button"
+                type="button"
+                aria-haspopup="dialog"
+              >
+                {% render 'svg-icons' with 'thb-video-play' %}
+              </button>
+            </modal-opener>
+            <a href="{{ video.url }}" class="video-lightbox-modal__button no-js" target="_blank">
+              {%- render 'svg-icons' with 'thb-video-play' -%}
+            </a>
+            <modal-dialog id="VideoLightbox-{{ section.id }}" class="video-lightbox-modal">
+              <div
+                role="dialog"
+                aria-label="{{ heading }}"
+                aria-modal="true"
+                class="video-lightbox-modal__content"
+                tabindex="-1"
+              >
+                <button
+                  id="ModalClose-{{ section.id }}"
+                  type="button"
+                  class="video-lightbox-modal__toggle"
+                  aria-label="{{ 'accessibility.close' | t }}"
+                >
+                  {% render 'svg-icons' with 'close' %}
+                </button>
+                <div class="video-lightbox-modal__content-info">
+                  {%- if video_hosted == blank -%}
+                    {%- if video.type == 'youtube' -%}
+                      <iframe
+                        data-src="https://www.youtube.com/embed/{{ video.id }}?enablejsapi=1"
+                        class="js-youtube lazyload"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                      ></iframe>
+                    {%- else -%}
+                      <iframe
+                        data-src="https://player.vimeo.com/video/{{ video.id }}"
+                        class="js-vimeo lazyload"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                      ></iframe>
+                    {%- endif -%}
+                  {%- else -%}
+                    {{ video_hosted | video_tag: autoplay: false, loop: false, controls: true }}
+                  {%- endif -%}
+                </div>
+              </div>
+            </modal-dialog>
+            <script src="{{ 'modal-dialog.js' | asset_url }}" defer="defer"></script>
+          {%- endif -%}
+        </div>
+      </div>
+    </background-video>
+  </div>
 </div>
 {{- 'background-video.css' | asset_url | stylesheet_tag -}}
 <script src="{{ 'background-video.js' | asset_url }}" defer="defer"></script>
 {% schema %}
-  {
-    "name": "Background video",
-		"class": "section-background-video",
-    "settings": [
-			{
-				"type": "select",
-				"id": "desktop_height",
-				"label": "Desktop height",
-				"options": [
-					{
-						"value": "desktop-height-auto",
-						"label": "Adapt to content"
-					},
-					{
-						"value": "desktop-height-450",
-						"label": "450px"
-					},
-					{
-						"value": "desktop-height-550",
-						"label": "550px"
-					},
-					{
-						"value": "desktop-height-650",
-						"label": "650px"
-					},
-					{
-						"value": "desktop-height-750",
-						"label": "750px"
-					},
-					{
-						"value": "desktop-height-full",
-						"label": "Full screen"
-					}
-				],
-				"default": "desktop-height-650"
-			},
-			{
-				"type": "select",
-				"id": "mobile_height",
-				"label": "Mobile height",
-				"options": [
-					{
-						"value": "mobile-height-auto",
-						"label": "Adapt to content"
-					},
-					{
-						"value": "mobile-height-350",
-						"label": "350px"
-					},
-					{
-						"value": "mobile-height-400",
-						"label": "400px"
-					},
-					{
-						"value": "mobile-height-450",
-						"label": "450px"
-					},
-					{
-						"value": "mobile-height-500",
-						"label": "500px"
-					},
-					{
-						"value": "mobile-height-full",
-						"label": "Full screen"
-					}
-				],
-				"default": "mobile-height-500"
-			},
-			{
-				"type": "checkbox",
-				"id": "full_width",
-				"label": "Make section full width",
-				"default": true
-			},
-			{
-				"type": "text",
-				"id": "subheading",
-				"label": "Subheading",
-				"default": "Add a tagline"
-			},
-			{
-        "type": "textarea",
-        "id": "heading",
-        "label": "Heading",
-        "default": "Background video heading"
-      },
-      {
-        "type": "textarea",
-        "id": "text",
-        "label": "Text",
-        "default": "Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review."
-      },
-			{
-				"type": "checkbox",
-				"id": "lightbox_button",
-				"label": "Display lightbox play button",
-				"default": true
-			},
-      {
-				"type": "video_url",
-        "id": "video",
-        "label": "Video URL",
-				"accept": [
-          "youtube",
-          "vimeo"
-        ],
-				"placeholder": "Use a YouTube or Vimeo URL",
-				"default": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
-				"info": "Video plays in a lightbox."
-      },
-			{
-			  "type": "video",
-			  "id": "video_hosted",
-			  "label": "Shopify-hosted video",
-				"info": "Overrides the Video URL setting."
-			},
-			{
-        "type": "image_picker",
-        "id": "fallback_image",
-        "label": "Fallback image",
-				"info": "1920 x 1080 px .jpg recommended."
-      },
-			{
-				"type": "range",
-				"id": "overlay_opacity",
-				"min": 0,
-				"max": 100,
-				"step": 5,
-				"unit": "%",
-				"label": "Overlay opacity",
-				"default": 25
-			},
-			{
-        "type": "header",
-        "content": "Spacing"
-      },
-			{
-				"type": "checkbox",
-				"id": "disable_top_spacing",
-				"default": false,
-				"label": "Remove top spacing"
-			},
-			{
-				"type": "checkbox",
-				"id": "disable_bottom_spacing",
-				"default": false,
-				"label": "Remove bottom spacing"
-			}
-    ],
-    "presets": [
-      {
-        "name": "Background video"
-      }
-    ],
-		"enabled_on": {
-			"templates": ["*"],
-			"groups": [
-				"header", "footer"
-			]
-		}
+{
+  "name": "Background video",
+  "class": "section-background-video",
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop height",
+      "options": [
+        {
+          "value": "desktop-height-auto",
+          "label": "Adapt to content"
+        },
+        {
+          "value": "desktop-height-450",
+          "label": "450px"
+        },
+        {
+          "value": "desktop-height-550",
+          "label": "550px"
+        },
+        {
+          "value": "desktop-height-650",
+          "label": "650px"
+        },
+        {
+          "value": "desktop-height-750",
+          "label": "750px"
+        },
+        {
+          "value": "desktop-height-full",
+          "label": "Full screen"
+        }
+      ],
+      "default": "desktop-height-650"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile height",
+      "options": [
+        {
+          "value": "mobile-height-auto",
+          "label": "Adapt to content"
+        },
+        {
+          "value": "mobile-height-350",
+          "label": "350px"
+        },
+        {
+          "value": "mobile-height-400",
+          "label": "400px"
+        },
+        {
+          "value": "mobile-height-450",
+          "label": "450px"
+        },
+        {
+          "value": "mobile-height-500",
+          "label": "500px"
+        },
+        {
+          "value": "mobile-height-full",
+          "label": "Full screen"
+        }
+      ],
+      "default": "mobile-height-500"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make section full width",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Add a tagline"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Background video heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review."
+    },
+    {
+      "type": "checkbox",
+      "id": "lightbox_button",
+      "label": "Display lightbox play button",
+      "default": true
+    },
+    {
+      "type": "video_url",
+      "id": "video",
+      "label": "Video URL",
+      "accept": ["youtube", "vimeo"],
+      "placeholder": "Use a YouTube or Vimeo URL",
+      "default": "https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc",
+      "info": "Video plays in a lightbox."
+    },
+    {
+      "type": "video",
+      "id": "video_hosted",
+      "label": "Shopify-hosted video",
+      "info": "Overrides the Video URL setting."
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback image",
+      "info": "1920 x 1080 px .jpg recommended."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_fallback_image",
+      "label": "Usar la foto de fondo en vez del video",
+      "info": "Muestra la Fallback image y oculta el video sin borrarlo (útil para una promoción). Requiere cargar la Fallback image; sin ella se sigue mostrando el video. El botón de play (lightbox) sigue activo si está encendido.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Marco inferior (silueta)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Tres PNG transparentes que se anclan abajo por separado y se achican con la pantalla, sin recortarse: figura izquierda, figura derecha y ola a todo el ancho. Blanco (o el color de la sección siguiente) y \"Remove bottom spacing\" activado para que la ola se funda con ella. Requiere alto fijo, no \"Adapt to content\"."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_frame",
+      "label": "Mostrar marco",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "frame_left",
+      "label": "Figura izquierda"
+    },
+    {
+      "type": "range",
+      "id": "frame_left_split",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "label": "Figura izquierda: corte entre sus dos partes",
+      "info": "Columna vacía de la imagen (en % de su ancho) donde termina la primera figura. La segunda se separa hacia la derecha. 0 = sin separar. Al cambiar la imagen, revisar este valor.",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "frame_left_part2_scale",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "label": "Figura izquierda: tamaño de la segunda parte",
+      "info": "Agranda la segunda parte (el producto) desde su base. Con 150 % el frasco queda del alto de la mamá.",
+      "default": 150
+    },
+    {
+      "type": "image_picker",
+      "id": "frame_right",
+      "label": "Figura derecha"
+    },
+    {
+      "type": "image_picker",
+      "id": "frame_wave",
+      "label": "Ola inferior"
+    },
+    {
+      "type": "range",
+      "id": "frame_scale_desktop",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "label": "Escritorio: tamaño de las figuras",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "frame_scale_mobile",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "%",
+      "label": "Celular: tamaño de las figuras",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "disable_top_spacing",
+      "default": false,
+      "label": "Remove top spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "disable_bottom_spacing",
+      "default": false,
+      "label": "Remove bottom spacing"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Background video"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["*"],
+    "groups": ["header", "footer"]
   }
-
+}
 {% endschema %}
