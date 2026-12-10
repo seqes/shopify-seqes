@@ -187,15 +187,20 @@ class Prueba:
         self.foto(self.pag, "crema_pantalla")
 
     def crema_resolucion(self):
-        """"Ver resolucion" (registro ISP) abre la imagen en una ventana sobre la ficha: sin navegar ni descargar,
-        la imagen carga, un toque la agranda y la X cierra (Rai, 2026-12-10)."""
-        a = self.pag.locator("a[data-sq-it-modal]").first
-        self.chequear("crema_resolucion_enlace", a.count() == 1)
-        if not a.count():
-            return
+        """Registro ISP: "Ver resolucion" y "Verificar en el ISP" abren su imagen en una ventana sobre la ficha, sin
+        navegar ni descargar (el cliente no se va de la pagina); la imagen carga, un toque la agranda y la X cierra
+        (Rai, 2026-12-10)."""
+        enlaces = self.pag.locator("a[data-sq-it-modal]")
+        n = enlaces.count()
+        self.chequear("crema_resolucion_enlaces", n == 2, n)
+        for i in range(n):
+            self.crema_ventana(enlaces.nth(i), f"crema_resolucion_{i + 1}")
+
+    def crema_ventana(self, a, clave):
         url_antes = self.pag.url
+        esperada = a.get_attribute("data-sq-it-modal") or ""
         dlg = self.pag.locator("dialog.sq-it-modal").first
-        paso = "crema_resolucion_abre"
+        paso = f"{clave}_abre"
         # Un fallo de la ventana (click tapado por la barra fija, caja nula) se anota en su paso y no tumba la
         # prueba de la crema; al salir la ventana queda cerrada para las capturas que siguen.
         try:
@@ -208,13 +213,14 @@ class Prueba:
                 carga = True
             except Exception:
                 carga = False
-            ok = carga and self.pag.url == url_antes
-            self.chequear(paso, ok, None if ok else {"carga": carga, "url": self.pag.url})
+            src = self.pag.locator(".sq-it-modal__img").first.get_attribute("src") if carga else None
+            ok = carga and self.pag.url == url_antes and src == esperada
+            self.chequear(paso, ok, None if ok else {"carga": carga, "url": self.pag.url, "src": src})
             if not carga:
                 return
             self.pag.wait_for_timeout(400)
-            self.foto(self.pag, "crema_resolucion")
-            paso = "crema_resolucion_zoom"
+            self.foto(self.pag, clave)
+            paso = f"{clave}_zoom"
             img = self.pag.locator(".sq-it-modal__img").first
             caja = img.bounding_box()
             img.click(timeout=10000)
@@ -222,7 +228,7 @@ class Prueba:
             caja_zoom = img.bounding_box()
             ok = bool(caja and caja_zoom) and caja_zoom["width"] > caja["width"] * 1.5
             self.chequear(paso, ok, [caja and round(caja["width"]), caja_zoom and round(caja_zoom["width"])])
-            paso = "crema_resolucion_cierra"
+            paso = f"{clave}_cierra"
             self.pag.locator(".sq-it-modal__cerrar").click(timeout=10000)
             self.pag.wait_for_timeout(300)
             self.chequear(paso, not dlg.is_visible() and self.pag.url == url_antes)
