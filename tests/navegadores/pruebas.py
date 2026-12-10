@@ -181,9 +181,56 @@ class Prueba:
             self.pag.wait_for_timeout(3000)
             self.foto(sellos, "crema_sellos")
             self.chequear("crema_sellos", sellos.locator(".sq-sello").count() >= 4)
+        self.crema_resolucion()
         info = self.pag.locator(".product__info, .product-information, .product-single__meta").first
         self.pag.evaluate("() => window.scrollTo(0, 0)")
         self.foto(self.pag, "crema_pantalla")
+
+    def crema_resolucion(self):
+        """"Ver resolucion" (registro ISP) abre la imagen en una ventana sobre la ficha: sin navegar ni descargar,
+        la imagen carga, un toque la agranda y la X cierra (Rai, 2026-12-10)."""
+        a = self.pag.locator("a[data-sq-it-modal]").first
+        self.chequear("crema_resolucion_enlace", a.count() == 1)
+        if not a.count():
+            return
+        url_antes = self.pag.url
+        dlg = self.pag.locator("dialog.sq-it-modal").first
+        paso = "crema_resolucion_abre"
+        # Un fallo de la ventana (click tapado por la barra fija, caja nula) se anota en su paso y no tumba la
+        # prueba de la crema; al salir la ventana queda cerrada para las capturas que siguen.
+        try:
+            a.scroll_into_view_if_needed(timeout=10000)
+            a.click(timeout=10000)
+            try:
+                dlg.wait_for(state="visible", timeout=5000)
+                self.pag.wait_for_function("() => { const i = document.querySelector('.sq-it-modal__img');"
+                                           " return i && i.complete && i.naturalWidth > 0; }", timeout=15000)
+                carga = True
+            except Exception:
+                carga = False
+            ok = carga and self.pag.url == url_antes
+            self.chequear(paso, ok, None if ok else {"carga": carga, "url": self.pag.url})
+            if not carga:
+                return
+            self.pag.wait_for_timeout(400)
+            self.foto(self.pag, "crema_resolucion")
+            paso = "crema_resolucion_zoom"
+            img = self.pag.locator(".sq-it-modal__img").first
+            caja = img.bounding_box()
+            img.click(timeout=10000)
+            self.pag.wait_for_timeout(300)
+            caja_zoom = img.bounding_box()
+            ok = bool(caja and caja_zoom) and caja_zoom["width"] > caja["width"] * 1.5
+            self.chequear(paso, ok, [caja and round(caja["width"]), caja_zoom and round(caja_zoom["width"])])
+            paso = "crema_resolucion_cierra"
+            self.pag.locator(".sq-it-modal__cerrar").click(timeout=10000)
+            self.pag.wait_for_timeout(300)
+            self.chequear(paso, not dlg.is_visible() and self.pag.url == url_antes)
+        except Exception as e:
+            self.chequear(paso, False, str(e).splitlines()[0])
+        finally:
+            if dlg.count() and dlg.is_visible():
+                self.pag.keyboard.press("Escape")
 
     def shampoo(self):
         self.ir(SHAMPOO)

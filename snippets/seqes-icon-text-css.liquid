@@ -1,4 +1,59 @@
 <style>
+  /* Ventana de imagen del enlace (seqes-icon-text con link_image / link_asset) */
+  .sq-it-modal {
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    width: min(92vw, 820px);
+    max-width: none;
+    max-height: 92vh;
+    max-height: 92dvh;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  }
+  .sq-it-modal::backdrop {
+    background: rgba(0, 31, 32, 0.7);
+  }
+  .sq-it-modal__marco {
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .sq-it-modal__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+  }
+  .sq-it-modal--zoom .sq-it-modal__img {
+    width: 200%;
+    max-width: none;
+    cursor: zoom-out;
+  }
+  .sq-it-modal__cerrar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #00393b;
+    color: #fff;
+    font-size: 26px;
+    line-height: 40px;
+    text-align: center;
+    padding: 0;
+    cursor: pointer;
+  }
+  html.sq-it-modal-abierto {
+    overflow: hidden;
+  }
+
   .seqes-it {
     display: flex;
     align-items: center;
