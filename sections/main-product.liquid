@@ -2149,8 +2149,19 @@
           "default": "{unidad} dcto. en la 2ª",
           "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
         },
-        { "type": "text", "id": "n2_texto", "label": "Texto principal (2 unidades)", "default": "2 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
-        { "type": "inline_richtext", "id": "n2_beneficio", "label": "Texto explicativo (2 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        {
+          "type": "text",
+          "id": "n2_texto",
+          "label": "Texto principal (2 unidades)",
+          "default": "2 unidades",
+          "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "n2_beneficio",
+          "label": "Texto explicativo (2 unidades)",
+          "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+        },
         { "type": "image_picker", "id": "n2_imagen", "label": "Foto" },
         { "type": "header", "content": "3 unidades" },
         {
@@ -2177,11 +2188,25 @@
           "default": "{unidad} dcto. en la 3ª",
           "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
         },
-        { "type": "text", "id": "n3_texto", "label": "Texto principal (3 unidades)", "default": "3 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
-        { "type": "inline_richtext", "id": "n3_beneficio", "label": "Texto explicativo (3 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+        {
+          "type": "text",
+          "id": "n3_texto",
+          "label": "Texto principal (3 unidades)",
+          "default": "3 unidades",
+          "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "n3_beneficio",
+          "label": "Texto explicativo (3 unidades)",
+          "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+        },
         { "type": "image_picker", "id": "n3_imagen", "label": "Foto" },
         { "type": "header", "content": "4 a 6 unidades (solo carrito)" },
-        { "type": "paragraph", "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6." },
+        {
+          "type": "paragraph",
+          "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6."
+        },
         { "type": "text", "id": "n4_descuento", "label": "Código para 4 unidades" },
         { "type": "text", "id": "n5_descuento", "label": "Código para 5 unidades" },
         { "type": "text", "id": "n6_descuento", "label": "Código para 6 unidades" },
@@ -2226,8 +2251,26 @@
       "name": "Seqes medios de pago",
       "limit": 2,
       "settings": [
-        {"type": "range", "id": "espacio_arriba", "label": "Espacio arriba", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 12},
-        {"type": "range", "id": "espacio_abajo", "label": "Espacio abajo", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 12},
+        {
+          "type": "range",
+          "id": "espacio_arriba",
+          "label": "Espacio arriba",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "espacio_abajo",
+          "label": "Espacio abajo",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "unit": "px",
+          "default": 12
+        },
         {
           "type": "paragraph",
           "content": "Hasta 8 logos, en el orden de los espacios. Si no caben en una línea se achican y luego pasan a una segunda."
@@ -2252,7 +2295,17 @@
           ],
           "default": "flex-start"
         },
-        {"type": "range", "id": "tamano", "label": "Tamaño de todos los logos (alto)", "min": 12, "max": 40, "step": 1, "unit": "px", "default": 24, "info": "En pantallas angostas se achican solos hasta 2/3 de este alto antes de pasar a una segunda línea."},
+        {
+          "type": "range",
+          "id": "tamano",
+          "label": "Tamaño de todos los logos (alto)",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 24,
+          "info": "En pantallas angostas se achican solos hasta 2/3 de este alto antes de pasar a una segunda línea."
+        },
         {
           "type": "header",
           "content": "Logo 1"
@@ -2310,7 +2363,16 @@
           "id": "imagen_1",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_1", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_1",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 2"
@@ -2368,7 +2430,16 @@
           "id": "imagen_2",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_2", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_2",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 3"
@@ -2426,7 +2497,16 @@
           "id": "imagen_3",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_3", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_3",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 4"
@@ -2484,7 +2564,16 @@
           "id": "imagen_4",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_4", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_4",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 5"
@@ -2542,7 +2631,16 @@
           "id": "imagen_5",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_5", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_5",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 6"
@@ -2600,7 +2698,16 @@
           "id": "imagen_6",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_6", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_6",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 7"
@@ -2658,7 +2765,16 @@
           "id": "imagen_7",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_7", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100},
+        {
+          "type": "range",
+          "id": "escala_7",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
         {
           "type": "header",
           "content": "Logo 8"
@@ -2716,7 +2832,16 @@
           "id": "imagen_8",
           "label": "Imagen (solo con 'Imagen propia')"
         },
-        {"type": "range", "id": "escala_8", "label": "Tamaño de este logo", "min": 50, "max": 200, "step": 5, "unit": "%", "default": 100}
+        {
+          "type": "range",
+          "id": "escala_8",
+          "label": "Tamaño de este logo",
+          "min": 50,
+          "max": 200,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        }
       ]
     },
     {
@@ -2774,7 +2899,12 @@
         },
         { "type": "text", "id": "titulo", "label": "Título", "default": "Complétalo con" },
         { "type": "inline_richtext", "id": "texto", "label": "Texto" },
-        { "type": "image_picker", "id": "imagen", "label": "Foto", "info": "Si queda vacía, se usa la del complemento." },
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Foto",
+          "info": "Si queda vacía, se usa la del complemento."
+        },
         { "type": "text", "id": "cinta_texto", "label": "Cinta" },
         { "type": "checkbox", "id": "marcado", "label": "Casilla marcada al cargar", "default": false },
         {
@@ -2794,6 +2924,18 @@
           "type": "text",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace (opcional)",
+          "info": "Pega la URL de un archivo (Contenido > Archivos) o de una pagina. Se abre en una pestaña nueva."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Texto del enlace (opcional)",
+          "info": "Va despues del texto, subrayado. Si lo dejas vacio, todo el texto es el enlace."
         },
         {
           "type": "color",

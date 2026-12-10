@@ -1,5 +1,7 @@
 {%- liquid
   assign it_text = text | default: ''
+  assign it_link = link | default: ''
+  assign it_link_text = link_text | default: ''
   assign it_color = text_color | default: ''
   assign it_size = font_size | default: 15
   assign it_weight = font_weight | default: '500'
@@ -17,10 +19,12 @@
 {%- endif -%}
 
 {%- if it_animate -%}
-{%- assign _r = it_icon_color | color_extract: 'red' -%}
-{%- assign _g = it_icon_color | color_extract: 'green' -%}
-{%- assign _b = it_icon_color | color_extract: 'blue' -%}
-<style>@keyframes seqesItGlow-{{ it_uid }}{0%,100%{box-shadow:0 0 0 0 rgba({{ _r }},{{ _g }},{{ _b }},0);opacity:1}50%{box-shadow:0 0 8px 2px rgba({{ _r }},{{ _g }},{{ _b }},.35);opacity:.75}}</style>
+  {%- assign _r = it_icon_color | color_extract: 'red' -%}
+  {%- assign _g = it_icon_color | color_extract: 'green' -%}
+  {%- assign _b = it_icon_color | color_extract: 'blue' -%}
+  <style>
+    @keyframes seqesItGlow-{{ it_uid }}{0%,100%{box-shadow:0 0 0 0 rgba({{ _r }},{{ _g }},{{ _b }},0);opacity:1}50%{box-shadow:0 0 8px 2px rgba({{ _r }},{{ _g }},{{ _b }},.35);opacity:.75}}
+  </style>
 {%- endif -%}
 
 <div
@@ -28,7 +32,14 @@
   style="--it-size:{{ it_size }}px;--it-weight:{{ it_weight }};--it-style:{{ it_style }};{% if it_color != blank %}--it-color:{{ it_color }};{% endif %}--it-icon-color:{{ it_icon_color }};"
 >
   {%- if it_icon_type == 'bullet' -%}
-    <span class="seqes-it-icon"><span class="seqes-it-bullet{% if it_animate %} seqes-it-bullet--animated{% endif %}"{% if it_animate %} style="animation-name:seqesItGlow-{{ it_uid }};"{% endif %}></span></span>
+    <span class="seqes-it-icon"
+      ><span
+        class="seqes-it-bullet{% if it_animate %} seqes-it-bullet--animated{% endif %}"
+        {% if it_animate %}
+          style="animation-name:seqesItGlow-{{ it_uid }};"
+        {% endif %}
+      ></span
+    ></span>
   {%- elsif it_icon_type == 'emoji' and it_emoji != blank -%}
     <span class="seqes-it-icon seqes-it-emoji">{{ it_emoji }}</span>
   {%- elsif it_icon_type == 'theme_icon' and it_icon != 'none' -%}
@@ -40,5 +51,16 @@
       {%- endif -%}
     </span>
   {%- endif -%}
-  <span>{{ it_text }}</span>
+  {%- if it_link != blank and it_link_text == blank -%}
+    <span
+      ><a class="seqes-it-link" href="{{ it_link }}" target="_blank" rel="noopener">{{ it_text }}</a></span
+    >
+  {%- elsif it_link != blank -%}
+    <span>
+      {{- it_text }}
+      <a class="seqes-it-link" href="{{ it_link }}" target="_blank" rel="noopener">{{ it_link_text }}</a></span
+    >
+  {%- else -%}
+    <span>{{ it_text }}</span>
+  {%- endif -%}
 </div>
