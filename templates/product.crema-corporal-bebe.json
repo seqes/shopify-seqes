@@ -89,6 +89,40 @@
             "enable_animation": true
           }
         },
+        "seqes_it_registro_isp": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Registro Sanitario ISP N.° 3816C-1/26 ·",
+            "link": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/Registro-ISP-3816C-1-26-Seqes-Crema-Corporal.pdf?v=1796866247",
+            "link_text": "Ver resolución",
+            "text_color": "",
+            "font_size": 13,
+            "font_weight": "400",
+            "font_style": "normal",
+            "icon_type": "none",
+            "emoji": "",
+            "icon": "none",
+            "icon_color": "#00393b",
+            "enable_animation": false
+          }
+        },
+        "seqes_it_registro_isp_verificar": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Verificar en el Instituto de Salud Pública de Chile",
+            "link": "https://registrosanitario.ispch.gob.cl/Ficha.aspx?RegistroISP=3816C-1%2f26",
+            "link_text": "",
+            "text_color": "",
+            "font_size": 13,
+            "font_weight": "400",
+            "font_style": "normal",
+            "icon_type": "none",
+            "emoji": "",
+            "icon": "none",
+            "icon_color": "#00393b",
+            "enable_animation": false
+          }
+        },
         "text_ntWDmi": {
           "type": "text",
           "settings": {
@@ -443,6 +477,8 @@
         "text_nkpTCr",
         "seqes_it_skin_badge",
         "seqes_it_claim_5",
+        "seqes_it_registro_isp",
+        "seqes_it_registro_isp_verificar",
         "text_ntWDmi",
         "seqes_it_claim_1",
         "seqes_it_claim_2",
@@ -518,12 +554,7 @@
           }
         }
       },
-      "block_order": [
-        "logo_RLLtmX",
-        "logo_Pw4iVy",
-        "logo_CwQrwD",
-        "logo_PGm3XA"
-      ],
+      "block_order": ["logo_RLLtmX", "logo_Pw4iVy", "logo_CwQrwD", "logo_PGm3XA"],
       "settings": {
         "heading": "Libre de lo que sobra, llena de lo que importa",
         "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
@@ -609,11 +640,7 @@
           }
         }
       },
-      "block_order": [
-        "user_iktzdg",
-        "user_aDnHLC",
-        "user_dTXRUG"
-      ],
+      "block_order": ["user_iktzdg", "user_aDnHLC", "user_dTXRUG"],
       "name": "Instagram stories",
       "settings": {
         "visibility": "always-display",
@@ -675,12 +702,7 @@
           }
         }
       },
-      "block_order": [
-        "subheading_gULkCL",
-        "heading_jMdrqh",
-        "text_RnzK9d",
-        "button_hJaUiD"
-      ],
+      "block_order": ["subheading_gULkCL", "heading_jMdrqh", "text_RnzK9d", "button_hJaUiD"],
       "settings": {
         "image": "shopify://shop_images/Baby_Lotion_Webp.webp",
         "image_ratio": "square",
@@ -748,10 +770,7 @@
           }
         }
       },
-      "block_order": [
-        "image_VVqgxA",
-        "image_cRFMkT"
-      ],
+      "block_order": ["image_VVqgxA", "image_cRFMkT"],
       "settings": {
         "heading": "¿Has visto esto en la piel de tu bebé?",
         "heading_left": false,
@@ -799,11 +818,7 @@
           }
         }
       },
-      "block_order": [
-        "icon_MQMEz6",
-        "icon_JTNVmQ",
-        "icon_nrMNYB"
-      ],
+      "block_order": ["icon_MQMEz6", "icon_JTNVmQ", "icon_nrMNYB"],
       "name": "Text with icons",
       "settings": {
         "text_alignment": "left",
@@ -847,11 +862,7 @@
           }
         }
       },
-      "block_order": [
-        "quote_ENNa6W",
-        "quote_NPKM3M",
-        "quote_D3waLP"
-      ],
+      "block_order": ["quote_ENNa6W", "quote_NPKM3M", "quote_D3waLP"],
       "name": "Testimonials",
       "settings": {
         "full_width": true,
@@ -967,12 +978,7 @@
           }
         }
       },
-      "block_order": [
-        "logo_eVJG3L",
-        "logo_MHyfdt",
-        "logo_Bxei7j",
-        "logo_CLnNBN"
-      ],
+      "block_order": ["logo_eVJG3L", "logo_MHyfdt", "logo_Bxei7j", "logo_CLnNBN"],
       "settings": {
         "heading": "¿Confiarías cualquier crema para la piel de tu guagua?",
         "description": "<p>Compromisos que puedes verificar</p>",
