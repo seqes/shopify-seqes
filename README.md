@@ -173,6 +173,10 @@ los archivos cambiados respecto de `origin/main` (`tests/navegadores/seleccion.p
 plantillas; deja el detalle en `seleccion.json`). Si se toca `layout/`, `config/` o `locales/`, corre todo.
 `--todo` fuerza la suite completa, `--solo crema,...` elige a mano y `--cambios <rama>` cambia la comparación.
 
+Safari en este servidor (2026-12-10): Smart App Control de Windows bloquea el WebKit de Playwright. La suite lo
+detecta y corre los perfiles de Safari en Docker (imagen oficial de Playwright, `tests/navegadores/webkit_docker.py`);
+basta con tener Docker Desktop abierto. La primera vez descarga unos 2 GB.
+
 ## Releasing
 
 1. Make sure you're on `main`, with a clean working tree.

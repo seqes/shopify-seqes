@@ -41,6 +41,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seleccion  # noqa: E402
+import webkit_docker  # noqa: E402
 
 TIENDA = "https://seqes.cl"
 CREMA = "/products/crema-corporal"
@@ -423,17 +424,51 @@ def main():
             return
     print(f"Pruebas: {','.join(solo)}", flush=True)
     resumen = {}
+    ws_webkit = None  # WebKit en Docker, si Windows no lo deja abrir (webkit_docker.py)
+    docker_fallo = False
     with sync_playwright() as p:
         for nombre, motor, lanzar, ctx_opts in perfiles(p):
             if a.perfiles and nombre not in a.perfiles.split(","):
                 continue
             try:
-                nav = motor.launch(**lanzar)
+                if ws_webkit and motor is p.webkit:
+                    nav = motor.connect(ws_webkit)
+                else:
+                    nav = motor.launch(**lanzar)
+                    if motor is p.webkit:
+                        # En Windows WebKit a veces abre y se cae al crear la primera pagina (libwebp.dll
+                        # bloqueada por Smart App Control): se prueba una pagina antes de darlo por bueno.
+                        try:
+                            nav.new_page().close()
+                        except Exception:
+                            try:
+                                nav.close()
+                            except Exception:
+                                pass
+                            raise
+            except Exception as e:
+                nav = None
+                if motor is p.webkit and not ws_webkit and not docker_fallo:
+                    try:
+                        print(f"{nombre}: WebKit no abre en Windows; se usa Docker ({webkit_docker.imagen()})", flush=True)
+                        ws_webkit = webkit_docker.levantar()
+                        nav = motor.connect(ws_webkit)
+                    except Exception as e2:
+                        docker_fallo = True
+                        e = e2
+                if nav is None:
+                    resumen[nombre] = {"fallas": [f"no se pudo abrir: {str(e).splitlines()[0]}"]}
+                    continue
+            try:
+                ctx = nav.new_context(**ctx_opts)
+                pag = ctx.new_page()
             except Exception as e:
                 resumen[nombre] = {"fallas": [f"no se pudo abrir: {str(e).splitlines()[0]}"]}
+                try:
+                    nav.close()
+                except Exception:
+                    pass
                 continue
-            ctx = nav.new_context(**ctx_opts)
-            pag = ctx.new_page()
             errores = []
             pag.on("pageerror", lambda e: errores.append(str(e)[:200]))
             pr = Prueba(nombre, pag, sal, a.tema)
@@ -451,12 +486,17 @@ def main():
             if propios:
                 pr.fallas.append(f"errores_js_sq: {propios}")
             resumen[nombre] = {"fallas": pr.fallas, **pr.res}
-            ctx.close()
-            nav.close()
+            for cosa in (ctx, nav):  # si el contenedor de WebKit murio, cerrar falla: no debe tumbar la suite
+                try:
+                    cosa.close()
+                except Exception:
+                    pass
             print(f"{nombre}: {'OK' if not pr.fallas else 'FALLA ' + ' | '.join(pr.fallas)}", flush=True)
             # Se escribe despues de cada perfil: si la corrida se corta, queda lo que alcanzo.
             (sal / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
             time.sleep(PAUSA_PERFIL_S)
+    if ws_webkit:
+        webkit_docker.bajar()
     print("\nResumen:", sum(1 for r in resumen.values() if not r["fallas"]), "de", len(resumen), "perfiles sin fallas")
 
 
