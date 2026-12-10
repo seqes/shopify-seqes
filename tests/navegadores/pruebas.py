@@ -20,18 +20,27 @@ Cada perfil guarda capturas en la carpeta de salida y un resumen.json; la salida
 
 Requisitos: Python con playwright (pip install playwright) y los navegadores:
   python -m playwright install webkit firefox   (Chrome y Edge se usan los instalados en Windows)
+Solo la pagina modificada (Rai, 2026-12-10): por defecto corren solo las pruebas de las paginas que tocan los
+archivos cambiados respecto de origin/main (seleccion.py sigue cada archivo hasta sus plantillas). Si el cambio
+toca layout/, config/ o locales/ corre todo. Las plantillas sin prueba propia se listan para mirarlas a mano.
+--todo corre todas; --solo elige a mano; --cambios <ref> compara con otra rama.
+
 Uso:
-  python tests/navegadores/pruebas.py <carpeta_salida> [--tema 166978781441] [--solo home,crema,...]
-         [--perfiles chrome-pc,safari-iphone,...]
+  python tests/navegadores/pruebas.py <carpeta_salida> [--tema 166978781441] [--cambios origin/main]
+         [--solo home,crema,... | --todo] [--perfiles chrome-pc,safari-iphone,...]
 """
 import argparse
 import json
 import re
+import sys
 import time
 import traceback
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seleccion  # noqa: E402
 
 TIENDA = "https://seqes.cl"
 CREMA = "/products/crema-corporal"
@@ -391,12 +400,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("salida")
     ap.add_argument("--tema", default="166978781441")
-    ap.add_argument("--solo", default=",".join(PRUEBAS))
+    ap.add_argument("--solo", default="", help="pruebas elegidas a mano (sin esto se eligen por los cambios)")
+    ap.add_argument("--todo", action="store_true", help="todas las pruebas, sin mirar los cambios")
+    ap.add_argument("--cambios", default="origin/main", help="rama contra la que se miran los archivos cambiados")
     ap.add_argument("--perfiles", default="")
     a = ap.parse_args()
     sal = Path(a.salida).resolve()
     sal.mkdir(parents=True, exist_ok=True)
-    solo = a.solo.split(",")
+    if a.todo:
+        solo = list(PRUEBAS)
+    elif a.solo:
+        solo = a.solo.split(",")
+    else:
+        raiz = Path(__file__).resolve().parents[2]
+        solo, detalle = seleccion.elegir(raiz, a.cambios, PRUEBAS)
+        (sal / "seleccion.json").write_text(json.dumps(detalle, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Cambios respecto de {a.cambios}: plantillas {detalle['plantillas'] or 'ninguna'}", flush=True)
+        if detalle["sin_prueba_mirar_a_mano"]:
+            print(f"  Sin prueba propia (mirar a mano): {detalle['sin_prueba_mirar_a_mano']}", flush=True)
+        if not solo:
+            print("Nada que probar en navegadores: los cambios no tocan paginas con prueba.")
+            return
+    print(f"Pruebas: {','.join(solo)}", flush=True)
     resumen = {}
     with sync_playwright() as p:
         for nombre, motor, lanzar, ctx_opts in perfiles(p):
