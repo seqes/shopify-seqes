@@ -45,3 +45,6 @@ coverage/
 
 # Husky (keep hook scripts, ignore internal state)
 .husky/_
+
+# Python
+__pycache__/

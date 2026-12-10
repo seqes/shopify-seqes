@@ -12,6 +12,15 @@
   assign it_icon_color = icon_color | default: '#00393b'
   assign it_animate = enable_animation | default: false
   assign it_uid = uid | default: ''
+  assign it_modal_src = ''
+  if link_image != blank
+    assign it_modal_src = link_image | image_url: width: 1800
+  elsif link_asset != blank
+    assign it_modal_src = link_asset | asset_url
+  endif
+  if it_modal_src != blank
+    assign it_link = it_modal_src
+  endif
 -%}
 
 {%- if it_text == blank -%}
@@ -51,16 +60,69 @@
       {%- endif -%}
     </span>
   {%- endif -%}
+  {%- capture it_link_attrs -%}
+    {%- if it_modal_src != blank -%}
+      data-sq-it-modal="{{ it_modal_src }}" aria-haspopup="dialog"
+    {%- else -%}
+      target="_blank" rel="noopener"
+    {%- endif -%}
+  {%- endcapture -%}
   {%- if it_link != blank and it_link_text == blank -%}
     <span
-      ><a class="seqes-it-link" href="{{ it_link }}" target="_blank" rel="noopener">{{ it_text }}</a></span
+      ><a class="seqes-it-link" href="{{ it_link }}" {{ it_link_attrs }}>{{ it_text }}</a></span
     >
   {%- elsif it_link != blank -%}
     <span>
       {{- it_text }}
-      <a class="seqes-it-link" href="{{ it_link }}" target="_blank" rel="noopener">{{ it_link_text }}</a></span
+      <a class="seqes-it-link" href="{{ it_link }}" {{ it_link_attrs }}>{{ it_link_text }}</a></span
     >
   {%- else -%}
     <span>{{ it_text }}</span>
   {%- endif -%}
 </div>
+
+{%- if it_modal_src != blank -%}
+  {%- comment -%}
+    Ventana con la imagen del enlace (p. ej. la resolucion del ISP): <dialog> nativo, se abre sin salir de la
+    ficha y sin descargar. Un toque en la imagen la agranda al doble (y se desplaza); X, Esc o el fondo la cierran.
+    Un solo listener delegado en document (sirve aunque la ficha se vuelva a dibujar). Sin JS, el enlace abre la
+    imagen en la misma pestaña (nunca un PDF).
+  {%- endcomment -%}
+  <script>
+    (function () {
+      if (window.__sqItModal) return;
+      window.__sqItModal = true;
+      var dlg;
+      function crear() {
+        dlg = document.createElement('dialog');
+        dlg.className = 'sq-it-modal';
+        dlg.setAttribute('aria-label', 'Documento');
+        dlg.innerHTML =
+          '<button type="button" class="sq-it-modal__cerrar" aria-label="Cerrar">&times;</button>' +
+          '<div class="sq-it-modal__marco"><img class="sq-it-modal__img" alt="" decoding="async"></div>';
+        dlg.addEventListener('click', function (e) {
+          if (e.target === dlg || e.target.closest('.sq-it-modal__cerrar')) dlg.close();
+          else if (e.target.classList.contains('sq-it-modal__img')) dlg.classList.toggle('sq-it-modal--zoom');
+        });
+        dlg.addEventListener('close', function () {
+          dlg.classList.remove('sq-it-modal--zoom');
+          document.documentElement.classList.remove('sq-it-modal-abierto');
+        });
+        document.body.appendChild(dlg);
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[data-sq-it-modal]');
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (typeof HTMLDialogElement === 'undefined') return;
+        e.preventDefault();
+        if (!dlg) crear();
+        var img = dlg.querySelector('img');
+        img.src = a.getAttribute('data-sq-it-modal');
+        img.alt = (a.closest('.seqes-it') || a).textContent.replace(/\s+/g, ' ').trim();
+        dlg.querySelector('.sq-it-modal__marco').scrollTop = 0;
+        document.documentElement.classList.add('sq-it-modal-abierto');
+        dlg.showModal();
+      });
+    })();
+  </script>
+{%- endif -%}

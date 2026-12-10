@@ -20,18 +20,27 @@ Cada perfil guarda capturas en la carpeta de salida y un resumen.json; la salida
 
 Requisitos: Python con playwright (pip install playwright) y los navegadores:
   python -m playwright install webkit firefox   (Chrome y Edge se usan los instalados en Windows)
+Solo la pagina modificada (Rai, 2026-12-10): por defecto corren solo las pruebas de las paginas que tocan los
+archivos cambiados respecto de origin/main (seleccion.py sigue cada archivo hasta sus plantillas). Si el cambio
+toca layout/, config/ o locales/ corre todo. Las plantillas sin prueba propia se listan para mirarlas a mano.
+--todo corre todas; --solo elige a mano; --cambios <ref> compara con otra rama.
+
 Uso:
-  python tests/navegadores/pruebas.py <carpeta_salida> [--tema 166978781441] [--solo home,crema,...]
-         [--perfiles chrome-pc,safari-iphone,...]
+  python tests/navegadores/pruebas.py <carpeta_salida> [--tema 166978781441] [--cambios origin/main]
+         [--solo home,crema,... | --todo] [--perfiles chrome-pc,safari-iphone,...]
 """
 import argparse
 import json
 import re
+import sys
 import time
 import traceback
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seleccion  # noqa: E402
 
 TIENDA = "https://seqes.cl"
 CREMA = "/products/crema-corporal"
@@ -181,9 +190,62 @@ class Prueba:
             self.pag.wait_for_timeout(3000)
             self.foto(sellos, "crema_sellos")
             self.chequear("crema_sellos", sellos.locator(".sq-sello").count() >= 4)
+        self.crema_resolucion()
         info = self.pag.locator(".product__info, .product-information, .product-single__meta").first
         self.pag.evaluate("() => window.scrollTo(0, 0)")
         self.foto(self.pag, "crema_pantalla")
+
+    def crema_resolucion(self):
+        """Registro ISP: "Ver resolucion" y "Verificar en el ISP" abren su imagen en una ventana sobre la ficha, sin
+        navegar ni descargar (el cliente no se va de la pagina); la imagen carga, un toque la agranda y la X cierra
+        (Rai, 2026-12-10)."""
+        enlaces = self.pag.locator("a[data-sq-it-modal]")
+        n = enlaces.count()
+        self.chequear("crema_resolucion_enlaces", n == 2, n)
+        for i in range(n):
+            self.crema_ventana(enlaces.nth(i), f"crema_resolucion_{i + 1}")
+
+    def crema_ventana(self, a, clave):
+        url_antes = self.pag.url
+        esperada = a.get_attribute("data-sq-it-modal") or ""
+        dlg = self.pag.locator("dialog.sq-it-modal").first
+        paso = f"{clave}_abre"
+        # Un fallo de la ventana (click tapado por la barra fija, caja nula) se anota en su paso y no tumba la
+        # prueba de la crema; al salir la ventana queda cerrada para las capturas que siguen.
+        try:
+            a.scroll_into_view_if_needed(timeout=10000)
+            a.click(timeout=10000)
+            try:
+                dlg.wait_for(state="visible", timeout=5000)
+                self.pag.wait_for_function("() => { const i = document.querySelector('.sq-it-modal__img');"
+                                           " return i && i.complete && i.naturalWidth > 0; }", timeout=15000)
+                carga = True
+            except Exception:
+                carga = False
+            src = self.pag.locator(".sq-it-modal__img").first.get_attribute("src") if carga else None
+            ok = carga and self.pag.url == url_antes and src == esperada
+            self.chequear(paso, ok, None if ok else {"carga": carga, "url": self.pag.url, "src": src})
+            if not carga:
+                return
+            self.pag.wait_for_timeout(400)
+            self.foto(self.pag, clave)
+            paso = f"{clave}_zoom"
+            img = self.pag.locator(".sq-it-modal__img").first
+            caja = img.bounding_box()
+            img.click(timeout=10000)
+            self.pag.wait_for_timeout(300)
+            caja_zoom = img.bounding_box()
+            ok = bool(caja and caja_zoom) and caja_zoom["width"] > caja["width"] * 1.5
+            self.chequear(paso, ok, [caja and round(caja["width"]), caja_zoom and round(caja_zoom["width"])])
+            paso = f"{clave}_cierra"
+            self.pag.locator(".sq-it-modal__cerrar").click(timeout=10000)
+            self.pag.wait_for_timeout(300)
+            self.chequear(paso, not dlg.is_visible() and self.pag.url == url_antes)
+        except Exception as e:
+            self.chequear(paso, False, str(e).splitlines()[0])
+        finally:
+            if dlg.count() and dlg.is_visible():
+                self.pag.keyboard.press("Escape")
 
     def shampoo(self):
         self.ir(SHAMPOO)
@@ -338,12 +400,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("salida")
     ap.add_argument("--tema", default="166978781441")
-    ap.add_argument("--solo", default=",".join(PRUEBAS))
+    ap.add_argument("--solo", default="", help="pruebas elegidas a mano (sin esto se eligen por los cambios)")
+    ap.add_argument("--todo", action="store_true", help="todas las pruebas, sin mirar los cambios")
+    ap.add_argument("--cambios", default="origin/main", help="rama contra la que se miran los archivos cambiados")
     ap.add_argument("--perfiles", default="")
     a = ap.parse_args()
     sal = Path(a.salida).resolve()
     sal.mkdir(parents=True, exist_ok=True)
-    solo = a.solo.split(",")
+    if a.todo:
+        solo = list(PRUEBAS)
+    elif a.solo:
+        solo = a.solo.split(",")
+    else:
+        raiz = Path(__file__).resolve().parents[2]
+        solo, detalle = seleccion.elegir(raiz, a.cambios, PRUEBAS)
+        (sal / "seleccion.json").write_text(json.dumps(detalle, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Cambios respecto de {a.cambios}: plantillas {detalle['plantillas'] or 'ninguna'}", flush=True)
+        if detalle["sin_prueba_mirar_a_mano"]:
+            print(f"  Sin prueba propia (mirar a mano): {detalle['sin_prueba_mirar_a_mano']}", flush=True)
+        if not solo:
+            print("Nada que probar en navegadores: los cambios no tocan paginas con prueba.")
+            return
+    print(f"Pruebas: {','.join(solo)}", flush=True)
     resumen = {}
     with sync_playwright() as p:
         for nombre, motor, lanzar, ctx_opts in perfiles(p):

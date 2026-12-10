@@ -168,6 +168,11 @@ el carrito (incluido el guardián del complemento) y el formato de precios ($24.
 decimales). Cada cambio nuevo agrega su prueba a `tests/navegadores/pruebas.py`. WebKit es el motor de Safari,
 no un iPhone real: antes de publicar se mira también en un teléfono.
 
+Solo la página modificada (Rai, 2026-12-10): por defecto se corren solo las pruebas de las páginas que tocan
+los archivos cambiados respecto de `origin/main` (`tests/navegadores/seleccion.py` sigue cada archivo hasta sus
+plantillas; deja el detalle en `seleccion.json`). Si se toca `layout/`, `config/` o `locales/`, corre todo.
+`--todo` fuerza la suite completa, `--solo crema,...` elige a mano y `--cambios <rama>` cambia la comparación.
+
 ## Releasing
 
 1. Make sure you're on `main`, with a clean working tree.
