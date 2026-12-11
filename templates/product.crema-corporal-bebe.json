@@ -303,13 +303,13 @@
             "n2_descuento": "SEQES2X",
             "n2_texto_desc": "-{unidad}",
             "n2_texto": "2 unidades",
-            "n2_beneficio": "2ª unidad con {unidad} de descuento",
+            "n2_beneficio": "2ª unidad con {unidad} de descuento + <strong>despacho gratis</strong>",
             "n2_imagen": "shopify://shop_images/crema_2u_webp.webp",
             "n3_pct": 20,
             "n3_descuento": "SEQES3X",
             "n3_texto_desc": "-{unidad}",
             "n3_texto": "3 unidades",
-            "n3_beneficio": "3ª unidad con {unidad} de descuento",
+            "n3_beneficio": "3ª unidad con {unidad} de descuento + <strong>despacho gratis</strong>",
             "n3_imagen": "shopify://shop_images/crema_3u_webp.webp",
             "n4_descuento": "SEQES4X",
             "n5_descuento": "SEQES5X",
@@ -580,12 +580,7 @@
           }
         }
       },
-      "block_order": [
-        "logo_RLLtmX",
-        "logo_Pw4iVy",
-        "logo_CwQrwD",
-        "logo_PGm3XA"
-      ],
+      "block_order": ["logo_RLLtmX", "logo_Pw4iVy", "logo_CwQrwD", "logo_PGm3XA"],
       "settings": {
         "heading": "Libre de lo que sobra, llena de lo que importa",
         "description": "<p>Todo lo que eliminamos para proteger su piel</p>",
@@ -671,11 +666,7 @@
           }
         }
       },
-      "block_order": [
-        "user_iktzdg",
-        "user_aDnHLC",
-        "user_dTXRUG"
-      ],
+      "block_order": ["user_iktzdg", "user_aDnHLC", "user_dTXRUG"],
       "name": "Instagram stories",
       "settings": {
         "visibility": "always-display",
@@ -737,12 +728,7 @@
           }
         }
       },
-      "block_order": [
-        "subheading_gULkCL",
-        "heading_jMdrqh",
-        "text_RnzK9d",
-        "button_hJaUiD"
-      ],
+      "block_order": ["subheading_gULkCL", "heading_jMdrqh", "text_RnzK9d", "button_hJaUiD"],
       "settings": {
         "image": "shopify://shop_images/Baby_Lotion_Webp.webp",
         "image_ratio": "square",
@@ -810,10 +796,7 @@
           }
         }
       },
-      "block_order": [
-        "image_VVqgxA",
-        "image_cRFMkT"
-      ],
+      "block_order": ["image_VVqgxA", "image_cRFMkT"],
       "settings": {
         "heading": "¿Has visto esto en la piel de tu bebé?",
         "heading_left": false,
@@ -861,11 +844,7 @@
           }
         }
       },
-      "block_order": [
-        "icon_MQMEz6",
-        "icon_JTNVmQ",
-        "icon_nrMNYB"
-      ],
+      "block_order": ["icon_MQMEz6", "icon_JTNVmQ", "icon_nrMNYB"],
       "name": "Text with icons",
       "settings": {
         "text_alignment": "left",
@@ -909,11 +888,7 @@
           }
         }
       },
-      "block_order": [
-        "quote_ENNa6W",
-        "quote_NPKM3M",
-        "quote_D3waLP"
-      ],
+      "block_order": ["quote_ENNa6W", "quote_NPKM3M", "quote_D3waLP"],
       "name": "Testimonials",
       "settings": {
         "full_width": true,
@@ -1029,12 +1004,7 @@
           }
         }
       },
-      "block_order": [
-        "logo_eVJG3L",
-        "logo_MHyfdt",
-        "logo_Bxei7j",
-        "logo_CLnNBN"
-      ],
+      "block_order": ["logo_eVJG3L", "logo_MHyfdt", "logo_Bxei7j", "logo_CLnNBN"],
       "settings": {
         "heading": "¿Confiarías cualquier crema para la piel de tu guagua?",
         "description": "<p>Compromisos que puedes verificar</p>",
