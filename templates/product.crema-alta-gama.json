@@ -20,10 +20,10 @@
           "type": "title",
           "settings": {
             "uppercase": false,
-            "show_products_rating": false,
-            "show_custom_badges": false,
             "titulo_propio": "Crema para bebé de piel sensible",
-            "bajada": "<p>Para que cuidar su piel deje de ser una duda. Con alerce del sur de Chile, karité y almendra. Sin fragancia. 250 ml.</p>"
+            "bajada": "<p>Para que cuidar su piel deje de ser una duda. Con alerce del sur de Chile, karité y almendra. Sin fragancia. 250 ml.</p>",
+            "show_products_rating": false,
+            "show_custom_badges": false
           }
         },
         "seqes_it_registro_isp": {
@@ -264,7 +264,7 @@
           "settings": {
             "side_panel_1_label": "Método de Pago",
             "side_panel_1_icon": "price_tag",
-            "side_panel_1_content": "<p>Puedes pagar todas tus compras de manera segura con Redcompra y Tarjeta de Crédito a través de Mercado Pago. </p><p>Pago 3 cuotas sin interés con Tarjeta de Débito, pago 24 cuotas con Tarjeta de Crédito o transferencia bancaria a través de Fintoc seleccionando la opción de pago vía Ventipay.</p><p>Tu pago está 100% protegido con nosotros. Contamos con certificado de seguridad SSL para proteger todos los datos de nuestros clientes.</p>",
+            "side_panel_1_content": "<p>Puedes pagar todas tus compras de manera segura con Redcompra y Tarjeta de Crédito a través de Mercado Pago.&nbsp;</p><p>Pago 3 cuotas sin interés con Tarjeta de Débito o transferencia bancaria.</p><p>Tu pago está 100% protegido con nosotros. Contamos con certificado de seguridad SSL para proteger todos los datos de nuestros clientes.</p>",
             "side_panel_1_page": "",
             "side_panel_2_label": "Despacho",
             "side_panel_2_icon": "truck",
@@ -272,7 +272,7 @@
             "side_panel_2_page": "",
             "side_panel_3_label": "Garantía",
             "side_panel_3_icon": "return",
-            "side_panel_3_content": "<p>Tienes <strong>30 días</strong> desde que recibes tu crema para pedir la devolución, <strong>aunque la hayas abierto</strong>. No tienes que dar explicaciones.</p><p>Escríbenos a <strong>contacto@seqes.cl</strong> con tu número de pedido y te decimos cómo enviarla. Al recibirla, te devolvemos el dinero por el mismo medio de pago.</p><p>Si el producto llegó con una falla o nos equivocamos, el envío de vuelta lo pagamos nosotros. Si cambiaste de opinión, lo pagas tú.</p>",
+            "side_panel_3_content": "<p>Tienes <strong>30 días</strong> desde que recibes tu crema para pedir la devolución. No tienes que dar explicaciones.</p><p>Escríbenos a <strong>contacto@seqes.cl</strong> con tu número de pedido y te decimos cómo enviarla. Al recibirla, te devolvemos el dinero por el mismo medio de pago una vez recibamos el producto en nuestra bodega.</p><p>Si el producto llegó con una falla o nos equivocamos, el envío de vuelta lo pagamos nosotros.</p>",
             "side_panel_3_page": "",
             "layout": "horizontal",
             "center_icons": true,
@@ -350,7 +350,12 @@
           }
         }
       },
-      "block_order": ["b0", "b1", "b2", "b3"],
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
       "settings": {
         "section_width": "full-width-row-full",
         "text_width": "medium",
@@ -393,7 +398,12 @@
           }
         }
       },
-      "block_order": ["subheading_gULkCL", "heading_jMdrqh", "text_RnzK9d", "button_hJaUiD"],
+      "block_order": [
+        "subheading_gULkCL",
+        "heading_jMdrqh",
+        "text_RnzK9d",
+        "button_hJaUiD"
+      ],
       "settings": {
         "image": "shopify://shop_images/Baby_Lotion_Webp.webp",
         "image_ratio": "square",
@@ -428,7 +438,10 @@
           }
         }
       },
-      "block_order": ["b0", "b1"],
+      "block_order": [
+        "b0",
+        "b1"
+      ],
       "settings": {
         "section_width": "full-width-row-full",
         "text_width": "medium",
@@ -537,6 +550,9 @@
         "c0": {
           "type": "column",
           "settings": {
+            "image_full_width": false,
+            "image_link": "",
+            "retina": true,
             "title": "50 voluntarios",
             "text": "<p>Estudio clínico del Instituto Orlandi, sin reacciones adversas.</p>",
             "link_label": "",
@@ -546,6 +562,9 @@
         "c1": {
           "type": "column",
           "settings": {
+            "image_full_width": false,
+            "image_link": "",
+            "retina": true,
             "title": "Registro ISP",
             "text": "<p>N.° 3816C-1/26, autorizado para niños menores de 6 años.</p>",
             "link_label": "Buscar en el ISP",
@@ -555,6 +574,9 @@
         "c2": {
           "type": "column",
           "settings": {
+            "image_full_width": false,
+            "image_link": "",
+            "retina": true,
             "title": "Más de 95 %",
             "text": "<p>De origen natural, calculado con la norma ISO 16128.</p>",
             "link_label": "",
@@ -562,13 +584,18 @@
           }
         }
       },
-      "block_order": ["c0", "c1", "c2"],
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ],
       "settings": {
         "heading": "No nos creas. Compruébalo.",
         "heading_left": false,
         "description": "",
         "full_width": true,
         "display_type": "grid",
+        "image_ratio": "adapt",
         "columns_desktop": 3,
         "text_alignment": "center",
         "heading_size": "h4",
@@ -581,6 +608,30 @@
     "sellos": {
       "type": "logo-list",
       "blocks": {
+        "logo_MHyfdt": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_indice_origen_natural.webp",
+            "image_alt": "Sello Índice de origen natural de más de 95 % según ISO 16128",
+            "link": ""
+          }
+        },
+        "logo_Bxei7j": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
+            "image_alt": "Sello Libre de crueldad animal",
+            "link": ""
+          }
+        },
+        "logo_CLnNBN": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
+            "image_alt": "Sello Hecho en Chile",
+            "link": ""
+          }
+        },
         "logo_RLLtmX": {
           "type": "logo",
           "settings": {
@@ -612,30 +663,6 @@
             "image_alt": "Sello Libre de disruptores hormonales",
             "link": ""
           }
-        },
-        "logo_MHyfdt": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/logo_indice_origen_natural.webp",
-            "image_alt": "Sello Índice de origen natural de más de 95 % según ISO 16128",
-            "link": ""
-          }
-        },
-        "logo_Bxei7j": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
-            "image_alt": "Sello Libre de crueldad animal",
-            "link": ""
-          }
-        },
-        "logo_CLnNBN": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
-            "image_alt": "Sello Hecho en Chile",
-            "link": ""
-          }
         }
       },
       "block_order": [
@@ -664,6 +691,9 @@
         "c0": {
           "type": "column",
           "settings": {
+            "image_full_width": false,
+            "image_link": "",
+            "retina": true,
             "title": "1. Seca sin frotar",
             "text": "<p>Deja la piel apenas húmeda.</p>",
             "link_label": "",
@@ -673,6 +703,9 @@
         "c1": {
           "type": "column",
           "settings": {
+            "image_full_width": false,
+            "image_link": "",
+            "retina": true,
             "title": "2. Entibia la crema",
             "text": "<p>Frótala un momento entre tus manos.</p>",
             "link_label": "",
@@ -682,6 +715,9 @@
         "c2": {
           "type": "column",
           "settings": {
+            "image_full_width": false,
+            "image_link": "",
+            "retina": true,
             "title": "3. Aplica con calma",
             "text": "<p>Mejillas, pliegues y piernas. Sin apuro.</p>",
             "link_label": "",
@@ -689,13 +725,18 @@
           }
         }
       },
-      "block_order": ["c0", "c1", "c2"],
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ],
       "settings": {
         "heading": "Después del baño, cinco minutos para ustedes",
         "heading_left": false,
         "description": "",
         "full_width": true,
         "display_type": "grid",
+        "image_ratio": "adapt",
         "columns_desktop": 3,
         "text_alignment": "center",
         "heading_size": "h4",
@@ -707,8 +748,6 @@
     },
     "familias": {
       "type": "testimonials",
-      "disabled": true,
-      "name": "Familias que la probaron",
       "blocks": {
         "q0": {
           "type": "quote",
@@ -735,7 +774,13 @@
           }
         }
       },
-      "block_order": ["q0", "q1", "q2"],
+      "block_order": [
+        "q0",
+        "q1",
+        "q2"
+      ],
+      "disabled": true,
+      "name": "Familias que la probaron",
       "settings": {
         "full_width": true,
         "text_size": "small",
@@ -792,7 +837,13 @@
           }
         }
       },
-      "block_order": ["r0", "r1", "r2", "r3", "r4"],
+      "block_order": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
       "settings": {
         "eyebrow": "Para elegir con calma",
         "title": "En qué fijarte al elegir una crema para bebé",
@@ -873,7 +924,14 @@
           }
         }
       },
-      "block_order": ["f0", "f1", "f2", "f3", "f4", "f5"],
+      "block_order": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ],
       "settings": {
         "heading": "Preguntas frecuentes",
         "description": "",
@@ -909,7 +967,11 @@
           }
         }
       },
-      "block_order": ["b0", "b1", "b2"],
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ],
       "settings": {
         "section_width": "full-width-row-full",
         "text_width": "medium",
