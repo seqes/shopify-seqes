@@ -288,7 +288,7 @@
 
 {%- comment -%}
   Politica de devoluciones en cada Offer, con los datos de la Politica de reembolso de la tienda (2026-11-19):
-  7 dias corridos desde la recepcion, producto sin uso y sellado, devolucion por envio, solo Chile.
+  30 dias corridos desde la recepcion, aunque este abierto, devolucion por envio, solo Chile (Rai, 2026-12-11).
   Sin returnFees: el costo de retorno depende del motivo y la politica no da un monto.
   Sin shippingDetails: las tarifas de la Politica de despacho no coinciden con las del checkout.
 {%- endcomment -%}
@@ -300,8 +300,8 @@
     capture offer_with_policy
       echo offer_type
       echo '"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CL","returnPolicyCountry":"CL",'
-      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,'
-      echo '"returnMethod":"https://schema.org/ReturnByMail","itemCondition":"https://schema.org/NewCondition",'
+      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,'
+      echo '"returnMethod":"https://schema.org/ReturnByMail","itemCondition":["https://schema.org/NewCondition","https://schema.org/UsedCondition"],'
       echo '"merchantReturnLink":'
       echo return_link
       echo '},'
@@ -477,6 +477,17 @@
           "id": "uppercase",
           "default": true,
           "label": "Make title uppercase"
+        },
+        {
+          "type": "text",
+          "id": "titulo_propio",
+          "label": "Título en la página (opcional)",
+          "info": "Vacío: usa el nombre del producto. No cambia el nombre en el carrito ni en Google."
+        },
+        {
+          "type": "richtext",
+          "id": "bajada",
+          "label": "Frase bajo el título (opcional)"
         },
         {
           "type": "checkbox",

@@ -1,0 +1,952 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "settings": {}
+    },
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "uppercase": false,
+            "show_products_rating": false,
+            "show_custom_badges": false,
+            "titulo_propio": "Crema para bebé de piel sensible",
+            "bajada": "<p>Para que cuidar su piel deje de ser una duda. Con alerce del sur de Chile, karité y almendra. Sin fragancia. 250 ml.</p>"
+          }
+        },
+        "seqes_it_registro_isp": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Registro ISP N.° 3816C-1/26 ·",
+            "link": "https://cdn.shopify.com/s/files/1/0771/6264/3713/files/Registro-ISP-3816C-1-26-Seqes-Crema-Corporal.pdf?v=1796866247",
+            "link_text": "Ver resolución",
+            "link_asset": "registro-isp-3816c-1-26.jpg",
+            "text_color": "",
+            "font_size": 15,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
+            "icon_color": "#00393b",
+            "enable_animation": false
+          }
+        },
+        "seqes_it_claim_2": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Hipoalergénica: estudio clínico en 50 voluntarios, sin reacciones adversas",
+            "link": "",
+            "link_text": "",
+            "link_asset": "",
+            "text_color": "",
+            "font_size": 15,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
+            "icon_color": "#00393b",
+            "enable_animation": false
+          }
+        },
+        "seqes_it_claim_4": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Más de 95 % de origen natural (ISO 16128)",
+            "link": "",
+            "link_text": "",
+            "link_asset": "",
+            "text_color": "",
+            "font_size": 15,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "bullet",
+            "emoji": "",
+            "icon": "none",
+            "icon_color": "#00393b",
+            "enable_animation": false
+          }
+        },
+        "sq_cuotas": {
+          "type": "sq_cuotas",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "color_picker": true,
+            "color_picker_size": "regular",
+            "color_picker_use_variants": false,
+            "variant_is_disabled": true,
+            "sizing_guide_variant": "Size",
+            "sizing_guide_text": "",
+            "sizing_guide_icon": "none",
+            "sizing_guide_page": ""
+          }
+        },
+        "sq_ofertas": {
+          "type": "sq_ofertas",
+          "settings": {
+            "activacion": "todos",
+            "titulo": "¿Cuántas cremas quieres llevar?",
+            "nota": "El descuento se aplica en el carrito.",
+            "seleccion_inicial": "1",
+            "ocultar_cantidad": true,
+            "n1_texto": "Una crema",
+            "n1_beneficio": "",
+            "n1_imagen": "shopify://shop_images/crema-packshot-webp.webp",
+            "n2_pct": 10,
+            "n2_descuento": "SEQES2X",
+            "n2_texto_desc": "-{unidad}",
+            "n2_texto": "Dos: una en la pieza, una en el bolso",
+            "n2_texto_ahorro": "Ahorras {ahorro} + Despacho Gratis",
+            "n2_beneficio": "",
+            "n2_imagen": "shopify://shop_images/crema_2u_webp.webp",
+            "n3_pct": 20,
+            "n3_descuento": "SEQES3X",
+            "n3_texto_desc": "-{unidad}",
+            "n3_texto": "Tres: para toda la temporada",
+            "n3_texto_ahorro": "Ahorras {ahorro} + Despacho Gratis",
+            "n3_beneficio": "",
+            "n3_imagen": "shopify://shop_images/crema_3u_webp.webp",
+            "n4_descuento": "SEQES4X",
+            "n5_descuento": "SEQES5X",
+            "n6_descuento": "SEQES6X",
+            "regalo_producto": "",
+            "regalo_pct": 100,
+            "regalo_etiqueta": "Por llevar 3 unidades",
+            "ocultar_comprar_ahora": true,
+            "n1_cinta": "",
+            "n2_cinta": "",
+            "n3_cinta": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": true,
+            "outline_button": true,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "seqes_it_guarantee": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "30 días para devolverla, aunque esté abierta",
+            "link": "",
+            "link_text": "",
+            "link_asset": "",
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "theme_icon",
+            "emoji": "",
+            "icon": "return",
+            "icon_color": "#003b3d",
+            "enable_animation": false
+          }
+        },
+        "seqes_it_shipping": {
+          "type": "seqes_icon_text",
+          "settings": {
+            "text": "Despacho gratis en compras sobre $50.000",
+            "link": "",
+            "link_text": "",
+            "link_asset": "",
+            "text_color": "#003b3d",
+            "font_size": 14,
+            "font_weight": "500",
+            "font_style": "normal",
+            "icon_type": "theme_icon",
+            "emoji": "",
+            "icon": "truck",
+            "icon_color": "#003b3d",
+            "enable_animation": false
+          }
+        },
+        "sq_medios": {
+          "type": "sq_medios_pago",
+          "settings": {
+            "espacio_arriba": 0,
+            "espacio_abajo": 8,
+            "alineacion": "center",
+            "tamano": 20,
+            "tipo_1": "visa",
+            "escala_1": 100,
+            "tipo_2": "master",
+            "escala_2": 100,
+            "tipo_3": "american_express",
+            "escala_3": 100,
+            "tipo_4": "diners_club",
+            "escala_4": 100,
+            "tipo_5": "imagen",
+            "imagen_5": "shopify://shop_images/logo_pago_webpay.webp",
+            "escala_5": 100,
+            "tipo_6": "imagen",
+            "imagen_6": "shopify://shop_images/logo_pago_mercadopago.webp",
+            "escala_6": 100,
+            "tipo_7": "imagen",
+            "imagen_7": "shopify://shop_images/logo_pago_redcompra.webp",
+            "escala_7": 100,
+            "tipo_8": "",
+            "escala_8": 100
+          }
+        },
+        "faq_precio": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Por qué cuesta más que una de farmacia?",
+            "open": false,
+            "content": "<p>Porque la formulamos desde cero para piel sensible, con un activo de alerce cultivado en laboratorio, más de 95 % de ingredientes de origen natural y un estudio clínico independiente. Se fabrica en Chile y tiene registro ISP, que puedes revisar tú mismo.</p><p>Hay buenas cremas más baratas. Esta es la que quise para mi hija.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "faq_no_sirve": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Y si no le acomoda a mi guagua?",
+            "open": false,
+            "content": "<p>La devuelves. Tienes 30 días desde que la recibes, aunque la hayas abierto. Tú pagas el envío de vuelta y nosotros te devolvemos el valor de la crema. Si vino con una falla, el envío también lo pagamos nosotros.</p><p>Como con cualquier producto nuevo, prueba primero en una zona pequeña de la piel.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "faq_chilena": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Una crema chilena puede ser tan buena como una importada?",
+            "open": false,
+            "content": "<p>Sí. La calidad depende de la fórmula y de los controles, no del país. Por eso mostramos lo que puedes comprobar: el registro ISP, el estudio clínico y la lista completa de ingredientes.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "95b7e00a-0453-4eb0-9cf0-1dae84d8b822": {
+          "type": "side_panel",
+          "settings": {
+            "side_panel_1_label": "Ingredientes",
+            "side_panel_1_icon": "seqes_formula",
+            "side_panel_1_content": "<p>{{ product.metafields.custom.ingredientes | metafield_tag }}</p>",
+            "side_panel_1_page": "",
+            "side_panel_2_label": "Modo de Uso",
+            "side_panel_2_icon": "seqes_instructions",
+            "side_panel_2_content": "<p>{{ product.metafields.custom.modo_de_uso | metafield_tag }}</p>",
+            "side_panel_2_page": "",
+            "side_panel_3_label": "Advertencias",
+            "side_panel_3_icon": "seqes_warning",
+            "side_panel_3_content": "<p>{{ product.metafields.custom.advertencias | metafield_tag }}</p>",
+            "side_panel_3_page": "",
+            "layout": "horizontal",
+            "center_icons": true,
+            "button_font_size": 12,
+            "content_font_size": 14
+          }
+        },
+        "side_panel_YWimqF": {
+          "type": "side_panel",
+          "settings": {
+            "side_panel_1_label": "Método de Pago",
+            "side_panel_1_icon": "price_tag",
+            "side_panel_1_content": "<p>Puedes pagar todas tus compras de manera segura con Redcompra y Tarjeta de Crédito a través de Mercado Pago. </p><p>Pago 3 cuotas sin interés con Tarjeta de Débito, pago 24 cuotas con Tarjeta de Crédito o transferencia bancaria a través de Fintoc seleccionando la opción de pago vía Ventipay.</p><p>Tu pago está 100% protegido con nosotros. Contamos con certificado de seguridad SSL para proteger todos los datos de nuestros clientes.</p>",
+            "side_panel_1_page": "",
+            "side_panel_2_label": "Despacho",
+            "side_panel_2_icon": "truck",
+            "side_panel_2_content": "<p>Despachamos con <strong>Blue Express</strong> a todo Chile continental.</p><p><strong>Tiempo de envío:</strong></p><ul><li><strong>Región Metropolitana:</strong> 2 a 5 días hábiles.</li><li><strong>Regiones norte, centro y sur:</strong> 3 a 7 días hábiles.</li><li><strong>Regiones extremas:</strong> 10 a 15 días hábiles.</li></ul><p>Durante eventos de alta demanda como <strong>Cyber Days, Navidad o Black Friday</strong>, los tiempos de<strong> despacho pueden extenderse</strong> debido al alto volumen de pedidos y la saturación de las empresas de transporte. Considera <strong>entre 2 y 3 días hábiles adicionales</strong> al plazo habitual.</p>",
+            "side_panel_2_page": "",
+            "side_panel_3_label": "Garantía",
+            "side_panel_3_icon": "return",
+            "side_panel_3_content": "<p>Tienes <strong>30 días</strong> desde que recibes tu crema para pedir la devolución, <strong>aunque la hayas abierto</strong>. No tienes que dar explicaciones.</p><p>Escríbenos a <strong>contacto@seqes.cl</strong> con tu número de pedido y te decimos cómo enviarla. Al recibirla, te devolvemos el dinero por el mismo medio de pago.</p><p>Si el producto llegó con una falla o nos equivocamos, el envío de vuelta lo pagamos nosotros. Si cambiaste de opinión, lo pagas tú.</p>",
+            "side_panel_3_page": "",
+            "layout": "horizontal",
+            "center_icons": true,
+            "button_font_size": 12,
+            "content_font_size": 14
+          }
+        },
+        "4fd23485-293f-46a0-8a4c-34d0e25ea41b": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "seqes_it_registro_isp",
+        "seqes_it_claim_2",
+        "seqes_it_claim_4",
+        "sq_cuotas",
+        "variant_picker",
+        "sq_ofertas",
+        "buy_buttons",
+        "seqes_it_guarantee",
+        "seqes_it_shipping",
+        "sq_medios",
+        "faq_precio",
+        "faq_no_sirve",
+        "faq_chilena",
+        "95b7e00a-0453-4eb0-9cf0-1dae84d8b822",
+        "side_panel_YWimqF",
+        "4fd23485-293f-46a0-8a4c-34d0e25ea41b"
+      ],
+      "settings": {
+        "full_width": true,
+        "enable_sticky_info": true,
+        "enable_sticky_add_to_cart": true,
+        "show_taxes_included": true,
+        "media_layout": "grid",
+        "display_slider_pagination": true,
+        "media_aspect_ratio": "adapt",
+        "display_captions": true,
+        "hide_variants": false,
+        "lightbox": true,
+        "enable_video_looping": false
+      }
+    },
+    "historia": {
+      "type": "rich-text",
+      "blocks": {
+        "b0": {
+          "type": "subheading",
+          "settings": {
+            "text": "Por qué existe Seqes"
+          }
+        },
+        "b1": {
+          "type": "heading",
+          "settings": {
+            "text": "Partió con mi hija",
+            "size": "h2"
+          }
+        },
+        "b2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Tenía la piel muy sensible. Probé distintas cremas y seguía con la misma duda: ¿qué le estoy poniendo?</p><p>Así que partí de cero, junto a una química farmacéutica. Probamos las fórmulas primero en mí. Solo después, en ella.</p><p><strong>Rai, papá y fundador</strong></p>",
+            "custom_liquid": "",
+            "size": "text-size-large"
+          }
+        },
+        "b3": {
+          "type": "text-button",
+          "settings": {
+            "link_label": "Lee la historia completa",
+            "link": "/pages/quienes-somos"
+          }
+        }
+      },
+      "block_order": ["b0", "b1", "b2", "b3"],
+      "settings": {
+        "section_width": "full-width-row-full",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "color_bg": "#003b3d",
+        "color_text": "#ffffff",
+        "color_links": "#ffffff",
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "piel": {
+      "type": "layered-images-with-text",
+      "blocks": {
+        "subheading_gULkCL": {
+          "type": "subheading",
+          "settings": {
+            "text": "Piel más delicada"
+          }
+        },
+        "heading_jMdrqh": {
+          "type": "heading",
+          "settings": {
+            "text": "La piel del bebé necesita un cuidado diferente",
+            "heading_size": "h3"
+          }
+        },
+        "text_RnzK9d": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Es hasta un <strong>30 % más delgada</strong> que la de un adulto y pierde humedad más rápido. Por eso se reseca con facilidad en mejillas, pliegues y piernas.</p><p>Necesita poco, pero bien elegido: hidratación, suavidad y nada que la moleste.</p>"
+          }
+        },
+        "button_hJaUiD": {
+          "type": "button",
+          "settings": {
+            "button_text": "Cómo funciona su piel",
+            "button_link": "/pages/la-piel-de-un-bebe-una-barrera-todavia-en-construccion"
+          }
+        }
+      },
+      "block_order": ["subheading_gULkCL", "heading_jMdrqh", "text_RnzK9d", "button_hJaUiD"],
+      "settings": {
+        "image": "shopify://shop_images/Baby_Lotion_Webp.webp",
+        "image_ratio": "square",
+        "image_2": "shopify://shop_images/2616858.webp",
+        "image_ratio_2": "adapt",
+        "image_3": "shopify://shop_images/newborn-skin-peeling-1165471859-770x533-1_jpg.webp",
+        "image_ratio_3": "adapt",
+        "full_width": true,
+        "layout": "image_first",
+        "content_alignment": "text-left",
+        "content_position": "middle",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
+    },
+    "motivo": {
+      "type": "rich-text",
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "text": "Cada ingrediente tiene un motivo",
+            "size": "h2"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Te contamos de dónde viene y para qué está.</p>",
+            "custom_liquid": "",
+            "size": "text-size-regular"
+          }
+        }
+      },
+      "block_order": ["b0", "b1"],
+      "settings": {
+        "section_width": "full-width-row-full",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "color_bg": "rgba(0,0,0,0)",
+        "color_text": "#003b3d",
+        "color_links": "#003b3d",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": true
+      }
+    },
+    "alerce": {
+      "type": "background-video",
+      "name": "Background video",
+      "settings": {
+        "desktop_height": "desktop-height-550",
+        "mobile_height": "mobile-height-500",
+        "full_width": true,
+        "subheading": "Del bosque al laboratorio",
+        "heading": "El alerce puede vivir más de 3.000 años",
+        "text": "Sus células se cultivan en laboratorio para usarlas en la crema. Así aprovechamos un árbol del sur de Chile sin tocar el bosque.",
+        "lightbox_button": false,
+        "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_hosted": "shopify://files/videos/Navegacion Alerce Webm.webm",
+        "use_fallback_image": false,
+        "overlay_opacity": 25,
+        "show_frame": true,
+        "frame_left_split": 0,
+        "frame_left_part2_scale": 150,
+        "frame_scale_desktop": 100,
+        "frame_scale_mobile": 100,
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "ingredientes": {
+      "type": "gallery",
+      "blocks": {
+        "ddd1f3e8-2747-4567-b26e-30f23493a5cf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Alerce_Webp_Square.webp",
+            "subheading": "Bosques del sur de Chile",
+            "title": "Alerce",
+            "text": "Extracto de células cultivadas en laboratorio. Ayuda a proteger la piel del estrés oxidativo.",
+            "link_label": "",
+            "link": "",
+            "use_text_button": false,
+            "block_link": "",
+            "product_list": []
+          }
+        },
+        "94831cdf-9641-4e12-9506-e140c83f2870": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Skin_Hydration_Webp_Square.webp",
+            "subheading": "Hidratación sin sensación grasa",
+            "title": "Karité y Hydrovance",
+            "text": "La manteca de karité suaviza. Hydrovance retiene la humedad en la piel.",
+            "link_label": "",
+            "link": "",
+            "use_text_button": false,
+            "block_link": "",
+            "product_list": []
+          }
+        },
+        "6bdc1221-3d9f-4be8-b482-80341e02abcf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Aceite_de_Almendras_Webp.webp",
+            "subheading": "Suavidad",
+            "title": "Aceite de almendras",
+            "text": "Nutre y suaviza la piel delicada.",
+            "link_label": "",
+            "link": "",
+            "use_text_button": false,
+            "block_link": "",
+            "product_list": []
+          }
+        }
+      },
+      "block_order": [
+        "ddd1f3e8-2747-4567-b26e-30f23493a5cf",
+        "94831cdf-9641-4e12-9506-e140c83f2870",
+        "6bdc1221-3d9f-4be8-b482-80341e02abcf"
+      ],
+      "settings": {
+        "columns_desktop": 3,
+        "section_width": "full-width-row-full",
+        "mobile_swipe": false,
+        "image_ratio": "square",
+        "content_position": "middle-center",
+        "text_alignment": "center",
+        "column_spacing": "none",
+        "heading_size": "h3",
+        "overlay_color": "#003b3d",
+        "overlay_opacity": 50,
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "pruebas": {
+      "type": "multicolumn",
+      "blocks": {
+        "c0": {
+          "type": "column",
+          "settings": {
+            "title": "50 voluntarios",
+            "text": "<p>Estudio clínico del Instituto Orlandi, sin reacciones adversas.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Registro ISP",
+            "text": "<p>N.° 3816C-1/26, autorizado para niños menores de 6 años.</p>",
+            "link_label": "Buscar en el ISP",
+            "link": "https://registrosanitario.ispch.gob.cl/Ficha.aspx?RegistroISP=3816C-1%2f26"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Más de 95 %",
+            "text": "<p>De origen natural, calculado con la norma ISO 16128.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": ["c0", "c1", "c2"],
+      "settings": {
+        "heading": "No nos creas. Compruébalo.",
+        "heading_left": false,
+        "description": "",
+        "full_width": true,
+        "display_type": "grid",
+        "columns_desktop": 3,
+        "text_alignment": "center",
+        "heading_size": "h4",
+        "mobile_swipe": false,
+        "show_progress_bar": false,
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
+    },
+    "sellos": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_RLLtmX": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_libre_de_sulfatos.webp",
+            "image_alt": "Sello Libre de sulfatos",
+            "link": ""
+          }
+        },
+        "logo_Pw4iVy": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_libre_de_siliconas.webp",
+            "image_alt": "Sello Libre de siliconas",
+            "link": ""
+          }
+        },
+        "logo_CwQrwD": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_libre_de_parabenos.webp",
+            "image_alt": "Sello Libre de parabenos",
+            "link": ""
+          }
+        },
+        "logo_PGm3XA": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Logo_Libre_de_Disruptorees_Hormonales.webp",
+            "image_alt": "Sello Libre de disruptores hormonales",
+            "link": ""
+          }
+        },
+        "logo_MHyfdt": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_indice_origen_natural.webp",
+            "image_alt": "Sello Índice de origen natural de más de 95 % según ISO 16128",
+            "link": ""
+          }
+        },
+        "logo_Bxei7j": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_libre_de_crueldad_animal.webp",
+            "image_alt": "Sello Libre de crueldad animal",
+            "link": ""
+          }
+        },
+        "logo_CLnNBN": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/logo_hecho_en_chile.webp",
+            "image_alt": "Sello Hecho en Chile",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_MHyfdt",
+        "logo_Bxei7j",
+        "logo_CLnNBN",
+        "logo_RLLtmX",
+        "logo_Pw4iVy",
+        "logo_CwQrwD",
+        "logo_PGm3XA"
+      ],
+      "settings": {
+        "heading": "",
+        "description": "",
+        "columns": 4,
+        "mobile_swipe": false,
+        "center_align": true,
+        "sq_animar": true,
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": false
+      }
+    },
+    "ritual": {
+      "type": "multicolumn",
+      "blocks": {
+        "c0": {
+          "type": "column",
+          "settings": {
+            "title": "1. Seca sin frotar",
+            "text": "<p>Deja la piel apenas húmeda.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "2. Entibia la crema",
+            "text": "<p>Frótala un momento entre tus manos.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "3. Aplica con calma",
+            "text": "<p>Mejillas, pliegues y piernas. Sin apuro.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": ["c0", "c1", "c2"],
+      "settings": {
+        "heading": "Después del baño, cinco minutos para ustedes",
+        "heading_left": false,
+        "description": "",
+        "full_width": true,
+        "display_type": "grid",
+        "columns_desktop": 3,
+        "text_alignment": "center",
+        "heading_size": "h4",
+        "mobile_swipe": false,
+        "show_progress_bar": false,
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
+    },
+    "familias": {
+      "type": "testimonials",
+      "disabled": true,
+      "name": "Familias que la probaron",
+      "blocks": {
+        "q0": {
+          "type": "quote",
+          "settings": {
+            "stars": "",
+            "text": "[Cita real, con permiso de la familia]",
+            "author": "[Nombre, mamá o papá de ...]"
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "stars": "",
+            "text": "[Cita real, con permiso de la familia]",
+            "author": "[Nombre, mamá o papá de ...]"
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "stars": "",
+            "text": "[Cita real, con permiso de la familia]",
+            "author": "[Nombre, mamá o papá de ...]"
+          }
+        }
+      },
+      "block_order": ["q0", "q1", "q2"],
+      "settings": {
+        "full_width": true,
+        "text_size": "small",
+        "pagination": "dots",
+        "autoplay": true,
+        "autoplay_length": 7,
+        "color_bg": "#ffffff",
+        "color_text": "#003b3d",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
+    },
+    "criterio": {
+      "type": "seqes-comparison-table",
+      "blocks": {
+        "r0": {
+          "type": "row",
+          "settings": {
+            "feature": "¿Lleva fragancia?",
+            "seqes_text": "No lleva",
+            "market_text": "Es una causa frecuente de irritación en piel sensible"
+          }
+        },
+        "r1": {
+          "type": "row",
+          "settings": {
+            "feature": "¿Muestra todos sus ingredientes?",
+            "seqes_text": "Lista completa en esta página",
+            "market_text": "Para comparar y reconocer una alergia"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "feature": "¿Tiene registro ISP?",
+            "seqes_text": "N.° 3816C-1/26",
+            "market_text": "Se puede comprobar en el sitio del ISP"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "feature": "¿Dice cómo se probó?",
+            "seqes_text": "Estudio clínico con 50 voluntarios",
+            "market_text": "\"Testeado\" dice poco si no cuentan cómo"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "feature": "¿Puedes devolverla?",
+            "seqes_text": "30 días, aunque esté abierta",
+            "market_text": "Cada piel es distinta"
+          }
+        }
+      },
+      "block_order": ["r0", "r1", "r2", "r3", "r4"],
+      "settings": {
+        "eyebrow": "Para elegir con calma",
+        "title": "En qué fijarte al elegir una crema para bebé",
+        "intro": "<p>Sirve para cualquier marca. También para la nuestra.</p>",
+        "seqes_heading": "Seqes",
+        "market_heading": "Por qué importa",
+        "content_width": 1100,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "background_color": "#003b3d",
+        "frame_color": "#a8e0c0",
+        "text_color": "#ffffff",
+        "muted_color": "#d4e1df",
+        "divider_color": "#2f5c5e"
+      }
+    },
+    "preguntas": {
+      "type": "collapsible-content",
+      "blocks": {
+        "f0": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Desde qué edad se puede usar?",
+            "open": false,
+            "content": "<p>Desde los primeros meses de vida. Está formulada para bebés y niños menores de 6 años, y también la usan adultos con piel sensible.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "f1": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Si su piel se ve bien, ¿necesita crema?",
+            "open": false,
+            "content": "<p>No siempre. Sirve sobre todo cuando la piel se reseca: después del baño, en invierno o con calefacción. Si está suave y cómoda, puedes usarla solo cuando haga falta.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "f2": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Qué significa que sea hipoalergénica?",
+            "open": false,
+            "content": "<p>Que se formuló y se probó para reducir el riesgo de alergia. El estudio lo hizo el Instituto Orlandi con <strong>50 voluntarios</strong> y no hubo reacciones adversas. Ninguna crema puede prometer riesgo cero, así que prueba primero en una zona pequeña. Contiene aceite de almendras: si tu hijo tiene alergia a frutos secos, consulta antes con su pediatra.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "f3": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Sirve para piel atópica o con dermatitis?",
+            "open": false,
+            "content": "<p>Está pensada para pieles secas y muy sensibles. Es un cosmético y no reemplaza un tratamiento: si tu hijo tiene dermatitis, pregúntale a su pediatra o dermatólogo si puede acompañar lo que ya usa.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "f4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Natural significa mejor?",
+            "open": false,
+            "content": "<p>No por sí solo. Importa la fórmula completa. La nuestra tiene más de 95 % de ingredientes de origen natural, según la norma ISO 16128, y usa ingredientes de laboratorio cuando cumplen mejor su función.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        },
+        "f5": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "¿Cuándo y cómo se aplica?",
+            "open": false,
+            "content": "<p>Después del baño, con la piel limpia y apenas húmeda. También durante el día, si la notas seca. Extiende con movimientos suaves, con atención en mejillas, pliegues y piernas.</p>",
+            "page": "",
+            "custom_liquid": ""
+          }
+        }
+      },
+      "block_order": ["f0", "f1", "f2", "f3", "f4", "f5"],
+      "settings": {
+        "heading": "Preguntas frecuentes",
+        "description": "",
+        "uppercase_heading": false,
+        "disable_top_spacing": true,
+        "disable_bottom_spacing": true
+      }
+    },
+    "cierre": {
+      "type": "rich-text",
+      "blocks": {
+        "b0": {
+          "type": "heading",
+          "settings": {
+            "text": "Más tranquilidad. Menos dudas.",
+            "size": "h2"
+          }
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pruébala en casa. Tienes 30 días para devolverla, aunque esté abierta.</p>",
+            "custom_liquid": "",
+            "size": "text-size-regular"
+          }
+        },
+        "b2": {
+          "type": "button",
+          "settings": {
+            "link_label": "Elegir mi crema",
+            "link": "#AddToCart",
+            "button_outline": false
+          }
+        }
+      },
+      "block_order": ["b0", "b1", "b2"],
+      "settings": {
+        "section_width": "full-width-row-full",
+        "text_width": "medium",
+        "text_position": "center",
+        "text_alignment": "center",
+        "color_bg": "rgba(0,0,0,0)",
+        "color_text": "#003b3d",
+        "color_links": "#003b3d",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
+    },
+    "spacer_bottom": {
+      "type": "spacer",
+      "settings": {
+        "spacer_mobile": 0,
+        "spacer_desktop": 5,
+        "border_separator": true,
+        "border_separator_full": true
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main-product",
+    "historia",
+    "piel",
+    "motivo",
+    "alerce",
+    "ingredientes",
+    "pruebas",
+    "sellos",
+    "ritual",
+    "familias",
+    "criterio",
+    "preguntas",
+    "cierre",
+    "spacer_bottom"
+  ]
+}

@@ -68,7 +68,12 @@
         </div>
       {%- when 'title' -%}
         <div class="product-title-container" {{ block.shopify_attributes }}>
-          <h1 class="product-title uppercase--{{ block.settings.uppercase }}">{{ product.title }}</h1>
+          <h1 class="product-title uppercase--{{ block.settings.uppercase }}">
+            {{- block.settings.titulo_propio | default: product.title -}}
+          </h1>
+          {%- if block.settings.bajada != blank -%}
+            <div class="product-title-bajada rte">{{ block.settings.bajada }}</div>
+          {%- endif -%}
           <div class="product-price-container">
             <div class="no-js-hidden" id="price-{{ section.id }}" aria-live="polite">
               {% render 'product-price',
