@@ -46,6 +46,17 @@ import webkit_docker  # noqa: E402
 TIENDA = "https://seqes.cl"
 CREMA = "/products/crema-corporal"
 SHAMPOO = "/products/jabon-y-shampoo-para-bebe-hidratante"
+PLANTILLA_CREMA = Path(__file__).resolve().parents[2] / "templates" / "product.crema-corporal-bebe.json"
+
+
+def complemento_activo():
+    """El bloque "lleva tambien" (sq_bundle) de la ficha de la crema, encendido o no en la plantilla. Apagado desde
+    2026-12-11 (Rai: no se vende el champu todavia); al encenderlo en el editor las pruebas vuelven a exigirlo."""
+    d = json.loads(re.sub(r"^\s*/\*.*?\*/", "", PLANTILLA_CREMA.read_text(encoding="utf-8"), flags=re.S))
+    return any(b.get("type") == "sq_bundle" and not b.get("disabled")
+               for sec in d["sections"].values() for b in sec.get("blocks", {}).values())
+
+
 PRUEBAS = ["home", "crema", "shampoo", "carrito", "codigos", "formato"]
 PAUSA_MS = 10000  # entre paginas, para no gatillar el freno de robots de Shopify (429)
 PAUSA_PERFIL_S = 60  # entre perfiles
@@ -181,7 +192,10 @@ class Prueba:
         cuo = self.pag.locator(".sq-cuotas").first
         self.chequear("crema_cuotas", cuo.count() == 1 and cuo.is_visible())
         bu = self.pag.locator("sq-bundle").first
-        self.chequear("crema_lleva_tambien", bu.count() == 1 and bu.is_visible())
+        if complemento_activo():
+            self.chequear("crema_lleva_tambien", bu.count() == 1 and bu.is_visible())
+        else:
+            self.chequear("crema_sin_complemento", bu.count() == 0)
         if bu.count():
             bu.scroll_into_view_if_needed()
             self.foto(bu, "crema_lleva_tambien")
@@ -281,6 +295,15 @@ class Prueba:
         self.chequear("carrito_2_unidades", sum(i["q"] for i in c) == 2 and len(c) == 1, c)
         self.vaciar()
         self.ir(CREMA)
+        if not complemento_activo():  # 1 unidad = 1 crema sola
+            self.agregar(1, False)
+            c = self.carrito()
+            self.chequear("carrito_1_unidad", len(c) == 1 and c[0]["q"] == 1 and "_sq_bundle" not in c[0]["p"], c)
+            self.ir("/cart")
+            self.foto(self.pag, "carrito")
+            self.chequear("carrito_sin_desborde", self.desborde() <= 0, self.desborde())
+            self.vaciar()
+            return
         self.agregar(1, True)
         c = self.carrito()
         principal = [i for i in c if "_sq_bundle" not in i["p"]]

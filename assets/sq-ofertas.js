@@ -30,7 +30,8 @@
      ${{amount_no_decimals_with_comma_separator}} -> $24.990 (punto de miles, sin decimales). Siempre se
      redondea a pesos enteros. */
   function fmt(pesos) {
-    var formato = (window.theme && window.theme.settings && window.theme.settings.money_with_currency_format) ||
+    var formato =
+      (window.theme && window.theme.settings && window.theme.settings.money_with_currency_format) ||
       '${{amount_no_decimals_with_comma_separator}}';
     var m = formato.match(/\{\{\s*(\w+)\s*\}\}/);
     var tipo = m ? m[1] : 'amount_no_decimals_with_comma_separator';
@@ -447,7 +448,7 @@
           antes.textContent = fmt(tachado);
           antes.hidden = !(tachado > total);
         }
-        if (ah) ah.textContent = 'Ahorras ' + fmt(ahorro);
+        if (ah) ah.textContent = (ah.getAttribute('data-texto') || 'Ahorras {ahorro}').replace('{ahorro}', fmt(ahorro));
       });
       this.refrescar();
     }
@@ -470,8 +471,7 @@
          del nivel (el pago saldría sin el descuento que muestra la cinta). Con código se oculta siempre. */
       if (this.form) {
         var u = this.unidades();
-        var conRegalo =
-          this.dataset.ocultarComprarAhora === 'true' && !!this.dataset.regalo && u >= this.desde();
+        var conRegalo = this.dataset.ocultarComprarAhora === 'true' && !!this.dataset.regalo && u >= this.desde();
         var conCodigo = niveles(this.mapaCodigos()).some(function (nv) {
           return u >= nv.min;
         });

@@ -49,10 +49,7 @@
             {%- if section.settings.texto != blank -%}
               <div class="sq-of-seccion__texto rte">{{ section.settings.texto }}</div>
             {%- endif -%}
-            {%- render 'sq-cuotas',
-              precio: precio,
-              uid: section.id
-            -%}
+            {%- render 'sq-cuotas', precio: precio, uid: section.id -%}
             {%- render 'sq-ofertas-cantidad',
               product: producto,
               cfg: section.settings,
@@ -136,7 +133,7 @@
       "step": 1,
       "unit": "%",
       "default": 20,
-          "info": "Se muestra como '2ª al X %'. Shopify cobra la mitad parejo sobre las 2 (20 % → descuento automático de 10 % con mínimo 2 unidades)."
+      "info": "Se muestra como '2ª al X %'. Shopify cobra la mitad parejo sobre las 2 (20 % → descuento automático de 10 % con mínimo 2 unidades)."
     },
     {
       "type": "text",
@@ -151,8 +148,26 @@
       "default": "{unidad} dcto. en la 2ª",
       "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
     },
-    { "type": "text", "id": "n2_texto", "label": "Texto principal (2 unidades)", "default": "2 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
-    { "type": "inline_richtext", "id": "n2_beneficio", "label": "Texto explicativo (2 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+    {
+      "type": "text",
+      "id": "n2_texto",
+      "label": "Texto principal (2 unidades)",
+      "default": "2 unidades",
+      "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+    },
+    {
+      "type": "text",
+      "id": "n2_texto_ahorro",
+      "label": "Texto del ahorro (2 unidades)",
+      "default": "Ahorras {ahorro}",
+      "info": "Línea verde. {ahorro} = ahorro total en pesos."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "n2_beneficio",
+      "label": "Texto explicativo (2 unidades)",
+      "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+    },
     { "type": "image_picker", "id": "n2_imagen", "label": "2 unidades: foto" },
     {
       "type": "range",
@@ -163,7 +178,7 @@
       "step": 1,
       "unit": "%",
       "default": 25,
-          "info": "Se muestra como '3ª al Y %'. Shopify cobra (2ª + 3ª) / 3 parejo sobre las 3 (20 + 25 → descuento automático de 15 % con mínimo 3 unidades)."
+      "info": "Se muestra como '3ª al Y %'. Shopify cobra (2ª + 3ª) / 3 parejo sobre las 3 (20 + 25 → descuento automático de 15 % con mínimo 3 unidades)."
     },
     {
       "type": "text",
@@ -178,11 +193,32 @@
       "default": "{unidad} dcto. en la 3ª",
       "info": "Texto de la cinta inclinada en la esquina. Marcadores: {unidad} = ahorro en esa unidad (20 % o $5.000), {descuento} = valor del descuento, {ahorro} = ahorro total. Vacío = sin cinta."
     },
-    { "type": "text", "id": "n3_texto", "label": "Texto principal (3 unidades)", "default": "3 unidades", "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
-    { "type": "inline_richtext", "id": "n3_beneficio", "label": "Texto explicativo (3 unidades)", "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total." },
+    {
+      "type": "text",
+      "id": "n3_texto",
+      "label": "Texto principal (3 unidades)",
+      "default": "3 unidades",
+      "info": "Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+    },
+    {
+      "type": "text",
+      "id": "n3_texto_ahorro",
+      "label": "Texto del ahorro (3 unidades)",
+      "default": "Ahorras {ahorro}",
+      "info": "Línea verde. {ahorro} = ahorro total en pesos."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "n3_beneficio",
+      "label": "Texto explicativo (3 unidades)",
+      "info": "Bajo el texto principal. Marcadores: {unidad} = descuento de esa unidad (20 %), {descuento} = valor del descuento, {ahorro} = ahorro total."
+    },
     { "type": "image_picker", "id": "n3_imagen", "label": "3 unidades: foto" },
     { "type": "header", "content": "4 a 6 unidades (solo carrito)" },
-    { "type": "paragraph", "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6." },
+    {
+      "type": "paragraph",
+      "content": "Shopify cobra un % parejo: para que la 3ª en adelante salga al mismo %, cada cantidad lleva su código (4 u. 17,5 %, 5 u. 19 %, 6 u. 20 %). No se muestran como opción; el carrito los pone solo. Con más de 6 queda el de 6."
+    },
     { "type": "text", "id": "n4_descuento", "label": "Código para 4 unidades" },
     { "type": "text", "id": "n5_descuento", "label": "Código para 5 unidades" },
     { "type": "text", "id": "n6_descuento", "label": "Código para 6 unidades" },
