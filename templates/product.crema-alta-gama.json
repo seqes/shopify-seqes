@@ -165,7 +165,7 @@
         "seqes_it_shipping": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "Despacho gratis en compras sobre $50.000",
+            "text": "Despacho gratis en compras sobre $40.000",
             "link": "",
             "link_text": "",
             "link_asset": "",
