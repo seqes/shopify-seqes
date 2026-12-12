@@ -205,7 +205,7 @@
         "heading_W3FrTx": {
           "type": "heading",
           "settings": {
-            "text": "Dos productos: Piel sensible sana.",
+            "text": "Un producto: Piel sensible sana.",
             "heading_size": "h1-large"
           }
         },
@@ -223,27 +223,18 @@
             "text": "<p></p><p>Formulados para bebés desde el primer día. Dermatológicamente testeados, con activos biotecnológicos chilenos y más de 95 % de origen natural.</p><p></p>",
             "description_size": "medium"
           }
-        },
-        "button_3aDeP9": {
-          "type": "button",
-          "settings": {
-            "button_text": "Jabón & Champú",
-            "button_link": "",
-            "button_outline": false
-          }
         }
       },
       "block_order": [
         "subheading_VrU4YN",
         "heading_W3FrTx",
         "button_VhdHLg",
-        "text_BBjXUJ",
-        "button_3aDeP9"
+        "text_BBjXUJ"
       ],
       "name": "Image with text overlay",
       "settings": {
         "section_width": "full-width-row-full",
-        "image": "shopify://shop_images/IMG_0559.jpg",
+        "image": "shopify://shop_images/IMG_0583.jpg",
         "image_parallax": false,
         "desktop_height": "desktop-height-550",
         "mobile_height": "mobile-height-500",
