@@ -1153,6 +1153,91 @@
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
+    },
+    "seqes_ingredientes_scroll": {
+      "type": "seqes-ingredientes-scroll",
+      "blocks": {
+        "ing_0": {
+          "type": "ingrediente",
+          "settings": {
+            "nombre": "Células madre de alerce",
+            "texto": "Activo estrella, obtenido por biotecnología",
+            "lado": "der",
+            "x": 72,
+            "y": 40
+          }
+        },
+        "ing_1": {
+          "type": "ingrediente",
+          "settings": {
+            "nombre": "Aceite de almendras",
+            "texto": "Emoliente natural",
+            "lado": "izq",
+            "x": 28,
+            "y": 52
+          }
+        },
+        "ing_2": {
+          "type": "ingrediente",
+          "settings": {
+            "nombre": "Manteca de karité",
+            "texto": "Emoliente vegetal",
+            "lado": "der",
+            "x": 72,
+            "y": 65
+          }
+        },
+        "ing_3": {
+          "type": "ingrediente",
+          "settings": {
+            "nombre": "Glicerina vegetal e Hydrovance",
+            "texto": "Hidratación",
+            "lado": "izq",
+            "x": 28,
+            "y": 78
+          }
+        }
+      },
+      "block_order": [
+        "ing_0",
+        "ing_1",
+        "ing_2",
+        "ing_3"
+      ],
+      "settings": {
+        "kicker": "Seqes Sensitive Baby",
+        "titulo_intro": "¿Qué hay dentro de nuestra crema?",
+        "titulo": "Ingredientes principales",
+        "cierre": "Más de 95 % de ingredientes de origen natural.",
+        "descripcion": "El envase de la crema se abre y muestra sus ingredientes principales",
+        "prefijo": "seqes-ingredientes-f_",
+        "cuadros": 150,
+        "fondo": "#0a2f2f"
+      }
+    },
+    "ola_ingredientes_arriba": {
+      "type": "section-divider",
+      "settings": {
+        "shape": "waves_3",
+        "flip_horizontal": false,
+        "flip_vertical": false,
+        "shape_color": "#0a2f2f",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "ola_ingredientes_abajo": {
+      "type": "section-divider",
+      "settings": {
+        "shape": "waves_3",
+        "flip_horizontal": false,
+        "flip_vertical": true,
+        "shape_color": "#0a2f2f",
+        "background_color": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
@@ -1167,6 +1252,9 @@
     "before_after_image_Qf9kMC",
     "text_with_icons_q7yjEd",
     "testimonials_3eWjHg",
+    "ola_ingredientes_arriba",
+    "seqes_ingredientes_scroll",
+    "ola_ingredientes_abajo",
     "ingredients_gallery",
     "logo_list_7UUDBA",
     "collapsible_content_KNxP6C",

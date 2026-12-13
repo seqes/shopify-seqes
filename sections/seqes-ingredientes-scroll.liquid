@@ -1,0 +1,198 @@
+{%- comment -%}
+  Seqes · ingredientes con scroll (Rai, 2026-12-13). El envase de la crema se desarma al bajar y se arma al subir:
+  una secuencia de cuadros (video) guardada en Contenido > Archivos que el scroll recorre en un canvas.
+  Archivos: <prefijo>0001.jpg ... <prefijo>NNNN.jpg (4 digitos). Sin movimiento reducido o sin JS: imagen final.
+  Prototipo y scripts: AIOS areas/marketing/files/outputs/2026-12-13_web-capas-scroll/.
+{%- endcomment -%}
+{%- liquid
+  assign n = section.settings.cuadros | default: 150
+  assign primero = section.settings.prefijo | append: '0001.jpg' | file_url
+  assign ultimo_num = n | prepend: '000' | slice: -4, 4
+  assign ultimo = section.settings.prefijo | append: ultimo_num | append: '.jpg' | file_url
+-%}
+{%- style -%}
+  /* un solo color plano en toda la seccion: los bordes no tienen degradado y calzan con las olas (Rai, 2026-12-13) */
+  .sq-ing-{{ section.id }} { --sq-fondo: {{ section.settings.fondo }}; background: var(--sq-fondo); color: #fff; }
+  .sq-ing-{{ section.id }} .sq-ing__intro, .sq-ing-{{ section.id }} .sq-ing__cierre { min-height: 50vh; display: grid; place-items: center;
+    text-align: center; padding: 10vh 8vw; }
+  .sq-ing-{{ section.id }} .sq-ing__intro h2, .sq-ing-{{ section.id }} .sq-ing__cierre h2 { color: #fff; max-width: 22ch; margin: 0 auto; }
+  .sq-ing-{{ section.id }} .sq-ing__kicker { color: #C1E4D7; letter-spacing: .08em; text-transform: uppercase; font-size: 1.3rem; margin: 0 0 1rem; }
+  .sq-ing-{{ section.id }} .sq-ing__recorrido { position: relative; height: 420vh; }
+  .sq-ing-{{ section.id }} .sq-ing__escena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+    background: var(--sq-fondo); }
+  /* escritorio: frasco centrado en la vertical, mismo espacio sobre la bomba que bajo la base (~13 %), Rai 2026-12-13 */
+  .sq-ing-{{ section.id }} .sq-ing__marco { position: absolute; left: 50%; top: 50.5%; aspect-ratio: 16 / 9;
+    width: min(100vw, calc(89svh * 16 / 9)); transform: translate(-50%, -50%); }
+  .sq-ing-{{ section.id }} canvas, .sq-ing-{{ section.id }} .sq-ing__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect; }
+  .sq-ing-{{ section.id }} .sq-ing__titulo { position: absolute; left: 6vw; top: 13svh; max-width: 14ch; text-align: left; line-height: 1.1; margin: 0; color: #fff; opacity: 0; }
+  .sq-ing-{{ section.id }} .sq-ing__item { position: absolute; opacity: 0; transform: translateY(12px); pointer-events: none; }
+  .sq-ing-{{ section.id }} .sq-ing__item b { display: block; font-size: clamp(1.5rem, 1.5vw, 2.1rem); font-weight: 600; white-space: nowrap; }
+  .sq-ing-{{ section.id }} .sq-ing__item span { display: block; font-size: clamp(1.2rem, 1vw, 1.45rem); color: #C1E4D7; margin-top: .3rem; max-width: 18ch; line-height: 1.35; }
+  .sq-ing-{{ section.id }} .sq-ing__item::before { content: ""; position: absolute; top: .8em; height: 1px; width: 7vw; background: #6DC6AE; }
+  .sq-ing-{{ section.id }} .sq-ing__item--der { text-align: left; }
+  .sq-ing-{{ section.id }} .sq-ing__item--der::before { right: calc(100% + .6rem); }
+  .sq-ing-{{ section.id }} .sq-ing__item--izq { text-align: right; }
+  .sq-ing-{{ section.id }} .sq-ing__item--izq span { margin-left: auto; }
+  .sq-ing-{{ section.id }} .sq-ing__item--izq::before { left: calc(100% + .6rem); }
+  /* celular: el cuadro se acerca a la banda central y los nombres pasan a una lista 2x2 abajo */
+  @media screen and (max-width: 860px) {
+    .sq-ing-{{ section.id }} .sq-ing__marco { width: 210vw; top: 44%; }
+    .sq-ing-{{ section.id }} .sq-ing__titulo { top: 5vh; left: 0; right: 0; max-width: none; text-align: center; padding: 0 6vw; }
+    .sq-ing-{{ section.id }} .sq-ing__lista { position: absolute; left: 6vw; right: 6vw; bottom: 4vh; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
+    .sq-ing-{{ section.id }} .sq-ing__item { position: static; text-align: left; }
+    .sq-ing-{{ section.id }} .sq-ing__item::before { display: none; }
+    .sq-ing-{{ section.id }} .sq-ing__item b { white-space: normal; font-size: 1.5rem; }
+    .sq-ing-{{ section.id }} .sq-ing__item span { margin-left: 0; font-size: 1.2rem; }
+  }
+
+  /* celular compacto (Rai, 2026-12-13): titulo, frasco y lista juntos y centrados en la pantalla */
+  @media screen and (max-width: 860px) {
+    .sq-ing-{{ section.id }} .sq-ing__escena { display: flex; flex-direction: column; justify-content: center; }
+    .sq-ing-{{ section.id }} .sq-ing__titulo { position: static; order: 1; margin: 0 6vw 1.2rem; }
+    .sq-ing-{{ section.id }} .sq-ing__marco { position: relative; order: 2; left: auto; top: auto; transform: none; flex: none;
+      width: 210vw; margin-left: -55vw; }
+    .sq-ing-{{ section.id }} .sq-ing__lista { position: static; order: 3; margin: .6rem 6vw 0; }
+  }
+  /* sin movimiento: la imagen final con todo a la vista */
+  @media (prefers-reduced-motion: reduce) {
+    .sq-ing-{{ section.id }} .sq-ing__recorrido { height: auto; }
+    .sq-ing-{{ section.id }} .sq-ing__escena { position: relative; }
+    .sq-ing-{{ section.id }} .sq-ing__titulo, .sq-ing-{{ section.id }} .sq-ing__item { opacity: 1; transform: none; }
+    .sq-ing-{{ section.id }} canvas { display: none; }
+    .sq-ing-{{ section.id }} .sq-ing__escena { height: auto; overflow: visible; display: flex; flex-direction: column; }
+    .sq-ing-{{ section.id }} .sq-ing__marco { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; }
+    .sq-ing-{{ section.id }} .sq-ing__titulo { position: static; order: -1; margin: 2rem 6vw 1rem; max-width: none; }
+    .sq-ing-{{ section.id }} .sq-ing__lista { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 1.2rem; margin: 1.5rem 6vw 2rem; }
+    .sq-ing-{{ section.id }} .sq-ing__item { position: static; text-align: left; }
+    .sq-ing-{{ section.id }} .sq-ing__item::before { display: none; }
+    .sq-ing-{{ section.id }} .sq-ing__item span { margin-left: 0; }
+  }
+{%- endstyle -%}
+
+<div class="sq-ing-{{ section.id }}">
+  {%- if section.settings.titulo_intro != blank -%}
+    <div class="sq-ing__intro"><div>
+      {%- if section.settings.kicker != blank -%}<p class="sq-ing__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="h1">{{ section.settings.titulo_intro }}</h2>
+    </div></div>
+  {%- endif -%}
+  <section class="sq-ing__recorrido" aria-label="{{ section.settings.descripcion | escape }}" data-sq-ing
+    data-n="{{ n }}" data-primero="{{ primero }}" data-prefijo="{{ section.settings.prefijo | escape }}">
+    <div class="sq-ing__escena">
+      <div class="sq-ing__marco" data-marco>
+        <img class="sq-ing__poster" src="{{ ultimo }}" width="1920" height="1080" alt="{{ section.settings.descripcion | escape }}" loading="lazy" data-poster>
+        <canvas data-lienzo aria-hidden="true"></canvas>
+      </div>
+      <h2 class="sq-ing__titulo h2" data-titulo>{{ section.settings.titulo }}</h2>
+      <div class="sq-ing__lista" data-lista>
+        {%- for block in section.blocks -%}
+          <div class="sq-ing__item sq-ing__item--{{ block.settings.lado }}" {{ block.shopify_attributes }}
+            data-item data-x="{{ block.settings.x }}" data-y="{{ block.settings.y }}" data-desde="{{ forloop.index0 | times: 7 | plus: 55 }}">
+            <b>{{ block.settings.nombre }}</b>{%- if block.settings.texto != blank -%}<span>{{ block.settings.texto }}</span>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- if section.settings.cierre != blank -%}
+    <div class="sq-ing__cierre"><h2 class="h1">{{ section.settings.cierre }}</h2></div>
+  {%- endif -%}
+</div>
+
+<script>
+  (() => {
+    const sec = document.querySelector('.sq-ing-{{ section.id }} [data-sq-ing]');
+    if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const N = +sec.dataset.n, base = sec.dataset.primero, pref = sec.dataset.prefijo;
+    const url = (i) => base.replace(pref + '0001.jpg', pref + String(i + 1).padStart(4, '0') + '.jpg');
+    const marco = sec.querySelector('[data-marco]'), lienzo = sec.querySelector('[data-lienzo]'), poster = sec.querySelector('[data-poster]'), ctx = lienzo.getContext('2d');
+    const items = [...sec.querySelectorAll('[data-item]')], titulo = sec.querySelector('[data-titulo]');
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tramo = (p, a, b) => clamp((p - a) / (b - a));
+    const suave = (x) => x * x * (3 - 2 * x), celular = () => matchMedia('(max-width: 860px)').matches;
+    const cuadros = new Array(N);
+    let cargados = false;
+    // los cuadros se piden cuando la seccion se acerca a la pantalla, no al abrir la pagina
+    const cargar = () => { if (cargados) return; cargados = true;
+      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = url(i); cuadros[i] = im; }
+      // el poster (imagen final) se oculta solo cuando llega el primer cuadro; si el cuadro 0 falla, queda el poster
+      cuadros[0].onload = () => { poster.style.display = 'none'; dibujar(actual); };
+      cuadros[0].onerror = () => { lienzo.style.display = 'none'; }; };
+    const ubicar = () => { for (const e of items) {
+      if (celular()) { sec.querySelector('[data-lista]').appendChild(e); e.style.cssText = ''; continue; }
+      marco.appendChild(e); e.style.position = 'absolute'; e.style.top = e.dataset.y + '%';
+      if (e.classList.contains('sq-ing__item--der')) { e.style.left = e.dataset.x + '%'; e.style.right = ''; }
+      else { e.style.right = (100 - e.dataset.x) + '%'; e.style.left = ''; } } };
+    const medirLienzo = () => { const d = Math.min(devicePixelRatio, 2); lienzo.width = lienzo.clientWidth * d; lienzo.height = lienzo.clientHeight * d; };
+    let objetivo = 0, actual = 0, activo = false, corriendo = false;
+    const dibujar = (p) => {
+      const v = suave(tramo(p, 0.05, 0.6)), i0 = Math.round(v * (N - 1));
+      // si el cuadro que toca aun no llega, se dibuja el mas cercano que si cargo
+      const listo = (k) => { const im = cuadros[k]; return im && im.complete && im.naturalWidth ? im : null; };
+      let im = null;
+      for (let d = 0; d < N && !im; d++) im = listo(i0 - d) || listo(i0 + d);
+      if (im) ctx.drawImage(im, 0, 0, lienzo.width, lienzo.height);
+      for (const e of items) { const a = +e.dataset.desde / 100, k = suave(tramo(p, a, a + 0.08));
+        e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 12}px)`; }
+      titulo.style.opacity = suave(tramo(p, 0.5, 0.6));
+    };
+    const bucle = () => { actual += (objetivo - actual) * 0.15; dibujar(actual);
+      corriendo = activo || Math.abs(objetivo - actual) > 0.001; if (corriendo) requestAnimationFrame(bucle); };
+    const medir = () => { const r = sec.getBoundingClientRect(); objetivo = clamp(-r.top / (r.height - innerHeight));
+      if (!corriendo) { corriendo = true; requestAnimationFrame(bucle); } };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) cargar(); }, { rootMargin: '150% 0px' }).observe(sec);
+    new IntersectionObserver(([e]) => { activo = e.isIntersecting; if (activo) medir(); }).observe(sec);
+    ubicar(); medirLienzo();
+    addEventListener('resize', () => { ubicar(); medirLienzo(); dibujar(actual); });
+    addEventListener('scroll', medir, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Seqes ingredientes",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Texto chico sobre el titulo", "default": "Seqes Sensitive Baby" },
+    { "type": "text", "id": "titulo_intro", "label": "Titulo de entrada", "default": "¿Qué hay dentro de nuestra crema?" },
+    { "type": "text", "id": "titulo", "label": "Titulo sobre el frasco abierto", "default": "Ingredientes principales" },
+    { "type": "text", "id": "cierre", "label": "Frase de cierre", "default": "Más de 95 % de ingredientes de origen natural." },
+    { "type": "text", "id": "descripcion", "label": "Descripcion para lectores de pantalla", "default": "El envase de la crema se abre y muestra sus ingredientes principales" },
+    { "type": "header", "content": "Cuadros del video" },
+    { "type": "text", "id": "prefijo", "label": "Prefijo de los archivos", "default": "seqes-ingredientes-f_", "info": "En Contenido > Archivos: prefijo0001.jpg, prefijo0002.jpg..." },
+    { "type": "number", "id": "cuadros", "label": "Cantidad de cuadros", "default": 150 },
+    { "type": "color", "id": "fondo", "label": "Fondo (plano, igual al borde del video)", "default": "#0a2f2f", "info": "Usa el mismo color en las olas de arriba y abajo." }
+  ],
+  "blocks": [
+    {
+      "type": "ingrediente",
+      "name": "Ingrediente",
+      "settings": [
+        { "type": "text", "id": "nombre", "label": "Nombre", "default": "Ingrediente" },
+        { "type": "text", "id": "texto", "label": "Descripcion corta" },
+        { "type": "select", "id": "lado", "label": "Lado (escritorio)", "default": "der",
+          "options": [ { "value": "izq", "label": "Izquierda" }, { "value": "der", "label": "Derecha" } ] },
+        { "type": "range", "id": "x", "label": "Posicion horizontal (% del cuadro)", "min": 0, "max": 100, "step": 1, "default": 72 },
+        { "type": "range", "id": "y", "label": "Posicion vertical (% del cuadro)", "min": 0, "max": 100, "step": 1, "default": 50 }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Seqes ingredientes",
+      "blocks": [
+        { "type": "ingrediente", "settings": { "nombre": "Células madre de alerce", "texto": "Activo estrella, obtenido por biotecnología", "lado": "der", "x": 72, "y": 40 } },
+        { "type": "ingrediente", "settings": { "nombre": "Aceite de almendras", "texto": "Emoliente natural", "lado": "izq", "x": 28, "y": 52 } },
+        { "type": "ingrediente", "settings": { "nombre": "Manteca de karité", "texto": "Emoliente vegetal", "lado": "der", "x": 72, "y": 65 } },
+        { "type": "ingrediente", "settings": { "nombre": "Glicerina vegetal e Hydrovance", "texto": "Hidratación", "lado": "izq", "x": 28, "y": 78 } }
+      ]
+    }
+  ]
+}
+{% endschema %}
