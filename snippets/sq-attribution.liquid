@@ -1,33 +1,37 @@
 {% doc %}
-  Guarda el primer y el ultimo contacto de la visita (UTM, ID de clic, referente, pagina de entrada)
-  y los IDs de GA4, y los escribe como atributos privados del carro (prefijo __sq_) para que lleguen
-  al pedido (order.customAttributes). Los atributos con __ no se ven en el checkout ni en Liquid.
+  Escribe en el carro, y de ahi en el pedido (Informacion adicional), solo los cinco UTM de la visita en que se
+  compra: utm_source, utm_medium, utm_campaign, utm_content y utm_term (Rai, 2026-12-12). Los IDs de clic y de
+  GA4, la pagina de entrada y el primer contacto no van al pedido: eso se mira en GA4.
 
-  Respeta el consentimiento de Shopify (Customer Privacy API): sin permiso de analitica no guarda
-  ni envia nada; sin permiso de marketing omite los IDs de clic y de anuncio.
+  - Llega con UTM: van tal cual. Llega desde otro sitio sin UTM: source = dominio, medium = referral.
+  - Entra directo: source = (direct), medium = (none), aunque dias antes haya llegado por un anuncio.
+  - La visita termina con 30 minutos sin actividad (igual que la sesion de GA4) o al llegar por otra fuente.
+  - Los que vienen vacios no se escriben. Volver del pago o de paginas internas (administrador de Meta, admin de
+    Shopify, Tailscale) no cuenta como fuente.
 
-  El boton de pago dinamico ("Comprar ahora") crea su propio checkout sin pasar por el carro, asi
-  que la atribucion tambien va como propiedades privadas de linea (_sq_first, _sq_last, _sq_ga_cid).
-  Esos inputs quedan deshabilitados y solo se habilitan al tocar ese boton, para que el alta normal
-  al carro no parta la misma variante en dos lineas (el carro ya lleva los atributos __sq_).
-  Desde 2026-12-04 sq-ofertas.js intercepta el boton sin marca: pasa por el carro, saca esas propiedades de la
-  linea y escribe los atributos con window.sqAtributosCarro() antes de ir al pago. Las propiedades de linea
-  quedan solo de respaldo para un boton de marca (Shop Pay u otro), que no se puede interceptar.
+  Respeta el consentimiento de Shopify (Customer Privacy API): sin permiso de analitica no guarda ni envia nada.
 
-  @param {string} ga_stream - ID de medicion de GA4 sin el prefijo G-, para leer la cookie de sesion
+  sq-ofertas.js intercepta "Comprar ahora" sin marca y lo pasa por el carro con window.sqAtributosCarro(). Un boton
+  de marca (Shop Pay u otro) no se puede interceptar y crea su pago sin el carro: para ese caso los UTM van como
+  propiedades privadas de linea (_utm_*), deshabilitadas salvo al tocar ese boton, para que el alta normal al carro
+  no parta la misma variante en dos lineas.
 
   @example
-  {% render 'sq-attribution', ga_stream: 'GYECVBNCGG' %}
+  {% render 'sq-attribution' %}
 {% enddoc %}
 <script>
   (function () {
-    var KEY = 'sq_attr';
-    var SYNC = 'sq_attr_sync';
-    var VENTANA = 30 * 864e5;
-    var GA_STREAM = {{ ga_stream | json }};
+    var KEY = 'sq_utm';
+    var SYNC = 'sq_utm_sync';
+    var VISITA = 30 * 60 * 1000;
     var CART_ITEMS = {{ cart.item_count | default: 0 }};
-    var CLICKS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'ttclid', 'msclkid'];
-    var NO_REFERENTES = /(mercadopago|mercadolibre|webpay|transbank|flow\.cl|khipu|paypal|shopify\.com|shop\.app)/i;
+    var hayCarro = CART_ITEMS > 0;
+    var DIRECTA = { utm_source: '(direct)', utm_medium: '(none)' };
+    var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    /* Atributos de la version anterior: se borran de los carros que aun los tengan. */
+    var ANTERIORES = ['__sq_first', '__sq_last', '__sq_ga_cid', '__sq_ga_sid'];
+    var NO_REFERENTES =
+      /(mercadopago|mercadolibre|webpay|transbank|flow\.cl|khipu|paypal|shopify\.com|shop\.app|adsmanager\.facebook\.com|business\.facebook\.com|\.ts\.net$)/i;
 
     function leer(k) {
       try {
@@ -45,90 +49,74 @@
       var m = document.cookie.match(new RegExp('(?:^|; )' + nombre + '=([^;]*)'));
       return m ? decodeURIComponent(m[1]) : '';
     }
-    function corto(v) {
-      return v ? String(v).slice(0, 255) : '';
-    }
 
-    var p = new URLSearchParams(location.search);
-    var clic = '';
-    for (var i = 0; i < CLICKS.length; i++) {
-      if (p.get(CLICKS[i])) {
-        clic = CLICKS[i] + ':' + p.get(CLICKS[i]);
-        break;
-      }
-    }
+    /* Un "?" de mas en los parametros del anuncio ("??utm_source=..." o "?%3Futm_source=...") dejaria fuera el primer
+       UTM. Si un UTM viene dos veces gana el primero (el del anuncio; Meta agrega el suyo al final). */
+    var p = new URLSearchParams(location.search.replace(/([?&])(?:\?|%3F)+/gi, '$1'));
+    /* Una pestana recargada o reabierta (descartada en el celular, restauracion de sesion, "atras" sin bfcache) trae
+       otra vez la URL del anuncio: si la visita ya vencio, no cuenta como un clic nuevo. */
+    var reabierta = false;
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      reabierta = !!nav && (nav.type === 'reload' || nav.type === 'back_forward');
+    } catch (e) {}
     var referente = '';
     try {
       var r = document.referrer ? new URL(document.referrer) : null;
       if (r && r.hostname !== location.hostname && !NO_REFERENTES.test(r.hostname)) referente = r.hostname;
     } catch (e) {}
     var ahora = Date.now();
-    var conParametros = p.get('utm_source') || p.get('utm_medium') || p.get('utm_campaign') || clic;
-    var landing = corto(location.pathname);
 
     function permisos() {
       var cp = window.Shopify && window.Shopify.customerPrivacy;
-      if (!cp || typeof cp.analyticsProcessingAllowed !== 'function') return { analitica: true, marketing: true };
-      return { analitica: !!cp.analyticsProcessingAllowed(), marketing: !!cp.marketingAllowed() };
+      return !cp || typeof cp.analyticsProcessingAllowed !== 'function' || !!cp.analyticsProcessingAllowed();
     }
 
-    function registrarToque(perm) {
-      var toque = null;
-      if (conParametros || referente) {
-        toque = {
-          source: corto(p.get('utm_source') || referente),
-          medium: corto(p.get('utm_medium') || (conParametros ? '' : 'referral')),
-          campaign: corto(p.get('utm_campaign')),
-          content: corto(p.get('utm_content')),
-          term: corto(p.get('utm_term')),
-          utm_id: corto(p.get('utm_id')),
-          click: perm.marketing ? corto(clic) : '',
-          ad: perm.marketing ? corto(p.get('sq_ad')) : '',
-          exp: corto(p.get('sq_exp')),
-          landing: landing,
-          ts: new Date(ahora).toISOString(),
-        };
-      }
+    function registrarVisita() {
       var st = leer(KEY) || {};
-      var inicio = st.ft ? Date.parse(st.ft.ts) : NaN;
-      var vencido = !st.ft || isNaN(inicio) || ahora - inicio > VENTANA;
-      if (vencido) {
-        st.ft = toque || { source: '(direct)', medium: '(none)', landing: landing, ts: new Date(ahora).toISOString() };
-        st.lt = toque || null;
-      } else if (toque) {
-        st.lt = toque;
+      var deUrl = {};
+      if (reabierta && st.visto && !(ahora - st.visto <= VISITA)) {
+        p = new URLSearchParams();
+        referente = '';
+        st.utm = DIRECTA;
+        st.visto = ahora;
+        return guardar(KEY, st);
       }
-      if (toque || vencido) guardar(KEY, st);
-      return st;
+      UTM.forEach(function (k) {
+        if (p.get(k)) deUrl[k] = p.get(k).slice(0, 255);
+      });
+      if (Object.keys(deUrl).length) {
+        if (!deUrl.utm_source && referente) deUrl.utm_source = referente;
+        st.utm = deUrl;
+      } else if (referente) {
+        st.utm = { utm_source: referente, utm_medium: 'referral' };
+      } else if (!st.utm || !(ahora - st.visto <= VISITA)) {
+        st.utm = DIRECTA;
+      }
+      st.visto = ahora;
+      guardar(KEY, st);
     }
 
-    function atributos(st, perm) {
-      var ft = Object.assign({}, st.ft || {});
-      var lt = Object.assign({}, st.lt || st.ft || {});
-      if (!perm.marketing) {
-        ft.click = ft.ad = lt.click = lt.ad = '';
-      }
-      var ga = cookie('_ga').split('.');
-      var gs = cookie('_ga_' + GA_STREAM);
-      var sid = (gs.match(/^GS2\.\d+\.s(\d+)/) || gs.match(/^GS1\.\d+\.(\d+)/) || [])[1] || '';
-      return {
-        __sq_first: JSON.stringify(ft),
-        __sq_last: JSON.stringify(lt),
-        __sq_ga_cid: ga.length >= 4 ? ga.slice(-2).join('.') : '',
-        __sq_ga_sid: sid,
-      };
+    /* null borra el atributo del carro: un UTM vacio no aparece en el pedido. */
+    function atributos() {
+      var utm = (leer(KEY) || {}).utm || {};
+      var a = {};
+      UTM.forEach(function (k) {
+        a[k] = utm[k] || null;
+      });
+      ANTERIORES.forEach(function (k) {
+        a[k] = null;
+      });
+      return a;
     }
-
-    var PROPIEDADES = { _sq_first: '__sq_first', _sq_last: '__sq_last', _sq_ga_cid: '__sq_ga_cid' };
 
     function rellenarFormulario(form, habilitar) {
       if (!listo || !form || !form.matches || !form.matches('form[action*="/cart/add"]')) return;
-      var perm = permisos();
-      var a = perm.analitica ? atributos(leer(KEY) || {}, perm) : null;
-      Object.keys(PROPIEDADES).forEach(function (prop) {
-        var nombre = 'properties[' + prop + ']';
+      var a = permisos() ? atributos() : {};
+      UTM.forEach(function (k) {
+        var nombre = 'properties[_' + k + ']';
         var input = form.querySelector('input[name="' + nombre + '"]');
-        if (!a) {
+        if (!a[k]) {
           if (input) input.remove();
           return;
         }
@@ -138,7 +126,7 @@
           input.name = nombre;
           form.appendChild(input);
         }
-        input.value = a[PROPIEDADES[prop]];
+        input.value = a[k];
         input.disabled = !habilitar;
       });
     }
@@ -184,9 +172,8 @@
         pendiente = pendiente || forzar;
         return;
       }
-      var perm = permisos();
-      if (!perm.analitica) return;
-      var a = atributos(leer(KEY) || {}, perm);
+      if (!permisos()) return;
+      var a = atributos();
       var firma = cookie('cart') + '|' + JSON.stringify(a);
       if (!forzar && leer(SYNC) === firma) return;
       var raiz = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
@@ -205,8 +192,7 @@
     function arrancar() {
       if (listo) return;
       listo = true;
-      var perm = permisos();
-      if (perm.analitica) registrarToque(perm);
+      if (permisos()) registrarVisita();
       rellenarTodos();
       if (pendiente) sincronizar(true);
       else if (CART_ITEMS > 0) sincronizar(false);
@@ -226,20 +212,38 @@
     }
 
     /* Para "Comprar ahora" de sq-ofertas.js, que pasa por el carrito antes del pago (Rai, 2026-12-04): entrega los
-       atributos __sq_* del carrito con el consentimiento de ahora, o null sin permiso de analítica. */
+       atributos utm_* del carrito con el consentimiento de ahora, o null sin permiso de analítica. */
     window.sqAtributosCarro = function () {
-      var perm = permisos();
-      if (!perm.analitica) return null;
-      if (!listo) registrarToque(perm);
-      return atributos(leer(KEY) || {}, perm);
+      if (!permisos()) return null;
+      if (!listo) registrarVisita();
+      return atributos();
     };
 
+    /* El tiempo con la pagina a la vista cuenta como actividad: se anota al dejarla. De fondo no cuenta: al volver a
+       una pestana olvidada mas de 30 minutos (o restaurada por el navegador) parte una visita directa. */
+    function alVolver() {
+      var st = listo && permisos() ? leer(KEY) : null;
+      if (!st || Date.now() - st.visto <= VISITA) return;
+      guardar(KEY, { utm: DIRECTA, visto: Date.now() });
+      rellenarTodos();
+      if (hayCarro) sincronizar(false);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'hidden') return alVolver();
+      var st = listo && permisos() ? leer(KEY) : null;
+      if (!st) return;
+      st.visto = Date.now();
+      guardar(KEY, st);
+    });
+    window.addEventListener('pageshow', function (ev) {
+      if (ev.persisted) alVolver();
+    });
     document.addEventListener('cart:item-added', function () {
+      hayCarro = true;
       sincronizar(true);
     });
     document.addEventListener('visitorConsentCollected', function () {
-      var perm = permisos();
-      if (perm.analitica) registrarToque(perm);
+      if (permisos()) registrarVisita();
       rellenarTodos();
       sincronizar(false);
     });

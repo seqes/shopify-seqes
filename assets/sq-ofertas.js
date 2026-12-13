@@ -117,17 +117,36 @@
 
   /* Códigos por cantidad (Rai, 2026-12-03). Un código de descuento no cambia solo: con PRUEBA2X puesto, subir
      a 3 unidades lo deja (sigue cumpliendo "2 o más") y no pone PRUEBA3X. Si los niveles están vinculados a
-     códigos, el carrito guarda el mapa en el atributo privado _sq_codigos ({producto: "2:CODIGO,3:CODIGO"}) y
+     códigos, el navegador guarda el mapa de este carrito ({producto: "2:CODIGO,3:CODIGO"}, localStorage) y
      después de cada cambio deja puesto el código del nivel más alto que se cumple. Solo toca los códigos de ese
      mapa: un código que escribió el cliente (newsletter, influencer) se mantiene. */
+  /* Hasta 2026-12-12 el mapa iba en este atributo del carrito y salía en el pedido (Rai: en el pedido solo los
+     UTM). Queda para leer carritos de antes y de respaldo si el navegador no deja usar localStorage. */
   var ATTR_CODIGOS = '_sq_codigos';
+  var KEY_CODIGOS = 'sq_codigos';
+
+  function idCarrito(cart) {
+    return String(cart.token || '').split('?')[0];
+  }
 
   function leerMapa(cart) {
+    var m = null;
     try {
-      var m = JSON.parse((cart.attributes || {})[ATTR_CODIGOS] || '{}');
-      return m && typeof m === 'object' ? m : {};
+      var g = JSON.parse(localStorage.getItem(KEY_CODIGOS) || 'null');
+      if (g && g.carrito === idCarrito(cart)) m = g.mapa;
+    } catch (e) {}
+    try {
+      m = m || JSON.parse((cart.attributes || {})[ATTR_CODIGOS] || '{}');
+    } catch (e) {}
+    return m && typeof m === 'object' ? m : {};
+  }
+
+  function guardarMapa(cart, mapa) {
+    try {
+      localStorage.setItem(KEY_CODIGOS, JSON.stringify({ carrito: idCarrito(cart), mapa: mapa }));
+      return true;
     } catch (e) {
-      return {};
+      return false;
     }
   }
 
@@ -147,12 +166,8 @@
      extra = {productoId: "2:COD,3:COD"} del bloque que acaba de agregar (se guarda en el mapa). */
   function ajustarCodigos(cart, extra) {
     var mapa = leerMapa(cart);
-    var mapaCambia = false;
     Object.keys(extra || {}).forEach(function (k) {
-      if (mapa[k] !== extra[k]) {
-        mapa[k] = extra[k];
-        mapaCambia = true;
-      }
+      mapa[k] = extra[k];
     });
     var ids = Object.keys(mapa);
     if (!ids.length) return Promise.resolve(false);
@@ -201,11 +216,13 @@
         .sort()
         .join(',');
     };
-    if (norm(nuevos) === norm(actuales) && !mapaCambia) return Promise.resolve(false);
+    var enAtributo = (cart.attributes || {})[ATTR_CODIGOS] || null;
+    var atributo = guardarMapa(cart, mapa) ? null : JSON.stringify(mapa);
+    if (norm(nuevos) === norm(actuales) && enAtributo === atributo) return Promise.resolve(false);
     var body = { discount: nuevos.join(',') };
-    if (mapaCambia) {
+    if (enAtributo !== atributo) {
       body.attributes = {};
-      body.attributes[ATTR_CODIGOS] = JSON.stringify(mapa);
+      body.attributes[ATTR_CODIGOS] = atributo;
     }
     return json(rutas().update, body);
   }
@@ -635,17 +652,13 @@
     if (of && of.aplicar) of.aplicar();
     var datos = new FormData(form);
     if (!datos.get('quantity')) datos.set('quantity', '1');
-    /* sq-attribution habilita al tocar este botón las propiedades de línea _sq_first/_sq_last/_sq_ga_cid, pensadas
-       para el pago directo. Aquí se pasa por el carrito: con ellas la misma crema quedaría en otra línea (Rai,
-       2026-12-04: 3 + 1 = dos líneas). Se sacan de la línea y van como atributos del carrito (__sq_*), que es
-       donde las lee el pedido cuando se compra por el carrito. */
+    /* sq-attribution habilita al tocar este botón las propiedades de línea _utm_*, pensadas para el pago directo.
+       Aquí se pasa por el carrito: con ellas la misma crema quedaría en otra línea (Rai, 2026-12-04: 3 + 1 = dos
+       líneas). Se sacan de la línea y los UTM van como atributos del carrito, con el consentimiento de ahora. */
     var atributos = {};
-    ['_sq_first', '_sq_last', '_sq_ga_cid'].forEach(function (k) {
-      var v = datos.get('properties[' + k + ']');
-      if (v) atributos['_' + k] = v;
-      datos.delete('properties[' + k + ']');
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+      datos.delete('properties[_' + k + ']');
     });
-    /* Los 4 atributos (también el ID de sesión de GA4) desde sq-attribution, con el consentimiento de ahora. */
     if (typeof window.sqAtributosCarro === 'function') {
       try {
         atributos = window.sqAtributosCarro() || {};

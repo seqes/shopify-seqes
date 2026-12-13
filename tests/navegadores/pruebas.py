@@ -523,4 +523,5 @@ def main():
     print("\nResumen:", sum(1 for r in resumen.values() if not r["fallas"]), "de", len(resumen), "perfiles sin fallas")
 
 
-main()
+if __name__ == "__main__":
+    main()
