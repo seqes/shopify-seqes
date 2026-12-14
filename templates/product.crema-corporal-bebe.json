@@ -1207,8 +1207,6 @@
       "settings": {
         "kicker": "Seqes Sensitive Baby",
         "titulo_intro": "¿Qué hay dentro de nuestra crema?",
-        "titulo": "Ingredientes principales",
-        "cierre": "Más de 95 % de ingredientes de origen natural.",
         "descripcion": "El envase de la crema se abre y muestra sus ingredientes principales",
         "prefijo": "seqes-ingredientes-f_",
         "cuadros": 150,

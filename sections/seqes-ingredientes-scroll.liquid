@@ -2,6 +2,8 @@
   Seqes · ingredientes con scroll (Rai, 2026-12-13). El envase de la crema se desarma al bajar y se arma al subir:
   una secuencia de cuadros (video) guardada en Contenido > Archivos que el scroll recorre en un canvas.
   Archivos: <prefijo>0001.jpg ... <prefijo>NNNN.jpg (4 digitos). Sin movimiento reducido o sin JS: imagen final.
+  Compacta (Rai, 2026-12-14): el titulo va dentro de la escena fija, pegado a la bomba; sin frase de cierre;
+  en celular el frasco va centrado y los 4 ingredientes en las esquinas (2 arriba, 2 abajo), todo en una pantalla.
   Prototipo y scripts: AIOS areas/marketing/files/outputs/2026-12-13_web-capas-scroll/.
 {%- endcomment -%}
 {%- liquid
@@ -13,22 +15,22 @@
 {%- style -%}
   /* un solo color plano en toda la seccion: los bordes no tienen degradado y calzan con las olas (Rai, 2026-12-13) */
   .sq-ing-{{ section.id }} { --sq-fondo: {{ section.settings.fondo }}; background: var(--sq-fondo); color: #fff; }
-  .sq-ing-{{ section.id }} .sq-ing__intro, .sq-ing-{{ section.id }} .sq-ing__cierre { min-height: 50vh; display: grid; place-items: center;
-    text-align: center; padding: 10vh 8vw; }
-  .sq-ing-{{ section.id }} .sq-ing__intro h2, .sq-ing-{{ section.id }} .sq-ing__cierre h2 { color: #fff; max-width: 22ch; margin: 0 auto; }
-  .sq-ing-{{ section.id }} .sq-ing__kicker { color: #C1E4D7; letter-spacing: .08em; text-transform: uppercase; font-size: 1.3rem; margin: 0 0 1rem; }
-  .sq-ing-{{ section.id }} .sq-ing__recorrido { position: relative; height: 420vh; }
+  .sq-ing-{{ section.id }} .sq-ing__recorrido { position: relative; height: 380vh; }
   .sq-ing-{{ section.id }} .sq-ing__escena { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-    background: var(--sq-fondo); }
-  /* escritorio: frasco centrado en la vertical, mismo espacio sobre la bomba que bajo la base (~13 %), Rai 2026-12-13 */
-  .sq-ing-{{ section.id }} .sq-ing__marco { position: absolute; left: 50%; top: 50.5%; aspect-ratio: 16 / 9;
-    width: min(100vw, calc(89svh * 16 / 9)); transform: translate(-50%, -50%); }
+    background: var(--sq-fondo); display: flex; flex-direction: column; padding-top: calc(var(--header-height, 80px) + 3svh); }
+  .sq-ing-{{ section.id }} .sq-ing__cabeza { flex: none; text-align: center; padding: 0 6vw; position: relative; z-index: 1; }
+  .sq-ing-{{ section.id }} .sq-ing__cabeza h2 { color: #fff; margin: 0 auto; max-width: 24ch; line-height: 1.1; }
+  .sq-ing-{{ section.id }} .sq-ing__kicker { color: #C1E4D7; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; margin: 0 0 .4rem; }
+  .sq-ing-{{ section.id }} .sq-ing__zona { position: relative; flex: 1 1 auto; min-height: 0; }
+  /* el cuadro trae ~13 % de fondo sobre la bomba: se sube para que la bomba quede casi pegada al titulo */
+  .sq-ing-{{ section.id }} .sq-ing__marco { position: absolute; left: 50%; top: 0; aspect-ratio: 16 / 9;
+    height: min(calc(100% / .92), calc(100vw * 9 / 16)); transform: translate(-50%, -5%); }
   .sq-ing-{{ section.id }} canvas, .sq-ing-{{ section.id }} .sq-ing__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask-composite: intersect; }
-  .sq-ing-{{ section.id }} .sq-ing__titulo { position: absolute; left: 6vw; top: 13svh; max-width: 14ch; text-align: left; line-height: 1.1; margin: 0; color: #fff; opacity: 0; }
+  .sq-ing-{{ section.id }} .sq-ing__fila { display: none; }
   .sq-ing-{{ section.id }} .sq-ing__item { position: absolute; opacity: 0; transform: translateY(12px); pointer-events: none; }
   .sq-ing-{{ section.id }} .sq-ing__item b { display: block; font-size: clamp(1.5rem, 1.5vw, 2.1rem); font-weight: 600; white-space: nowrap; }
   .sq-ing-{{ section.id }} .sq-ing__item span { display: block; font-size: clamp(1.2rem, 1vw, 1.45rem); color: #C1E4D7; margin-top: .3rem; max-width: 18ch; line-height: 1.35; }
@@ -38,57 +40,61 @@
   .sq-ing-{{ section.id }} .sq-ing__item--izq { text-align: right; }
   .sq-ing-{{ section.id }} .sq-ing__item--izq span { margin-left: auto; }
   .sq-ing-{{ section.id }} .sq-ing__item--izq::before { left: calc(100% + .6rem); }
-  /* celular: el cuadro se acerca a la banda central y los nombres pasan a una lista 2x2 abajo */
+  /* celular: bajo el header fijo, todo centrado; frasco al medio y los ingredientes chicos en las 4 esquinas */
   @media screen and (max-width: 860px) {
-    .sq-ing-{{ section.id }} .sq-ing__marco { width: 210vw; top: 44%; }
-    .sq-ing-{{ section.id }} .sq-ing__titulo { top: 5vh; left: 0; right: 0; max-width: none; text-align: center; padding: 0 6vw; }
-    .sq-ing-{{ section.id }} .sq-ing__lista { position: absolute; left: 6vw; right: 6vw; bottom: 4vh; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
-    .sq-ing-{{ section.id }} .sq-ing__item { position: static; text-align: left; }
+    .sq-ing-{{ section.id }} .sq-ing__escena { justify-content: center; padding-top: var(--header-height, 70px); }
+    /* el cuadro se achica si la pantalla es baja: titulo y filas (~17rem) siempre caben */
+    .sq-ing-{{ section.id }} .sq-ing__cabeza h2 { font-size: clamp(1.5rem, 6.4vw, 1.9rem); }
+    .sq-ing-{{ section.id }} .sq-ing__kicker { font-size: .72rem; margin-bottom: .25rem; }
+    .sq-ing-{{ section.id }} .sq-ing__zona { flex: none; height: min(calc(200vw * 9 / 16 * .9), calc(100svh - var(--header-height, 70px) - 17rem)); margin: 0; }
+    .sq-ing-{{ section.id }} .sq-ing__marco { height: calc(100% / .9); width: auto; top: 50%; transform: translate(-50%, -50%); }
+    .sq-ing-{{ section.id }} .sq-ing__fila { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding: 0 5vw; flex: none;
+      position: relative; z-index: 1; min-height: 3.2rem; }
+    .sq-ing-{{ section.id }} .sq-ing__fila--arriba { align-items: end; margin-top: .6rem; }
+    .sq-ing-{{ section.id }} .sq-ing__fila--abajo { align-items: start; }
+    .sq-ing-{{ section.id }} .sq-ing__fila .sq-ing__item { position: static; text-align: left; }
+    .sq-ing-{{ section.id }} .sq-ing__fila .sq-ing__item:nth-child(2) { text-align: right; }
+    .sq-ing-{{ section.id }} .sq-ing__fila .sq-ing__item:nth-child(2) span { margin-left: auto; }
     .sq-ing-{{ section.id }} .sq-ing__item::before { display: none; }
-    .sq-ing-{{ section.id }} .sq-ing__item b { white-space: normal; font-size: 1.5rem; }
-    .sq-ing-{{ section.id }} .sq-ing__item span { margin-left: 0; font-size: 1.2rem; }
-  }
-
-  /* celular compacto (Rai, 2026-12-13): titulo, frasco y lista juntos y centrados en la pantalla */
-  @media screen and (max-width: 860px) {
-    .sq-ing-{{ section.id }} .sq-ing__escena { display: flex; flex-direction: column; justify-content: center; }
-    .sq-ing-{{ section.id }} .sq-ing__titulo { position: static; order: 1; margin: 0 6vw 1.2rem; }
-    .sq-ing-{{ section.id }} .sq-ing__marco { position: relative; order: 2; left: auto; top: auto; transform: none; flex: none;
-      width: 210vw; margin-left: -55vw; }
-    .sq-ing-{{ section.id }} .sq-ing__lista { position: static; order: 3; margin: .6rem 6vw 0; }
+    .sq-ing-{{ section.id }} .sq-ing__item b { white-space: normal; font-size: .95rem; line-height: 1.2; }
+    .sq-ing-{{ section.id }} .sq-ing__item span { font-size: .8rem; margin-top: .1rem; max-width: 16ch; line-height: 1.25; }
+    .sq-ing-{{ section.id }} .sq-ing__lista { display: none; }
   }
   /* sin movimiento: la imagen final con todo a la vista */
   @media (prefers-reduced-motion: reduce) {
     .sq-ing-{{ section.id }} .sq-ing__recorrido { height: auto; }
-    .sq-ing-{{ section.id }} .sq-ing__escena { position: relative; }
-    .sq-ing-{{ section.id }} .sq-ing__titulo, .sq-ing-{{ section.id }} .sq-ing__item { opacity: 1; transform: none; }
+    .sq-ing-{{ section.id }} .sq-ing__escena { position: relative; height: auto; overflow: visible; padding: 3rem 0 2rem; }
     .sq-ing-{{ section.id }} canvas { display: none; }
-    .sq-ing-{{ section.id }} .sq-ing__escena { height: auto; overflow: visible; display: flex; flex-direction: column; }
-    .sq-ing-{{ section.id }} .sq-ing__marco { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; }
-    .sq-ing-{{ section.id }} .sq-ing__titulo { position: static; order: -1; margin: 2rem 6vw 1rem; max-width: none; }
-    .sq-ing-{{ section.id }} .sq-ing__lista { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1.2rem; margin: 1.5rem 6vw 2rem; }
-    .sq-ing-{{ section.id }} .sq-ing__item { position: static; text-align: left; }
+    .sq-ing-{{ section.id }} .sq-ing__zona { flex: none; height: auto; margin: 0; }
+    .sq-ing-{{ section.id }} .sq-ing__marco { position: relative; left: auto; top: auto; transform: none; height: auto;
+      width: min(100%, 110rem); margin: 0 auto; }
+    .sq-ing-{{ section.id }} .sq-ing__fila { display: none; }
+    .sq-ing-{{ section.id }} .sq-ing__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 1.2rem; margin: 1.5rem 6vw 0; }
+    .sq-ing-{{ section.id }} .sq-ing__item { position: static; opacity: 1; transform: none; text-align: left; }
     .sq-ing-{{ section.id }} .sq-ing__item::before { display: none; }
     .sq-ing-{{ section.id }} .sq-ing__item span { margin-left: 0; }
   }
 {%- endstyle -%}
 
 <div class="sq-ing-{{ section.id }}">
-  {%- if section.settings.titulo_intro != blank -%}
-    <div class="sq-ing__intro"><div>
-      {%- if section.settings.kicker != blank -%}<p class="sq-ing__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
-      <h2 class="h1">{{ section.settings.titulo_intro }}</h2>
-    </div></div>
-  {%- endif -%}
   <section class="sq-ing__recorrido" aria-label="{{ section.settings.descripcion | escape }}" data-sq-ing
     data-n="{{ n }}" data-primero="{{ primero }}" data-prefijo="{{ section.settings.prefijo | escape }}">
     <div class="sq-ing__escena">
-      <div class="sq-ing__marco" data-marco>
-        <img class="sq-ing__poster" src="{{ ultimo }}" width="1920" height="1080" alt="{{ section.settings.descripcion | escape }}" loading="lazy" data-poster>
-        <canvas data-lienzo aria-hidden="true"></canvas>
+      {%- if section.settings.titulo_intro != blank -%}
+        <div class="sq-ing__cabeza">
+          {%- if section.settings.kicker != blank -%}<p class="sq-ing__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+          <h2 class="h2">{{ section.settings.titulo_intro }}</h2>
+        </div>
+      {%- endif -%}
+      <div class="sq-ing__fila sq-ing__fila--arriba" data-fila-arriba></div>
+      <div class="sq-ing__zona">
+        <div class="sq-ing__marco" data-marco>
+          <img class="sq-ing__poster" src="{{ ultimo }}" width="1920" height="1080" alt="{{ section.settings.descripcion | escape }}" loading="lazy" data-poster>
+          <canvas data-lienzo aria-hidden="true"></canvas>
+        </div>
       </div>
-      <h2 class="sq-ing__titulo h2" data-titulo>{{ section.settings.titulo }}</h2>
+      <div class="sq-ing__fila sq-ing__fila--abajo" data-fila-abajo></div>
       <div class="sq-ing__lista" data-lista>
         {%- for block in section.blocks -%}
           <div class="sq-ing__item sq-ing__item--{{ block.settings.lado }}" {{ block.shopify_attributes }}
@@ -99,9 +105,6 @@
       </div>
     </div>
   </section>
-  {%- if section.settings.cierre != blank -%}
-    <div class="sq-ing__cierre"><h2 class="h1">{{ section.settings.cierre }}</h2></div>
-  {%- endif -%}
 </div>
 
 <script>
@@ -111,22 +114,27 @@
     const N = +sec.dataset.n, base = sec.dataset.primero, pref = sec.dataset.prefijo;
     const url = (i) => base.replace(pref + '0001.jpg', pref + String(i + 1).padStart(4, '0') + '.jpg');
     const marco = sec.querySelector('[data-marco]'), lienzo = sec.querySelector('[data-lienzo]'), poster = sec.querySelector('[data-poster]'), ctx = lienzo.getContext('2d');
-    const items = [...sec.querySelectorAll('[data-item]')], titulo = sec.querySelector('[data-titulo]');
+    const lista = sec.querySelector('[data-lista]'), arriba = sec.querySelector('[data-fila-arriba]'), abajo = sec.querySelector('[data-fila-abajo]');
+    const items = [...sec.querySelectorAll('[data-item]')];
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), tramo = (p, a, b) => clamp((p - a) / (b - a));
     const suave = (x) => x * x * (3 - 2 * x), celular = () => matchMedia('(max-width: 860px)').matches;
     const cuadros = new Array(N);
     let cargados = false;
-    // los cuadros se piden cuando la seccion se acerca a la pantalla, no al abrir la pagina
+    // los cuadros se piden cuando la seccion se acerca a la pantalla, no al abrir la pagina;
+    // en celular se baja uno de cada dos (la mitad de datos) y se dibuja el mas cercano
     const cargar = () => { if (cargados) return; cargados = true;
-      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = url(i); cuadros[i] = im; }
+      const paso = celular() ? 2 : 1;
+      for (let i = 0; i < N; i += paso) { const im = new Image(); im.decoding = 'async'; im.src = url(i); cuadros[i] = im; }
+      if (!cuadros[N - 1]) { const im = new Image(); im.decoding = 'async'; im.src = url(N - 1); cuadros[N - 1] = im; }
       // el poster (imagen final) se oculta solo cuando llega el primer cuadro; si el cuadro 0 falla, queda el poster
       cuadros[0].onload = () => { poster.style.display = 'none'; dibujar(actual); };
       cuadros[0].onerror = () => { lienzo.style.display = 'none'; }; };
-    const ubicar = () => { for (const e of items) {
-      if (celular()) { sec.querySelector('[data-lista]').appendChild(e); e.style.cssText = ''; continue; }
+    // escritorio: cada ingrediente junto al frasco (x, y en % del cuadro); celular: 2 arriba y 2 abajo, en las esquinas
+    const ubicar = () => items.forEach((e, k) => {
+      if (celular()) { (k < 2 ? arriba : k < 4 ? abajo : lista).appendChild(e); e.style.cssText = ''; return; }
       marco.appendChild(e); e.style.position = 'absolute'; e.style.top = e.dataset.y + '%';
       if (e.classList.contains('sq-ing__item--der')) { e.style.left = e.dataset.x + '%'; e.style.right = ''; }
-      else { e.style.right = (100 - e.dataset.x) + '%'; e.style.left = ''; } } };
+      else { e.style.right = (100 - e.dataset.x) + '%'; e.style.left = ''; } });
     const medirLienzo = () => { const d = Math.min(devicePixelRatio, 2); lienzo.width = lienzo.clientWidth * d; lienzo.height = lienzo.clientHeight * d; };
     let objetivo = 0, actual = 0, activo = false, corriendo = false;
     const dibujar = (p) => {
@@ -138,13 +146,12 @@
       if (im) ctx.drawImage(im, 0, 0, lienzo.width, lienzo.height);
       for (const e of items) { const a = +e.dataset.desde / 100, k = suave(tramo(p, a, a + 0.08));
         e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 12}px)`; }
-      titulo.style.opacity = suave(tramo(p, 0.5, 0.6));
     };
     const bucle = () => { actual += (objetivo - actual) * 0.15; dibujar(actual);
       corriendo = activo || Math.abs(objetivo - actual) > 0.001; if (corriendo) requestAnimationFrame(bucle); };
     const medir = () => { const r = sec.getBoundingClientRect(); objetivo = clamp(-r.top / (r.height - innerHeight));
       if (!corriendo) { corriendo = true; requestAnimationFrame(bucle); } };
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) cargar(); }, { rootMargin: '150% 0px' }).observe(sec);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) cargar(); }, { rootMargin: '100% 0px' }).observe(sec);
     new IntersectionObserver(([e]) => { activo = e.isIntersecting; if (activo) medir(); }).observe(sec);
     ubicar(); medirLienzo();
     addEventListener('resize', () => { ubicar(); medirLienzo(); dibujar(actual); });
@@ -159,9 +166,7 @@
   "class": "section",
   "settings": [
     { "type": "text", "id": "kicker", "label": "Texto chico sobre el titulo", "default": "Seqes Sensitive Baby" },
-    { "type": "text", "id": "titulo_intro", "label": "Titulo de entrada", "default": "¿Qué hay dentro de nuestra crema?" },
-    { "type": "text", "id": "titulo", "label": "Titulo sobre el frasco abierto", "default": "Ingredientes principales" },
-    { "type": "text", "id": "cierre", "label": "Frase de cierre", "default": "Más de 95 % de ingredientes de origen natural." },
+    { "type": "text", "id": "titulo_intro", "label": "Titulo", "default": "¿Qué hay dentro de nuestra crema?" },
     { "type": "text", "id": "descripcion", "label": "Descripcion para lectores de pantalla", "default": "El envase de la crema se abre y muestra sus ingredientes principales" },
     { "type": "header", "content": "Cuadros del video" },
     { "type": "text", "id": "prefijo", "label": "Prefijo de los archivos", "default": "seqes-ingredientes-f_", "info": "En Contenido > Archivos: prefijo0001.jpg, prefijo0002.jpg..." },
@@ -182,7 +187,7 @@
       ]
     }
   ],
-  "max_blocks": 6,
+  "max_blocks": 4,
   "presets": [
     {
       "name": "Seqes ingredientes",
