@@ -35,7 +35,7 @@
       "name": "Image with text overlay",
       "settings": {
         "section_width": "full-width-row-full",
-        "image": "{{ page.metafields.custom.foto_portada.value }}",
+        "image": "shopify://shop_images/Crema2Webp.webp",
         "image_parallax": true,
         "desktop_height": "desktop-height-450",
         "mobile_height": "mobile-height-350",
@@ -92,7 +92,7 @@
       ],
       "name": "Image with text",
       "settings": {
-        "image": "{{ page.metafields.custom.foto_1.value }}",
+        "image": "shopify://shop_images/C__Users_raimu_Documents_aios_seqes_assets_marca_logos.png",
         "use_video": false,
         "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_autoplay": false,
@@ -125,7 +125,7 @@
       ],
       "name": "Image with text",
       "settings": {
-        "image": "{{ page.metafields.custom.foto_2.value }}",
+        "image": "shopify://shop_images/IMG_1622.jpg",
         "use_video": false,
         "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_autoplay": true,
@@ -158,7 +158,7 @@
       ],
       "name": "Image with text",
       "settings": {
-        "image": "{{ page.metafields.custom.foto_3.value }}",
+        "image": "shopify://shop_images/IMG_1736.jpg",
         "use_video": false,
         "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_autoplay": true,
