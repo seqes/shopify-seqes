@@ -80,11 +80,17 @@
                   assign first_image = featured_media.preview_image
                 -%}
                 {%- if featured_media.media_type == 'image' -%}
+                  {%- comment -%}
+                    Los dos comentarios HTML marcan la precarga de la foto principal: layout/theme.liquid copia
+                    lo que hay entre ellos al head, para que el navegador pida la foto antes. No borrarlos.
+                  {%- endcomment -%}
+                  <!--sq-precarga-->
                   {%- render 'responsive-preload',
                     image: featured_media.preview_image,
                     sizes: sizes,
                     sizes_attr: main_sizes_attr
                   -%}
+                  <!--/sq-precarga-->
                 {%- endif -%}
                 {%- render 'product-media',
                   product: product,
@@ -114,11 +120,13 @@
                     endif
                   -%}
                   {%- if priority == 'high' and media.media_type == 'image' -%}
+                    <!--sq-precarga-->
                     {%- render 'responsive-preload',
                       image: media.preview_image,
                       sizes: sizes,
                       sizes_attr: main_sizes_attr
                     -%}
+                    <!--/sq-precarga-->
                   {%- endif -%}
                   {%- render 'product-media',
                     product: product,
@@ -175,7 +183,7 @@
                       type="button"
                       class="slider-button slider-button--prev"
                       name="previous"
-                      aria-label="Previous"
+                      aria-label="{{ 'accessibility.previous' | t }}"
                     >
                       {% render 'svg-icons' with 'thb-caret-left' %}
                     </button>
@@ -188,7 +196,7 @@
                       type="button"
                       class="slider-button slider-button--next"
                       name="next"
-                      aria-label="Next"
+                      aria-label="{{ 'accessibility.next' | t }}"
                     >
                       {% render 'svg-icons' with 'thb-caret-right' %}
                     </button>
@@ -221,7 +229,7 @@
       <div class="side-panel-inner">
         <div class="side-panel-header">
           <div>
-            <h4 class="body-font">{{ 'products.product.product_information' | t }}</h4>
+            <h2 class="body-font">{{ 'products.product.product_information' | t }}</h2>
             <side-panel-close class="side-panel-close">{%- render 'svg-icons' with 'close' -%}</side-panel-close>
           </div>
         </div>
@@ -287,26 +295,39 @@
 {%- endif -%}
 
 {%- comment -%}
-  Politica de devoluciones en cada Offer, con los datos de la Politica de reembolso de la tienda (2026-11-19):
-  7 dias corridos desde la recepcion, producto sin uso y sellado, devolucion por envio, solo Chile.
-  Sin returnFees: el costo de retorno depende del motivo y la politica no da un monto.
-  Sin shippingDetails: las tarifas de la Politica de despacho no coinciden con las del checkout.
+  Devoluciones y despacho en cada Offer, con los datos de las politicas nuevas de la tienda (diciembre 2026).
+  Aplicar solo cuando esas politicas esten pegadas en Configuracion > Politicas: los datos tienen que decir lo mismo que la pagina.
+  Devoluciones: 14 dias corridos desde la recepcion, tambien con el producto abierto o probado, devolucion por envio,
+  el envio de vuelta lo paga el cliente salvo falla o error de la tienda, solo Chile.
+  Despacho: Blue Express a todo Chile, gratis sobre $40.000. Bajo ese monto, un pedido de hasta 500 g
+  cuesta entre $3.100 (Region Metropolitana) y $8.000 (Aysen y Magallanes). Entrega en 2 a 15 dias habiles segun destino.
+  Si cambian las tarifas o el monto del despacho gratis en Shopify, hay que cambiar estos numeros tambien.
 {%- endcomment -%}
 {%- liquid
   assign offer_type = '"@type":"Offer",'
-  assign offer_with_policy = offer_type
-  if shop.refund_policy.url != blank
-    assign return_link = shop.url | append: shop.refund_policy.url | json
-    capture offer_with_policy
-      echo offer_type
+  capture offer_with_policy
+    echo offer_type
+    echo '"shippingDetails":{"@type":"OfferShippingDetails",'
+    echo '"shippingDestination":{"@type":"DefinedRegion","addressCountry":"CL"},'
+    if product.price_min >= 4000000
+      echo '"shippingRate":{"@type":"MonetaryAmount","value":0,"currency":"CLP"},'
+    else
+      echo '"shippingRate":{"@type":"MonetaryAmount","minValue":3100,"maxValue":8000,"currency":"CLP"},'
+    endif
+    echo '"deliveryTime":{"@type":"ShippingDeliveryTime","transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":15,"unitCode":"DAY"}'
+    echo '}'
+    echo '},'
+    if shop.refund_policy.url != blank
+      assign return_link = shop.url | append: shop.refund_policy.url | json
       echo '"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CL","returnPolicyCountry":"CL",'
-      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,'
-      echo '"returnMethod":"https://schema.org/ReturnByMail","itemCondition":"https://schema.org/NewCondition",'
+      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,'
+      echo '"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility",'
+      echo '"itemCondition":["https://schema.org/NewCondition","https://schema.org/UsedCondition"],'
       echo '"merchantReturnLink":'
       echo return_link
       echo '},'
-    endcapture
-  endif
+    endif
+  endcapture
 -%}
 <script type="application/ld+json">
   {{ product | structured_data | replace: offer_type, offer_with_policy }}

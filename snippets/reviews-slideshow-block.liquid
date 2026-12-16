@@ -233,7 +233,7 @@
           <button
             class="rsb-dot{% if i == 1 %} active{% endif %}"
             data-rsb-goto="{{ i | minus: 1 }}"
-            aria-label="Review {{ i }}"
+            aria-label="{{ 'accessibility.review_slide' | t: number: i }}"
           ></button>
         {%- endfor -%}
       </div>

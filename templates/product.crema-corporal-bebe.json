@@ -18,6 +18,7 @@
       "blocks": {
         "sku_ghdKTc": {
           "type": "sku",
+          "disabled": true,
           "settings": {
             "sku_style": "style_vendor"
           }
@@ -483,7 +484,7 @@
             "side_panel_2_icon": "truck",
             "side_panel_2_content": "<p>Despachamos con <strong>Blue Express</strong> a todo Chile continental.</p><p><strong>Tiempo de envío:</strong></p><ul><li><strong>Región Metropolitana:</strong> 2 a 5 días hábiles.</li><li><strong>Regiones norte, centro y sur:</strong> 3 a 7 días hábiles.</li><li><strong>Regiones extremas:</strong> 10 a 15 días hábiles.</li></ul><p>Durante eventos de alta demanda como <strong>Cyber Days, Navidad o Black Friday</strong>, los tiempos de<strong> despacho pueden extenderse</strong> debido al alto volumen de pedidos y la saturación de las empresas de transporte. Considera <strong>entre 2 y 3 días hábiles adicionales</strong> al plazo habitual.</p>",
             "side_panel_2_page": "",
-            "side_panel_3_label": "Garantias",
+            "side_panel_3_label": "Garantías",
             "side_panel_3_icon": "return",
             "side_panel_3_content": "<p>Tienes <strong>14 días</strong> desde que recibes tu crema para pedir la devolución. No tienes que dar explicaciones.</p><p>Escríbenos a <strong>contacto@seqes.cl</strong> con tu número de pedido y te decimos cómo enviarla. Al recibirla, te devolvemos el dinero por el mismo medio de pago una vez recibamos el producto en nuestra bodega.</p><p>Si el producto llegó con una falla o nos equivocamos, el envío de vuelta lo pagamos nosotros.</p><p>Si tu producto cumple con las&nbsp;condiciones de cambio y devolución, por favor escríbenos a contacto@seqes.cl para guiarte en el proceso.</p>",
             "side_panel_3_page": "",
@@ -541,7 +542,7 @@
         "media_layout": "grid",
         "display_slider_pagination": true,
         "media_aspect_ratio": "adapt",
-        "display_captions": true,
+        "display_captions": false,
         "hide_variants": false,
         "lightbox": true,
         "enable_video_looping": false
@@ -832,7 +833,7 @@
             "image": "shopify://shop_images/Icon_Delivery_Truck.webp",
             "image_alt": "",
             "heading": "DESPACHOS GRATIS",
-            "text": "<p>Por compras sobre $50.000</p>"
+            "text": "<p>Por compras sobre $40.000</p>"
           }
         },
         "icon_JTNVmQ": {

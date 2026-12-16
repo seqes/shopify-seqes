@@ -1,1 +1,54 @@
-{"sections":{"breadcrumbs":{"type":"breadcrumbs","custom_css":[".breadcrumbs {color: #0f32a5;}"],"settings":{}},"main-article":{"type":"main-article","blocks":{"title":{"type":"title","settings":{"article_show_excerpt":true,"excerpt_length":30,"article_show_sharing":true}},"content":{"type":"content","settings":{}},"tags":{"type":"tags","settings":{}}},"block_order":["title","content","tags"],"settings":{"article_show_date":true,"article_show_author":true}}},"order":["breadcrumbs","main-article"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "breadcrumbs",
+      "custom_css": [
+        ".breadcrumbs {color: #0f32a5;}"
+      ],
+      "settings": {}
+    },
+    "main-article": {
+      "type": "main-article",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "article_show_excerpt": true,
+            "excerpt_length": 30,
+            "article_show_sharing": true
+          }
+        },
+        "content": {
+          "type": "content",
+          "settings": {}
+        },
+        "tags": {
+          "type": "tags",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "content",
+        "tags"
+      ],
+      "settings": {
+        "article_show_date": true,
+        "article_show_author": true
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "main-article"
+  ]
+}

@@ -76,6 +76,7 @@
     align-items: center; }
   .before-after-image--content-bottom {
     align-items: flex-end; }
+  .before-after-image--content h3,
   .before-after-image--content h4 {
     color: var(--color-body, #151515); }
 

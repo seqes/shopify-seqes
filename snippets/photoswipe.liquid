@@ -9,16 +9,16 @@
     <div class="pswp__ui pswp__ui--hidden">
       <div class="pswp__top-bar">
 				<div class="pswp__button pswp__counter"></div>
-        <button class="pswp__button pswp__button--close" title="Close (Esc)">{% render 'svg-icons' with 'close' %}</button>
+        <button class="pswp__button pswp__button--close" title="{{ 'accessibility.lightbox_close' | t }}">{% render 'svg-icons' with 'close' %}</button>
 				<div class="pswp__preloader">
 
         </div>
       </div>
 
-      <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">{% render 'svg-icons' with 'carousel-prev' %}
+      <button class="pswp__button pswp__button--arrow--left" title="{{ 'accessibility.lightbox_previous' | t }}">{% render 'svg-icons' with 'carousel-prev' %}
       </button>
 
-      <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">{% render 'svg-icons' with 'carousel-next' %}
+      <button class="pswp__button pswp__button--arrow--right" title="{{ 'accessibility.lightbox_next' | t }}">{% render 'svg-icons' with 'carousel-next' %}
       </button>
 			
 			<div class="pswp__caption">

@@ -5,25 +5,25 @@
   assign section_width = section.settings.section_width
 -%}
 {%- style -%}
-  .seqes-clean-marquee-{{ section.id }} {
+  .sq-clean-marquee-{{ section.id }} {
     --brand-color: {{ check_color }};
     --speed: {{ speed }};
     overflow: hidden;
     width: 100%;
     margin: 25px 0;
   }
-  .seqes-clean-track-{{ section.id }} {
+  .sq-clean-track-{{ section.id }} {
     display: flex;
     width: max-content;
-    animation: seqes-scroll-{{ section.id }} var(--speed) linear infinite;
+    animation: sq-scroll-{{ section.id }} var(--speed) linear infinite;
   }
-  .seqes-clean-group-{{ section.id }} {
+  .sq-clean-group-{{ section.id }} {
     display: flex;
     gap: 40px;
     padding-right: 40px;
     flex-shrink: 0;
   }
-  .seqes-clean-item-{{ section.id }} {
+  .sq-clean-item-{{ section.id }} {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -31,22 +31,22 @@
     font-weight: 500;
     white-space: nowrap;
   }
-  .seqes-clean-check-{{ section.id }} {
+  .sq-clean-check-{{ section.id }} {
     color: var(--brand-color);
     font-size: {{ font_size | plus: 2 }}px;
     font-weight: 700;
   }
-  @keyframes seqes-scroll-{{ section.id }} {
+  @keyframes sq-scroll-{{ section.id }} {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
   @media screen and (max-width: 749px) {
-    .seqes-clean-item-{{ section.id }} {
+    .sq-clean-item-{{ section.id }} {
       font-size: {{ font_size | minus: 2 }}px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .seqes-clean-track-{{ section.id }} {
+    .sq-clean-track-{{ section.id }} {
       animation: none;
     }
   }
@@ -54,13 +54,13 @@
 
 <div class="row {{ section_width }}">
   <div class="small-12 columns">
-    <div class="seqes-clean-marquee-{{ section.id }}">
-      <div class="seqes-clean-track-{{ section.id }}">
+    <div class="sq-clean-marquee-{{ section.id }}">
+      <div class="sq-clean-track-{{ section.id }}">
         {%- for copy in (1..2) -%}
-        <div class="seqes-clean-group-{{ section.id }}"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        <div class="sq-clean-group-{{ section.id }}"{% if copy == 2 %} aria-hidden="true"{% endif %}>
           {%- for block in section.blocks -%}
-            <div class="seqes-clean-item-{{ section.id }}" {{ block.shopify_attributes }}>
-              <span class="seqes-clean-check-{{ section.id }}">✓</span>{{ block.settings.text }}
+            <div class="sq-clean-item-{{ section.id }}" {{ block.shopify_attributes }}>
+              <span class="sq-clean-check-{{ section.id }}">✓</span>{{ block.settings.text }}
             </div>
           {%- endfor -%}
         </div>
@@ -74,7 +74,7 @@
 {
   "name": "Seqes claims marquee",
   "tag": "section",
-  "class": "section-seqes-claims-marquee",
+  "class": "section-sq-claims-marquee",
   "settings": [
     {
       "type": "text",

@@ -168,6 +168,7 @@
     "countdown_banner_c3jjcG": {
       "type": "countdown-banner",
       "name": "Countdown banner",
+      "disabled": true,
       "settings": {
         "section_width": "full-width-row-full",
         "section_layout": "horizontal",
@@ -332,7 +333,7 @@
             "image_link": "",
             "retina": true,
             "title": "El Alerce Patagónico y la Biotecnología de Células Madres Vegetales",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "text": "<p>El alerce patagónico puede vivir más de 3.000 años. Conoce cómo la biotecnología cultiva sus células madre en laboratorio, sin intervenir el árbol, y qué aporta a la piel.</p>",
             "link_label": "Leer más",
             "link": "shopify://pages/el-alerce-patagonico-y-la-biotecnologia-de-celulas-madres-vegetales"
           }
@@ -344,7 +345,7 @@
             "image_link": "",
             "retina": true,
             "title": "La piel de un bebé: una barrera todavía en construcción",
-            "text": "<p>a piel de tu bebé aún está en desarrollo y cumple funciones esenciales desde el primer día. Entender cómo funciona te permitirá elegir mejor y acompañar su cuidado de forma segura y respetuosa.</p>",
+            "text": "<p>La piel de tu bebé aún está en desarrollo y cumple funciones esenciales desde el primer día. Entender cómo funciona te permitirá elegir mejor y acompañar su cuidado de forma segura y respetuosa.</p>",
             "link_label": "Leer más",
             "link": "shopify://pages/la-piel-de-un-bebe-una-barrera-todavia-en-construccion"
           }

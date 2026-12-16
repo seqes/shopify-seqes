@@ -81,13 +81,13 @@
 						</div>
 						<div class="before-after-image--content before-after-image--content-{{ heading_position }}">
 							{%- if title != blank -%}
-								<h4 class="{{ heading_size }}">{{ title }}</h4>
+								<h3 class="{{ heading_size }}">{{ title }}</h3>
 							{%- endif -%}
 						</div>
 					</div>
 				{%- endfor -%}
 				<div class="before-after-image--divider">{%- render 'svg-icons' with 'thb-before-after-divider' -%}</div>
-				<input type="range" min="0" max="1000" value="{{ initial_position | times: 10 }}" class="before-after-image--slider">
+				<input type="range" min="0" max="1000" value="{{ initial_position | times: 10 }}" class="before-after-image--slider" aria-label="{{ 'accessibility.before_after_slider' | t | default: 'Comparar antes y después' }}">
 			</before-after>
 		</div>
 	</div>

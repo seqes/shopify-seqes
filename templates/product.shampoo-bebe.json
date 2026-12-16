@@ -275,7 +275,7 @@
         "seqes_it_shipping": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "Despacho gratis en compras sobre $50.000",
+            "text": "Despacho gratis en compras sobre $40.000",
             "text_color": "#003b3d",
             "font_size": 14,
             "font_weight": "500",
@@ -652,7 +652,7 @@
             "icon": "truck",
             "image": "shopify://shop_images/Icon_Delivery_Truck.webp",
             "heading": "DESPACHOS GRATIS",
-            "text": "<p>Por compras sobre $50.000</p>"
+            "text": "<p>Por compras sobre $40.000</p>"
           }
         },
         "icon_JTNVmQ": {

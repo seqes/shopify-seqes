@@ -117,19 +117,30 @@
   transform: translateX(var(--frame-gap)) scale(var(--frame-part2-scale, 1));
 }
 @media only screen and (max-width: 767px) {
+  /* Celular y ventanas angostas. --frame-band es la franja de abajo que ocupan las figuras: crece con el
+     ancho (31vw) entre 100 y 150 px. El texto reserva esa misma franja arriba y abajo, asi queda siempre
+     centrado en el alto del video y nunca encima de las figuras. La seccion tiene alto minimo: si el texto
+     no cabe entre las dos franjas, la portada crece en vez de correr el texto hacia arriba. */
+  .background-video--frame {
+    --frame-band: calc(clamp(100px, 31vw, 150px) * var(--frame-scale-mobile, 1));
+  }
+  /* Misma proporcion entre figuras que en escritorio (la izquierda mide 3/4 del alerce). */
   .background-video__frame-layer--left {
-    height: min(100%, calc(17% * var(--frame-scale-mobile, 1)), calc(23vw * var(--frame-scale-mobile, 1)));
+    height: min(100%, calc(var(--frame-band, 100px) * 0.75));
   }
+  /* El alerce ocupa la franja completa. Cerca de 768 px ya hay margen libre al lado del texto (que mide
+     600 px como maximo): ahi la copa sube por ese margen, hasta empalmar con el tamano de tablet (29vw).
+     La copa ocupa el 37 % del alto de la figura desde el borde derecho; de ahi el factor 2.7. */
   .background-video__frame-layer--right {
-    height: min(100%, calc(28% * var(--frame-scale-mobile, 1)), calc(31vw * var(--frame-scale-mobile, 1)));
+    height: min(72%, max(var(--frame-band, 100px), min(29vw, (50vw - 308px) * 2.7)));
   }
-  /* Celular: el texto no baja hasta las figuras (reserva el alto del alerce) y, si el menu va transparente
-     sobre la portada, tampoco sube bajo el logo. La seccion tiene alto minimo: crece si hace falta. */
   .background-video--frame .background-video__content-wrap {
-    padding-bottom: calc(31vw * var(--frame-scale-mobile, 1));
+    padding-top: var(--frame-band, 0px);
+    padding-bottom: var(--frame-band, 0px);
   }
+  /* Si el menu va transparente sobre la portada, el texto tampoco sube bajo el logo. */
   body:has(.header.transparent--true) .background-video--first .background-video__content-wrap {
-    padding-top: var(--header-height, 0px);
+    padding-top: max(var(--header-height, 0px), var(--frame-band, 0px));
   }
 }
 .background-video__content-wrap {

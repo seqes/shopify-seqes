@@ -2,9 +2,24 @@
   {% render 'header-mobile-toggle', header_settings: header_settings, blocks: blocks %}
 </div>
 {% if header_settings.logo %}
+  {%- comment -%}
+    Etapa 3 (velocidad): el logo se pide del alto con que se muestra (ajuste "alto del logo" del encabezado,
+    el mayor entre escritorio y celular) y al doble y triple para pantallas de alta densidad, en vez del
+    archivo original completo. width y height siguen siendo los del original: la proporcion no cambia.
+  {%- endcomment -%}
+  {%- liquid
+    assign sq_logo_alto = header_settings.logo_height_range | default: 30 | plus: 0
+    assign sq_logo_alto_movil = header_settings.logo_height_range_mobile | default: 30 | plus: 0
+    if sq_logo_alto_movil > sq_logo_alto
+      assign sq_logo_alto = sq_logo_alto_movil
+    endif
+    assign sq_logo_alto_2x = sq_logo_alto | times: 2
+    assign sq_logo_alto_3x = sq_logo_alto | times: 3
+  -%}
   <a class="logolink" href="{{ routes.root_url }}">
     <img
-      src="{{ header_settings.logo | image_url }}"
+      src="{{ header_settings.logo | image_url: height: sq_logo_alto_2x }}"
+      srcset="{{ header_settings.logo | image_url: height: sq_logo_alto }} 1x, {{ header_settings.logo | image_url: height: sq_logo_alto_2x }} 2x, {{ header_settings.logo | image_url: height: sq_logo_alto_3x }} 3x"
       class="logoimg"
       alt="{{ header_settings.logo.alt | default: shop.name | escape }}"
       width="{{ header_settings.logo.width }}"
@@ -18,7 +33,8 @@
       endif
     -%}
     <img
-      src="{{ light_logo | image_url }}"
+      src="{{ light_logo | image_url: height: sq_logo_alto_2x }}"
+      srcset="{{ light_logo | image_url: height: sq_logo_alto }} 1x, {{ light_logo | image_url: height: sq_logo_alto_2x }} 2x, {{ light_logo | image_url: height: sq_logo_alto_3x }} 3x"
       class="logoimg logoimg--light"
       alt="{{ header_settings.logo.alt | default: shop.name | escape }}"
       width="{{ light_logo.width }}"

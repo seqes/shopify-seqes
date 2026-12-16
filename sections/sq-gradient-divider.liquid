@@ -4,7 +4,7 @@
   assign direction = section.settings.direction
 -%}
 {%- style -%}
-  .seqes-gradient-{{ section.id }} {
+  .sq-gradient-{{ section.id }} {
     height: {{ gradient_height }}px;
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -34,19 +34,19 @@
   }
 
   @media screen and (max-width: 749px) {
-    .seqes-gradient-{{ section.id }} {
+    .sq-gradient-{{ section.id }} {
       height: {{ gradient_height | times: 60 | divided_by: 100 }}px;
     }
   }
 {%- endstyle -%}
 
-<div class="seqes-gradient-{{ section.id }}"></div>
+<div class="sq-gradient-{{ section.id }}"></div>
 
 {% schema %}
 {
   "name": "Seqes gradient divider",
   "tag": "section",
-  "class": "section-seqes-gradient-divider",
+  "class": "section-sq-gradient-divider",
   "settings": [
     {
       "type": "color",

@@ -77,13 +77,17 @@
         max-width: 900px; }
     .image-with-text-overlay--content .image-with-text-overlay--heading {
       color: #fff; }
-      .animations-true .image-with-text-overlay--content .image-with-text-overlay--heading {
+      .animations-true .image-with-text-overlay--first .image-with-text-overlay--content .image-with-text-overlay--heading {
         visibility: hidden;
         will-change: visibility; }
     .image-with-text-overlay--content > * + .button {
       margin-top: 30px; }
-    .animations-true .image-with-text-overlay--content .subheading, .animations-true
-    .image-with-text-overlay--content .button {
+    /* El texto nace visible: la animacion de entrada es un extra que prepara el script cuando puede.
+       Solo la primera seccion de la pagina (portada) nace oculta, como siempre, y se muestra al cargar. */
+    .animations-true .image-with-text-overlay--content .subheading {
+      opacity: 0.6; }
+    .animations-true .image-with-text-overlay--first .image-with-text-overlay--content .subheading, .animations-true
+    .image-with-text-overlay--first .image-with-text-overlay--content .button {
       opacity: 0; }
     @media only screen and (min-width: 1068px) {
       .image-with-text-overlay--content .rte.description-size--medium {
@@ -93,7 +97,7 @@
         font-size: 1.5rem; } }
     .image-with-text-overlay--content .rte p {
       font-size: inherit; }
-      .animations-true .image-with-text-overlay--content .rte p {
+      .animations-true .image-with-text-overlay--first .image-with-text-overlay--content .rte p {
         visibility: hidden;
         will-change: visibility; }
     .image-with-text-overlay--content.content-middle-left {
@@ -115,14 +119,14 @@
       justify-content: flex-end;
       align-items: flex-end; }
 
-@keyframes seqes-force-visible {
+@keyframes sq-force-visible {
   to { visibility: visible; opacity: 1; } }
-@keyframes seqes-force-subheading {
+@keyframes sq-force-subheading {
   to { opacity: 0.6; } }
-.animations-true .image-with-text-overlay--content .image-with-text-overlay--heading,
-.animations-true .image-with-text-overlay--content .rte p {
-  animation: seqes-force-visible 0s 3s forwards; }
-.animations-true .image-with-text-overlay--content .subheading {
-  animation: seqes-force-subheading 0s 3s forwards; }
-.animations-true .image-with-text-overlay--content .button {
-  animation: seqes-force-visible 0s 3s forwards; }
+.animations-true .image-with-text-overlay--first .image-with-text-overlay--content .image-with-text-overlay--heading,
+.animations-true .image-with-text-overlay--first .image-with-text-overlay--content .rte p {
+  animation: sq-force-visible 0s 3s forwards; }
+.animations-true .image-with-text-overlay--first .image-with-text-overlay--content .subheading {
+  animation: sq-force-subheading 0s 3s forwards; }
+.animations-true .image-with-text-overlay--first .image-with-text-overlay--content .button {
+  animation: sq-force-visible 0s 3s forwards; }

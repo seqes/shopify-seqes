@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "continue_shopping": "Continue shopping",
@@ -43,7 +52,8 @@
       "wechat": "WeChat",
       "whatsapp": "WhatsApp"
     },
-    "copied_to_clipboard": "Copied to clipboard"
+    "copied_to_clipboard": "Copied to clipboard",
+    "copy_link": "Copy link"
   },
   "search": {
     "heading": "Search Results",
@@ -71,7 +81,14 @@
     "story_viewer": "Story viewer",
     "vendor": "Vendor",
     "star_reviews_info": "Rated {{ rating_value }} out of {{ rating_max }}",
-    "total_reviews": "Total reviews"
+    "total_reviews": "Total reviews",
+    "before_after_slider": "Compare before and after",
+    "previous": "Previous",
+    "next": "Next",
+    "review_slide": "Review {{ number }}",
+    "lightbox_close": "Close (Esc)",
+    "lightbox_previous": "Previous (arrow left)",
+    "lightbox_next": "Next (arrow right)"
   },
   "blogs": {
     "blog": {

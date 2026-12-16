@@ -9,7 +9,7 @@
 	<div class="side-panel-inner">
 		<div class="side-panel-header">
 			<div>
-				<h4 id="Cart-Drawer-Title" class="body-font">{{ 'general.cart_drawer.title' | t }}</h4>
+				<h2 id="Cart-Drawer-Title" class="body-font">{{ 'general.cart_drawer.title' | t }}</h2>
 				<side-panel-close class="side-panel-close" role="button" tabindex="0" aria-label="{{ 'accessibility.close' | t | default: 'Close' }}">{%- render 'svg-icons' with 'close' -%}</side-panel-close>
 			</div>
 		</div>
@@ -94,7 +94,7 @@
 							</ul>
 							{%- endif -%}
 							<quantity-selector class="quantity cart-update small-qty" data-id="{{ item.key | escape }}">
-							 <button class="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}">{% render 'svg-icons' with 'minus' %}</button>
+							 <button class="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title }}">{% render 'svg-icons' with 'minus' %}</button>
 								<input
 								type="number"
 								name="updates[]"
@@ -109,9 +109,9 @@
 								step="{{ item.variant.quantity_rule.increment }}"
 								class="qty"
 								data-index="{{ item.index | plus: 1 }}"
-								aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+								aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title }}"
 								>
-							 <button class="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}">{% render 'svg-icons' with 'plus' %}</button>
+							 <button class="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title }}">{% render 'svg-icons' with 'plus' %}</button>
 							</quantity-selector>
 							<a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0" class="remove" data-index="{{ item.index | plus: 1 }}">{% render 'svg-icons' with 'trash' %}</a>
 						</div>
@@ -157,7 +157,7 @@
 				<div class="cart-drawer--recommendations--container product-recommendations--parent">
 					<product-recommendations class="cart-drawer--recommendations" data-url="{{ routes.product_recommendations_url }}?section_id=cart-drawer&product_id={{ cart.items[0].product_id }}&limit=4">
 						{%- if recommendations.performed and recommendations.products_count > 0 -%}
-							<h6 class="cart-drawer--recommendations--heading">{{ 'general.cart_drawer.you_may_also_like' | t }}</h6>
+							<h3 class="cart-drawer--recommendations--heading">{{ 'general.cart_drawer.you_may_also_like' | t }}</h3>
 							<div class="cart-drawer--recommendations--products">
 								{%- for recommendation in recommendations.products -%}
 									{%- render 'product-card-small', product_small: recommendation, quick_add: true -%}
@@ -201,9 +201,6 @@
 								{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
 							{%- endif -%}
 						</p>
-						{% if settings.cart_terms_conditions_enable %}
-							{% render 'cart-terms', append: '-Drawer' %}
-	          {% endif %}
 						{%- if settings.cart_drawer_checkout_button -%}
 						<form action="{{ routes.cart_url }}" method="post" novalidate>
 							<button type="submit" class="button full checkout-button" name="checkout" title="{{ 'general.cart_drawer.checkout' | t | escape }}"><span>{{ 'general.cart_drawer.checkout' | t }} <b>•</b> {% if settings.currency_code_enabled %}{{ cart.total_price | money_with_currency }}{% else %}{{ cart.total_price | money }}{% endif %}</span></button>

@@ -1,0 +1,91 @@
+{%- comment -%}
+  Seqes etapa 5: datos de articulo (JSON-LD) para las notas de contenido que son paginas
+  y no articulos de blog. No dibuja nada en pantalla: solo le dice a buscadores y agentes
+  que la pagina es un articulo, quien lo publica y cuando.
+  El autor es la marca (no el nombre de una persona del equipo).
+{%- endcomment -%}
+{%- if request.page_type == 'page' and page.title != blank -%}
+  {%- liquid
+    assign sq_art_imagen = section.settings.imagen
+    if sq_art_imagen == blank
+      assign sq_art_imagen = page_image
+    endif
+    assign sq_art_autor = section.settings.autor
+    if sq_art_autor == blank
+      assign sq_art_autor = shop.name
+    endif
+    assign sq_art_descripcion = page_description
+    if sq_art_descripcion == blank
+      assign sq_art_descripcion = page.content | strip_html | strip_newlines | truncatewords: 40
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": {{ page.title | json }},
+      {%- if sq_art_descripcion != blank %}
+      "description": {{ sq_art_descripcion | json }},
+      {%- endif %}
+      {%- if sq_art_imagen != blank %}
+      "image": [{{ sq_art_imagen | image_url: width: 1200 | prepend: 'https:' | json }}],
+      {%- endif %}
+      "datePublished": {{ page.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+      "inLanguage": {{ request.locale.iso_code | json }},
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ canonical_url | json }}
+      },
+      "author": {
+        "@type": "Organization",
+        "name": {{ sq_art_autor | json }},
+        "url": {{ shop.url | json }}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        {%- if shop.brand.logo != blank %}
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }}
+        },
+        {%- endif %}
+        "url": {{ shop.url | json }}
+      }
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Seqes datos de artículo",
+  "tag": "div",
+  "class": "sq-datos-articulo",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "No se ve en la página. Entrega a buscadores y agentes los datos de artículo de esta nota: título, fecha de publicación, imagen y quién publica."
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen del artículo",
+      "info": "Opcional. Si queda vacía se usa la imagen para compartir de la página."
+    },
+    {
+      "type": "text",
+      "id": "autor",
+      "label": "Autor",
+      "info": "Opcional. Si queda vacío se usa el nombre de la tienda."
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "presets": [
+    {
+      "name": "Seqes datos de artículo"
+    }
+  ]
+}
+{% endschema %}

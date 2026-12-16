@@ -32,6 +32,15 @@
 	else
 		assign element = 'div'
 	endif
+
+	comment
+		Seqes etapa 5: los titulos de columna cuelgan del titulo de la seccion (h2).
+		Sin titulo de seccion pasan a ser h2. La clase de tamano conserva el aspecto.
+	endcomment
+	assign sq_nivel_columna = 'h3'
+	if section_heading == blank
+		assign sq_nivel_columna = 'h2'
+	endif
 -%}
 <div class="multicolumn text-{{ text_alignment }}{% if mobile_swipe and display_type == 'grid' %} swipe-on-mobile{% endif %} section-spacing{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}">
 	<div class="row{% if full_width %} full-width-row{% endif %}">
@@ -63,7 +72,7 @@
 										{% if image_link != blank %}
 											<a href="{{ image_link }}">
 										{% endif %}
-										{%- render 'responsive-image', image: block.settings.image, sizes: '407x0,814x0', retina: block.settings.retina -%}
+										{%- render 'responsive-image', image: block.settings.image, sizes: '407x0,540x0,680x0,814x0', retina: block.settings.retina -%}
 										{% if image_link != blank %}
 											</a>
 										{% endif %}
@@ -71,7 +80,7 @@
 								</figure>
 							{% endif %}
 							{% if block.settings.title != blank %}
-								<h4 class="{{ heading_size }}">{{ block.settings.title | newline_to_br }}</h4>
+								<{{ sq_nivel_columna }} class="{{ heading_size }}">{{ block.settings.title | newline_to_br }}</{{ sq_nivel_columna }}>
 							{% endif %}
 							{% if block.settings.text != blank %}
 								<div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>

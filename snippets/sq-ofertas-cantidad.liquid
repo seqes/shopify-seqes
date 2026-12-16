@@ -395,5 +395,5 @@
       <p class="sq-of__nota">{{ cfg.nota | escape }}</p>
     {%- endif -%}
   </sq-ofertas>
-  <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+  {%- comment -%}sq-ofertas.js se carga una sola vez desde layout/theme.liquid (todas las paginas).{%- endcomment -%}
 {%- endif -%}

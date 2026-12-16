@@ -59,7 +59,8 @@
     scroll-snap-stop: always; }
     .text-with-icons__block-content {
       font-size: 0.9375rem; }
-      .text-with-icons__block-content h6 {
+      .text-with-icons__block-content h6,
+      .text-with-icons__block-content .h6 {
         line-height: 1;
         margin-bottom: 5px;
         color: var(--color-heading, --color-accent); }
@@ -107,11 +108,15 @@
   .text-with-icons.icon-xlarge .text-with-icons__icon {
     height: 80px;
     width: 80px; }
-  .text-with-icons h6.body-font {
+  .text-with-icons h6.body-font,
+  .text-with-icons .h6.body-font {
     font-weight: var(--font-body-bold-weight, 600); }
-  .text-with-icons.heading-large h6 {
+  .text-with-icons.heading-large h6,
+  .text-with-icons.heading-large .h6 {
     font-size: 20px; }
-  .text-with-icons.heading-medium h6 {
+  .text-with-icons.heading-medium h6,
+  .text-with-icons.heading-medium .h6 {
     font-size: 16px; }
-  .text-with-icons.heading-small h6 {
+  .text-with-icons.heading-small h6,
+  .text-with-icons.heading-small .h6 {
     font-size: 14px; }

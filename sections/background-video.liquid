@@ -28,6 +28,11 @@
     endif
   endif
 -%}
+{%- comment -%}
+  La hoja de estilos va antes del contenido: asi el navegador no pinta el video ni las capas del marco
+  sin su posicion y tamano (eso producia un salto de la portada cuando el CSS llegaba despues).
+{%- endcomment -%}
+{{ 'background-video.css' | asset_url | stylesheet_tag }}
 <div class="row {% if full_width %}full-width-row-full{% endif %}">
   <div class="small-12 columns">
     <background-video
@@ -94,7 +99,79 @@
               {%- endif -%}
             {%- endif -%}
           {%- else -%}
-            {{ video_hosted | video_tag: autoplay: true, loop: true, controls: false, muted: true }}
+            {%- comment -%}
+              Video de fondo liviano: Shopify guarda el mismo video en varias calidades (480p, 720p, 1080p) y
+              video_tag siempre entrega la mas pesada. Aqui se elige por pantalla: celular (hasta 767px) y
+              escritorio, segun los ajustes de la seccion. Se toma la version mp4 mas cercana por debajo de la
+              calidad pedida (se compara el lado corto, asi sirve tambien para videos verticales). El orden de
+              los source deja la version de escritorio como respaldo en navegadores que ignoran "media".
+              Si el video no trae versiones mp4, se usa video_tag como antes.
+            {%- endcomment -%}
+            {%- liquid
+              assign video_q_mobile = section.settings.video_quality_mobile | default: '480' | plus: 0
+              assign video_q_desktop = section.settings.video_quality_desktop | default: '720' | plus: 0
+              assign video_src_mobile = ''
+              assign video_src_desktop = ''
+              assign video_src_smallest = ''
+              assign video_side_mobile = 0
+              assign video_side_desktop = 0
+              assign video_side_smallest = 0
+              for source in video_hosted.sources
+                if source.format != 'mp4' and source.mime_type != 'video/mp4'
+                  continue
+                endif
+                if source.url == blank
+                  continue
+                endif
+                assign video_side = source.height | plus: 0
+                assign video_width = source.width | plus: 0
+                if video_width > 0 and video_width < video_side
+                  assign video_side = video_width
+                endif
+                if video_side_smallest == 0 or video_side < video_side_smallest
+                  assign video_side_smallest = video_side
+                  assign video_src_smallest = source.url
+                endif
+                if video_side <= video_q_mobile and video_side > video_side_mobile
+                  assign video_side_mobile = video_side
+                  assign video_src_mobile = source.url
+                endif
+                if video_side <= video_q_desktop and video_side > video_side_desktop
+                  assign video_side_desktop = video_side
+                  assign video_src_desktop = source.url
+                endif
+              endfor
+              if video_src_mobile == blank
+                assign video_src_mobile = video_src_smallest
+              endif
+              if video_src_desktop == blank
+                assign video_src_desktop = video_src_smallest
+              endif
+            -%}
+            {%- if video_src_desktop != blank -%}
+              {%- comment -%}Seqes etapa 5: el video de fondo es decorativo (mudo, sin controles): fuera de lectores de pantalla y del teclado.{%- endcomment -%}
+              <video
+                playsinline="playsinline"
+                autoplay="autoplay"
+                loop="loop"
+                muted="muted"
+                preload="metadata"
+                aria-hidden="true"
+                tabindex="-1"
+                {% if video_hosted.preview_image != blank -%}
+                  poster="{{ video_hosted.preview_image | image_url: width: 100 }}"
+                {%- endif %}
+              >
+                {%- if video_src_mobile != video_src_desktop -%}
+                  <source src="{{ video_src_desktop }}" type="video/mp4" media="(min-width: 768px)">
+                  <source src="{{ video_src_mobile }}" type="video/mp4">
+                {%- else -%}
+                  <source src="{{ video_src_desktop }}" type="video/mp4">
+                {%- endif -%}
+              </video>
+            {%- else -%}
+              {{ video_hosted | video_tag: autoplay: true, loop: true, controls: false, muted: true }}
+            {%- endif -%}
           {%- endif -%}
         </div>
       {%- endunless -%}
@@ -169,6 +246,7 @@
               width="{{ frame_right.width }}"
               height="{{ frame_right.height }}"
               loading="{{ frame_loading }}"
+              {% if section.index == 1 %}fetchpriority="high"{% endif %}
               decoding="async"
             >
           {%- endif -%}
@@ -184,7 +262,7 @@
               if section.index == 1
                 assign heading_tag = 'h1'
               else
-                assign heading_tag = 'h3'
+                assign heading_tag = 'h2'
               endif
             -%}
             <{{ heading_tag }} class="h1">{{ heading | newline_to_br }}</{{ heading_tag }}>
@@ -255,7 +333,6 @@
     </background-video>
   </div>
 </div>
-{{- 'background-video.css' | asset_url | stylesheet_tag -}}
 <script src="{{ 'background-video.js' | asset_url }}" defer="defer"></script>
 {% schema %}
 {
@@ -370,6 +447,48 @@
       "id": "video_hosted",
       "label": "Shopify-hosted video",
       "info": "Overrides the Video URL setting."
+    },
+    {
+      "type": "select",
+      "id": "video_quality_mobile",
+      "label": "Calidad del video de fondo en celular",
+      "info": "Solo para el video subido a Shopify. Menor calidad pesa menos y carga antes.",
+      "options": [
+        {
+          "value": "480",
+          "label": "480p (liviano)"
+        },
+        {
+          "value": "720",
+          "label": "720p"
+        },
+        {
+          "value": "1080",
+          "label": "1080p (el más pesado)"
+        }
+      ],
+      "default": "480"
+    },
+    {
+      "type": "select",
+      "id": "video_quality_desktop",
+      "label": "Calidad del video de fondo en escritorio",
+      "info": "Solo para el video subido a Shopify. Menor calidad pesa menos y carga antes.",
+      "options": [
+        {
+          "value": "480",
+          "label": "480p (liviano)"
+        },
+        {
+          "value": "720",
+          "label": "720p"
+        },
+        {
+          "value": "1080",
+          "label": "1080p (el más pesado)"
+        }
+      ],
+      "default": "720"
     },
     {
       "type": "image_picker",

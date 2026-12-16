@@ -22,7 +22,7 @@
   <a href="whatsapp://send?text={{ share_title | url_param_escape }}, {{ shop.url | append: share_permalink }}" class="whatsapp social" aria-label="{{ 'social.links.whatsapp' | t }}"  data-action="share/whatsapp/share">{% render 'svg-icons' with 'whatsapp' %}</a>
   {%- endif -%}
   {%- if share_clipboard -%}
-  <button class="clipboard social"><span class="clipboard--bubble">{{ 'social.copied_to_clipboard' | t }}</span>{% render 'svg-icons' with 'clipboard' %}</button>
+  <button type="button" class="clipboard social" aria-label="{{ 'social.copy_link' | t | default: 'Copiar enlace' }}"><span class="clipboard--bubble" aria-live="polite">{{ 'social.copied_to_clipboard' | t }}</span>{% render 'svg-icons' with 'clipboard' %}</button>
   {%- endif -%}
 </social-share>
 <script src="{{ 'social-share.js' | asset_url }}" defer="defer"></script>

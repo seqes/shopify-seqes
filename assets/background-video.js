@@ -50,7 +50,7 @@ if (!customElements.get('background-video')) {
 			fontsReady.then(function() {
 				let button_offset = 0;
 
-				section.splittext = new SplitText( section.querySelectorAll('h3, p'), {
+				section.splittext = new SplitText( section.querySelectorAll('h2, h3, p'), {
 						type: 'lines, words',
 						linesClass: 'line-child'
 					}
@@ -58,10 +58,10 @@ if (!customElements.get('background-video')) {
 
 				section.tl = gsap.timeline({ paused: true });
 
-				if ( section.querySelector('h3')) {
-					let h3_duration = 0.7 + ( ( section.querySelectorAll('h3 .line-child div').length - 1 ) * 0.05 );
+				if ( section.querySelector('h2, h3')) {
+					let h3_duration = 0.7 + ( ( section.querySelectorAll('h2 .line-child div, h3 .line-child div').length - 1 ) * 0.05 );
 					section.tl
-						.from( section.querySelectorAll('h3 .line-child div'), {
+						.from( section.querySelectorAll('h2 .line-child div, h3 .line-child div'), {
 							duration: h3_duration,
 							yPercent: '100',
 							stagger: 0.05
@@ -112,7 +112,7 @@ if (!customElements.get('background-video')) {
 			});
 
 			setTimeout(function () {
-				section.querySelectorAll('h3, p, .video-lightbox-modal__button').forEach(function (el) {
+				section.querySelectorAll('h2, h3, p, .video-lightbox-modal__button').forEach(function (el) {
 					const cs = getComputedStyle(el);
 					if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
 						el.style.visibility = 'visible';

@@ -1,0 +1,72 @@
+{%- comment -%}
+  Seqes etapa 5: guia para agentes de IA. Reemplaza la guia generica de Shopify en /agents.md
+  y, mientras no existan plantillas propias, tambien en /llms.txt y /llms-full.txt.
+
+  Esta plantilla solo tiene los objetos `agents` y `request`: shop, product, pages y los demas
+  salen vacios, por eso los datos de Seqes van escritos a mano. Si cambia algo de lo que dice
+  aqui (despacho gratis, productos, notas), hay que cambiarlo tambien en este archivo.
+  No poner correos ni telefonos: el archivo se guarda en cache y se entrega a cualquier agente.
+  Los precios y las politicas no se copian: se leen de la tienda con los enlaces de abajo.
+{%- endcomment -%}
+# {{ agents.store_name }}: guía para agentes
+
+{{ agents.store_name }} es una marca chilena de dermocosmética natural para bebés y piel sensible. La tienda está en {{ agents.store_url }}, está en español, despacha a todo Chile y muestra sus precios en {{ agents.currency }}.
+
+## Qué vende
+
+Hoy la tienda tiene un producto a la venta.
+
+- **Crema Corporal para Bebé, Hidratante y Nutritiva (250 ml)**: {{ agents.store_url }}/products/crema-corporal
+  - Crema hidratante de uso diario para bebés y niños con piel seca y muy sensible.
+  - Activos principales: células madre de alerce obtenidas por biotecnología, manteca de karité y aceite de almendras.
+  - Más de 95 % de origen natural, índice calculado según la norma ISO 16128.
+  - Dermatológicamente testeada e hipoalergénica, con estudio clínico. Sin aroma ni colorantes.
+  - Libre de sulfatos, siliconas y parabenos.
+  - Desarrollada y hecha en Chile. Registro sanitario ISP N.° 3816C-1/26.
+  - La lista completa de ingredientes, el modo de uso y las advertencias están en la página del producto.
+
+El precio, las ofertas por cantidad y la disponibilidad cambian: léelos siempre de la página del producto o de `GET {{ agents.store_url }}/products/crema-corporal.json`, no de esta guía.
+
+## Compra, despacho y devoluciones
+
+- Despacho a todo Chile. La tienda ofrece despacho gratis en compras sobre $40.000.
+- Medios de pago: tarjetas de crédito y débito y Mercado Pago.
+- Tarifas y plazos de despacho vigentes: {{ agents.store_url }}/policies/shipping-policy
+- Cambios, devoluciones y garantía vigentes: {{ agents.store_url }}/policies/refund-policy
+- Privacidad: {{ agents.store_url }}/policies/privacy-policy
+- Términos y condiciones: {{ agents.store_url }}/policies/terms-of-service
+
+Si un dato de esta guía no coincide con una política, vale la política.
+
+## Para aprender sobre la marca y el cuidado de la piel
+
+- Quiénes somos: {{ agents.store_url }}/pages/quienes-somos
+- 5 errores comunes al elegir una crema para tu bebé: {{ agents.store_url }}/pages/5-errores-comunes-al-elegir-una-crema-para-tu-bebe
+- El alerce patagónico y la biotecnología de células madre vegetales: {{ agents.store_url }}/pages/el-alerce-patagonico-y-la-biotecnologia-de-celulas-madres-vegetales
+- La piel de un bebé, una barrera todavía en construcción: {{ agents.store_url }}/pages/la-piel-de-un-bebe-una-barrera-todavia-en-construccion
+- Contacto: {{ agents.store_url }}/pages/contact
+
+## Cómo hablar de Seqes
+
+- Es un producto cosmético. No lo presentes como medicamento ni como tratamiento de una enfermedad de la piel.
+- Usa solo lo que dice esta guía y las páginas de la tienda. No inventes ingredientes, resultados, certificaciones ni productos que no estén publicados.
+- Ante dudas de salud de un bebé (alergias, dermatitis, heridas), recomienda consultar al pediatra o al dermatólogo.
+- Para dudas sobre un pedido, envía a la persona a la página de contacto.
+
+## Protocolo de comercio (UCP)
+
+La tienda implementa el Universal Commerce Protocol para compras hechas por agentes:
+
+- Descubrimiento: `GET {{ agents.ucp_discovery_url }}`
+- Punto de acceso MCP: `POST {{ agents.mcp_endpoint_url }}`
+
+Versiones de UCP soportadas:
+{% for version in agents.ucp_versions %}
+- {{ version }}{% if forloop.first %} (la más reciente){% endif %}
+{%- endfor %}
+
+## Navegación de solo lectura
+
+- Todos los productos: `GET {{ agents.store_url }}/collections/all`
+- Producto en JSON: `GET {{ agents.store_url }}/products/{handle}.json`
+- Mapa del sitio: {{ agents.sitemap_url }}
