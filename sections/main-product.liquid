@@ -297,8 +297,8 @@
 {%- comment -%}
   Devoluciones y despacho en cada Offer, con los datos de las politicas nuevas de la tienda (diciembre 2026).
   Aplicar solo cuando esas politicas esten pegadas en Configuracion > Politicas: los datos tienen que decir lo mismo que la pagina.
-  Devoluciones: 14 dias corridos desde la recepcion, tambien con el producto abierto o probado, devolucion por envio,
-  el envio de vuelta lo paga el cliente salvo falla o error de la tienda, solo Chile.
+  Devoluciones: 30 dias corridos desde la recepcion, tambien con el producto abierto o probado, devolucion por envio,
+  el envio de vuelta lo paga la tienda, solo Chile.
   Despacho: Blue Express a todo Chile, gratis sobre $40.000. Bajo ese monto, un pedido de hasta 500 g
   cuesta entre $3.100 (Region Metropolitana) y $8.000 (Aysen y Magallanes). Entrega en 2 a 15 dias habiles segun destino.
   Si cambian las tarifas o el monto del despacho gratis en Shopify, hay que cambiar estos numeros tambien.
@@ -320,8 +320,8 @@
     if shop.refund_policy.url != blank
       assign return_link = shop.url | append: shop.refund_policy.url | json
       echo '"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CL","returnPolicyCountry":"CL",'
-      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,'
-      echo '"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility",'
+      echo '"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,'
+      echo '"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn",'
       echo '"itemCondition":["https://schema.org/NewCondition","https://schema.org/UsedCondition"],'
       echo '"merchantReturnLink":'
       echo return_link

@@ -402,7 +402,7 @@
         "seqes_it_guarantee": {
           "type": "seqes_icon_text",
           "settings": {
-            "text": "Garantía de 14 días sin preguntas",
+            "text": "Garantía de 30 días sin preguntas",
             "link": "",
             "link_text": "",
             "link_asset": "",
@@ -486,7 +486,7 @@
             "side_panel_2_page": "",
             "side_panel_3_label": "Garantías",
             "side_panel_3_icon": "return",
-            "side_panel_3_content": "<p>Tienes <strong>14 días</strong> desde que recibes tu crema para pedir la devolución. No tienes que dar explicaciones.</p><p>Escríbenos a <strong>contacto@seqes.cl</strong> con tu número de pedido y te decimos cómo enviarla. Al recibirla, te devolvemos el dinero por el mismo medio de pago una vez recibamos el producto en nuestra bodega.</p><p>Si el producto llegó con una falla o nos equivocamos, el envío de vuelta lo pagamos nosotros.</p><p>Si tu producto cumple con las&nbsp;condiciones de cambio y devolución, por favor escríbenos a contacto@seqes.cl para guiarte en el proceso.</p>",
+            "side_panel_3_content": "<p>Tienes <strong>30 días</strong> desde que recibes tu crema para devolverla, aunque ya la hayas usado.</p><p>Escríbenos a <strong>contacto@seqes.cl</strong> con tu número de pedido y te decimos cómo enviarla por Blue Express, dentro de su caja y bien protegida. <strong>El envío de vuelta lo pagamos nosotros.</strong></p><p>Cuando la recibimos, te devolvemos lo que pagaste por la crema, por el mismo medio de pago. Si lo prefieres, te enviamos una nueva o te damos un cupón.</p><p>El despacho del pedido original se devuelve solo si nos escribes dentro de los primeros 10 días. El detalle está en nuestra Política de Reembolso.</p>",
             "side_panel_3_page": "",
             "layout": "horizontal",
             "center_icons": true,
