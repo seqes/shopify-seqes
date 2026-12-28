@@ -767,6 +767,8 @@
         "lightbox_button": false,
         "video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "video_hosted": "shopify://files/videos/Navegacion Alerce Webm.webm",
+        "video_quality_mobile": "480",
+        "video_quality_desktop": "720",
         "use_fallback_image": false,
         "overlay_opacity": 25,
         "show_frame": true,
@@ -1154,6 +1156,23 @@
         "disable_top_spacing": false,
         "disable_bottom_spacing": false
       }
+    },
+    "1798465424c42645bf": {
+      "type": "apps",
+      "blocks": {
+        "klaviyo_reviews_product_reviews_UCepeK": {
+          "type": "shopify://apps/klaviyo-reviews/blocks/product-reviews/db20e365-d984-4ac4-9655-e1588d951ca9",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "klaviyo_reviews_product_reviews_UCepeK"
+      ],
+      "settings": {
+        "section_width": "full-width-row",
+        "disable_top_spacing": false,
+        "disable_bottom_spacing": false
+      }
     }
   },
   "order": [
@@ -1172,6 +1191,7 @@
     "logo_list_7UUDBA",
     "collapsible_content_KNxP6C",
     "spacer_bottom",
-    "product-recommendations"
+    "product-recommendations",
+    "1798465424c42645bf"
   ]
 }
