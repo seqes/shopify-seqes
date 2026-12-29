@@ -27,7 +27,7 @@
 	endcase
 
 	assign priority = false
-	assign heading_tag = 'h3'
+	assign heading_tag = 'h2'
 	if section.index == 1
 		assign priority = 'high'
 	assign heading_tag = 'h1'
@@ -35,13 +35,33 @@
 -%}
 <div class="row {{ section_width }}">
 	<div class="small-12 columns">
-		<image-with-text-overlay class="image-with-text-overlay text-{{ text_alignment }} {{ mobile_height }} {{ desktop_height }} section-spacing{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}" style="--color-overlay-rgb: {{ overlay_color.rgb | replace: ' ' , ',' }}; --overlay-opacity: {{ overlay_opacity | divided_by: 100.0 }}">
+		<image-with-text-overlay class="image-with-text-overlay text-{{ text_alignment }} {{ mobile_height }} {{ desktop_height }} section-spacing{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}{% if section.index == 1 %} image-with-text-overlay--first{% endif %}" style="--color-overlay-rgb: {{ overlay_color.rgb | replace: ' ' , ',' }}; --overlay-opacity: {{ overlay_opacity | divided_by: 100.0 }}">
 			<div class="image-with-text-overlay--bg parallax--{{ image_parallax }}">
 				{% if image %}
 					{%- liquid
 						assign small_width = image.src.height | times: '375' | divided_by: image.src.width
 						assign master_width = image.src.width | append: 'x' | append: image.src.height
-						assign width = '375x' | append: small_width | append: ',' | append: master_width
+						comment
+							Etapa 3 (velocidad): antes habia solo dos tamanos (375 px y el original), asi que toda pantalla
+							de mas de 375 px bajaba el original completo. Se agregan tamanos intermedios (solo los que son
+							mas chicos que el original); el original sigue siendo la opcion mas grande y va al final.
+							La foto llena la caja recortandose, asi que el ancho que hace falta depende tambien del alto
+							de la caja: ese calculo lo corrige el script de snippets/head-preload.liquid (lazybeforesizes).
+							Cuando la seccion va primera en la pagina la foto no pasa por la carga diferida y ese script
+							no actua, asi que ahi se dejan los dos tamanos de siempre.
+						endcomment
+						assign width = '375x' | append: small_width
+						assign sq_anchos = '750,1100,1500,2000,2600' | split: ','
+						if priority == 'high'
+							assign sq_anchos = '' | split: ','
+						endif
+						for sq_ancho in sq_anchos
+							assign sq_ancho_num = sq_ancho | plus: 0
+							if sq_ancho_num < image.src.width
+								assign width = width | append: ',' | append: sq_ancho | append: 'x0'
+							endif
+						endfor
+						assign width = width | append: ',' | append: master_width
 
 						assign class = ''
 						if image_parallax
@@ -60,7 +80,18 @@
 					{%- liquid
 						assign image = section.settings.mobile_image
 						assign master_width = image.src.width | append: 'x' | append: image.src.height
-						assign width = '375x' | append: mobile_image_height | append: ',' | append: master_width
+						assign width = '375x' | append: mobile_image_height
+						assign sq_anchos = '750,1100' | split: ','
+						if priority == 'high'
+							assign sq_anchos = '' | split: ','
+						endif
+						for sq_ancho in sq_anchos
+							assign sq_ancho_num = sq_ancho | plus: 0
+							if sq_ancho_num < image.src.width
+								assign width = width | append: ',' | append: sq_ancho | append: 'x0'
+							endif
+						endfor
+						assign width = width | append: ',' | append: master_width
 
 						assign class = ''
 						if image_parallax

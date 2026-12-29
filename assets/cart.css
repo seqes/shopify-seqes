@@ -8,6 +8,7 @@
   @media only screen and (min-width: 1068px) {
     .thb-cart-form {
       padding: 70px 0; } }
+  .thb-cart-form h1.h4,
   .thb-cart-form h4 {
     margin-bottom: 30px; }
   .thb-cart-form.cart-disabled {

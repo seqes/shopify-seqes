@@ -113,5 +113,5 @@
     {%- endif -%}
     <a class="sq-bu__ver" href="{{ sq_extra.url }}">Ver {{ sq_extra.title | escape }}</a>
   </sq-bundle>
-  <script src="{{ 'sq-ofertas.js' | asset_url }}" defer="defer"></script>
+  {%- comment -%}sq-ofertas.js se carga una sola vez desde layout/theme.liquid (todas las paginas).{%- endcomment -%}
 {%- endif -%}

@@ -17,6 +17,45 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}
+{%- comment -%}
+  Etapa 3 (velocidad): la portada parte con el video de fondo cuando su seccion es la primera de la pagina
+  (clase background-video--first). En ese caso su hoja de estilos se pide tambien desde el head: ahi bloquea el
+  pintado en todos los navegadores, y el video y las capas del marco no alcanzan a pintarse sin su tamano y
+  posicion (eso era el salto de la portada). La seccion sigue pidiendo la misma hoja; el navegador la baja una vez.
+{%- endcomment -%}
+{%- assign sq_video_primero = false -%}
+{%- if page_content contains 'background-video--first' -%}
+  {%- assign sq_video_primero = true -%}
+{%- endif -%}
+{%- comment -%}
+  Etapa 3 (velocidad): la ficha marca la precarga de su foto principal entre los comentarios HTML
+  <!--sq-precarga--> y <!--/sq-precarga--> (sections/main-product.liquid). Aqui se copia ese trozo al head, para
+  que el navegador pida la foto apenas empieza a leer la pagina y no despues del encabezado y los menus.
+  El original se queda donde esta (misma direccion: una sola descarga). Si las marcas no vienen, o lo que hay
+  entre ellas no es una sola etiqueta <link> de precarga, corta, no se copia nada y la pagina queda como antes.
+{%- endcomment -%}
+{%- assign sq_precarga = '' -%}
+{%- if page_content contains '<!--sq-precarga-->' and page_content contains '<!--/sq-precarga-->' -%}
+  {%- assign sq_precarga_partes = page_content | split: '<!--sq-precarga-->' -%}
+  {%- assign sq_precarga = sq_precarga_partes[1] | split: '<!--/sq-precarga-->' | first | strip -%}
+  {%- assign sq_precarga_inicio = sq_precarga | slice: 0, 5 -%}
+  {%- assign sq_precarga_etiquetas = sq_precarga | split: '<' | size -%}
+  {%- unless sq_precarga contains 'rel="preload"' and sq_precarga.size < 3000 and sq_precarga_inicio == '<link' and sq_precarga_etiquetas == 2 -%}
+    {%- assign sq_precarga = '' -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- comment -%}
+  Etapa 3 (velocidad): archivos comunes solo donde se usan.
+  - sq_iconos: la fuente de iconos Material Symbols (y la conexion anticipada a fonts.gstatic.com, que solo
+    sirve para esa fuente) se pide desde el head solo si el contenido de la pagina trae un icono. Para iconos
+    fuera del contenido (encabezado, pie, paneles), al final del body hay una red de seguridad que la carga.
+{%- endcomment -%}
+{%- liquid
+  assign sq_iconos = false
+  if page_content contains 'material-symbols-outlined'
+    assign sq_iconos = true
+  endif
+-%}
 {%- capture dir -%}
 	{%- case request.locale.iso_code -%}
 	  {%- when 'ae' or 'ar' or 'arc' or 'bcc' or 'bqi' or 'ckb' or 'dv' or 'fa' or 'glk' or 'ha' or 'he' or 'he-IL' or 'kwh' or 'ks' or 'ku' or 'mzn' or 'nqo' or 'pnb' or 'ps' or 'sd' or 'ug' or 'ur' or 'yi' -%}
@@ -51,7 +90,12 @@
     <meta name="theme-color" content="{{ settings.color_body_bg }}">
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if sq_iconos %}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {%- endif %}
+    {%- if sq_precarga != blank %}
+    {{ sq_precarga }}
+    {%- endif %}
     {% render 'head-preload' %}
 
     {% if settings.favicon != blank -%}
@@ -94,425 +138,29 @@
 
     {{ 'app.css' | asset_url | stylesheet_tag }}
     {{ 'sq-botones.css' | asset_url | stylesheet_tag }}
+    {%- if sq_video_primero -%}
+      {{ 'background-video.css' | asset_url | stylesheet_tag }}
+    {%- endif %}
     {%- comment -%}
       Material Symbols rules moved out of the critical inline <style> block
       (Phase 3). Loaded with the media="print" onload swap pattern so it does
       not block first paint; the glyphs' @font-face uses `font-display: swap`
       so any material icon text stays visible in fallback until ready.
     {%- endcomment -%}
-    <link rel="stylesheet" href="{{ 'material-symbols.css' | asset_url }}" media="print" onload="this.media='all'">
+    {%- comment -%}
+      Etapa 3: solo si el contenido de la pagina trae un icono (sq_iconos, arriba). Si no, la red de seguridad
+      del final del body la carga cuando hay un icono fuera del contenido.
+    {%- endcomment -%}
+    {%- if sq_iconos %}
+    <link rel="stylesheet" href="{{ 'material-symbols.css' | asset_url }}" media="print" onload="this.media='all'" data-sq-iconos>
+    {%- endif %}
     <noscript><link rel="stylesheet" href="{{ 'material-symbols.css' | asset_url }}"></noscript>
 
-    <style>
-      .desktop-hidden {
-        display: block;
-      }
-      .mobile-hidden {
-        display: none;
-      }
-      .always-display {
-        display: block;
-      }
-      @media screen and (min-width: 750px) {
-        .desktop-hidden {
-          display: none;
-        }
-        .mobile-hidden {
-          display: block;
-        }
-      }
-
-      /* Ported sections common utilities */
-      .page-width {
-        max-width: var(--page-width, 120rem);
-        margin: 0 auto;
-        padding: 0 1.5rem;
-      }
-      @media screen and (min-width: 750px) {
-        .page-width {
-          padding: 0 5rem;
-        }
-      }
-      .page-width--full {
-        max-width: none;
-      }
-      .desktop-full-page {
-        max-width: none;
-      }
-      .desktop-full-page-no-padding {
-        padding: 0;
-      }
-      @media screen and (max-width: 749px) {
-        .mobile-full-page {
-          max-width: none;
-          padding: 0;
-        }
-      }
-      .isolate {
-        position: relative;
-        z-index: 0;
-      }
-      .gradient {
-        background: var(--gradient-background, none);
-      }
-      .center {
-        text-align: center;
-      }
-      .left {
-        text-align: left;
-      }
-      .right {
-        text-align: right;
-      }
-      .visually-hidden {
-        position: absolute !important;
-        overflow: hidden;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        padding: 0;
-        border: 0;
-        clip: rect(0 0 0 0);
-        word-wrap: normal !important;
-      }
-      .no-js-hidden {
-        display: block;
-      }
-      .placeholder-svg {
-        width: 100%;
-        height: 100%;
-        fill: currentColor;
-        background: rgba(var(--color-foreground, 18, 18, 18), 0.04);
-      }
-      .index-0 {
-        order: 0;
-      }
-      .index-1 {
-        order: 1;
-      }
-      .index-2 {
-        order: 2;
-      }
-      @media screen and (min-width: 750px) {
-        .desktop-index-0 {
-          order: 0;
-        }
-        .desktop-index-1 {
-          order: 1;
-        }
-        .desktop-index-2 {
-          order: 2;
-        }
-      }
-      .title {
-        margin: 0 0 2rem;
-      }
-      .title-wrapper {
-        margin-bottom: 3rem;
-      }
-      .title-wrapper--no-top-margin {
-        margin-top: 0;
-      }
-      .rte > p:first-child {
-        margin-top: 0;
-      }
-      .rte > p:last-child {
-        margin-bottom: 0;
-      }
-      .rte:after {
-        clear: both;
-        content: '';
-        display: block;
-      }
-      .rte ul,
-      .rte ol {
-        list-style-position: inside;
-        padding-left: 2rem;
-      }
-      .rte li {
-        list-style: inherit;
-      }
-      .content-rte > * {
-        margin: 0;
-      }
-      .content-rte > * + * {
-        margin-top: 2rem;
-      }
-      .content-rte > product-form {
-        display: block;
-      }
-      .media {
-        position: relative;
-        overflow: hidden;
-        display: block;
-      }
-      .media > img,
-      .media > video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .media > img {
-        position: absolute;
-        top: 0;
-        left: 0;
-      }
-      .media--square {
-        padding-bottom: 100%;
-      }
-      .media--portrait {
-        padding-bottom: 125%;
-      }
-      .media--landscape {
-        padding-bottom: 66.6%;
-      }
-      .media--cropped {
-        padding-bottom: 56%;
-      }
-      .media--16-9 {
-        padding-bottom: 56.25%;
-      }
-      .global-media-settings {
-        overflow: hidden;
-        border-radius: var(--media-radius, 0);
-      }
-      .card-wrapper {
-        position: relative;
-      }
-      .card--standard {
-        padding: 0;
-      }
-      .card--card {
-        border-radius: var(--card-corner-radius, 0);
-        overflow: hidden;
-      }
-      .grid {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: var(--grid-desktop-horizontal-spacing, 1rem);
-        row-gap: var(--grid-desktop-vertical-spacing, 1rem);
-      }
-      .grid__item {
-        width: calc(25% - var(--grid-desktop-horizontal-spacing, 1rem) * 3 / 4);
-        flex-grow: 1;
-        flex-shrink: 0;
-      }
-      @media screen and (min-width: 750px) {
-        .grid--2-col-tablet .grid__item {
-          width: calc(50% - var(--grid-desktop-horizontal-spacing, 1rem) / 2);
-        }
-        .grid--3-col-tablet .grid__item {
-          width: calc(33.33% - var(--grid-desktop-horizontal-spacing, 1rem) * 2 / 3);
-        }
-      }
-      @media screen and (max-width: 749px) {
-        .grid__item {
-          width: 100%;
-        }
-      }
-      .button {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        border: 0;
-        padding: 1rem 3rem;
-        cursor: pointer;
-        font: inherit;
-        text-decoration: none;
-        appearance: none;
-        -webkit-appearance: none;
-        border-radius: var(--buttons-radius, 0);
-      }
-      .button--primary {
-        background: rgb(var(--color-button, 18, 18, 18));
-        color: rgb(var(--color-button-text, 255, 255, 255));
-      }
-      .button--secondary {
-        background: transparent;
-        border: 1px solid rgb(var(--color-button, 18, 18, 18));
-        color: rgb(var(--color-button, 18, 18, 18));
-      }
-      .button--full-width {
-        width: 100%;
-      }
-      .button--has-spinner {
-        position: relative;
-      }
-      .loading-overlay__spinner {
-        display: none;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-      }
-      .spinner {
-        animation: rotator 1.4s linear infinite;
-      }
-      @keyframes rotator {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(270deg);
-        }
-      }
-      .field {
-        position: relative;
-        width: 100%;
-        display: flex;
-      }
-      .field__input {
-        width: 100%;
-        padding: 1.5rem;
-        border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.55);
-        border-radius: var(--inputs-radius, 0);
-        background-color: rgb(var(--color-background, 255, 255, 255));
-        color: rgb(var(--color-foreground, 18, 18, 18));
-        font-size: 1.4rem;
-        appearance: none;
-      }
-      .field__label {
-        position: absolute;
-        left: 1.6rem;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        font-size: 1.4rem;
-        transition:
-          top 0.1s,
-          font-size 0.1s;
-        color: rgba(var(--color-foreground, 18, 18, 18), 0.75);
-      }
-      .select {
-        position: relative;
-      }
-      .select__select {
-        appearance: none;
-        -webkit-appearance: none;
-        padding: 1rem 3rem 1rem 1.5rem;
-        width: 100%;
-        border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.55);
-        border-radius: var(--inputs-radius, 0);
-        background: transparent;
-        color: currentColor;
-        font-size: 1.4rem;
-        cursor: pointer;
-      }
-      .select .icon-caret {
-        position: absolute;
-        right: 1rem;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-      }
-      .popup-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 999;
-        display: none;
-      }
-      .popup-overlay--active {
-        display: block;
-      }
-      .popup-modal {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1000;
-        max-width: 90vw;
-        max-height: 90vh;
-        overflow: auto;
-        display: none;
-        border-radius: 0.8rem;
-      }
-      .popup-modal--active {
-        display: flex;
-      }
-      .popup-modal__container {
-        display: flex;
-        min-height: 100%;
-      }
-      .popup-modal--image .popup-modal__container {
-        flex-direction: row;
-      }
-      .popup-modal--image-second .popup-modal__container {
-        flex-direction: row-reverse;
-      }
-      .popup-modal__image {
-        flex: 0 0 50%;
-      }
-      .popup-modal__image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .popup-modal__content {
-        flex: 1;
-        padding: 3rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .popup-modal__close {
-        position: absolute;
-        top: 1rem;
-        right: 1rem;
-        z-index: 10;
-        background: none;
-        border: none;
-        cursor: pointer;
-        width: 2rem;
-        height: 2rem;
-        padding: 0;
-      }
-      .popup-modal__close span {
-        display: block;
-        width: 100%;
-        height: 2px;
-        background: currentColor;
-        position: absolute;
-        top: 50%;
-        left: 0;
-      }
-      .popup-modal__close span:first-child {
-        transform: rotate(45deg);
-      }
-      .popup-modal__close span:last-child {
-        transform: rotate(-45deg);
-      }
-      .compare-price {
-        text-decoration: line-through;
-        opacity: 0.7;
-      }
-      .regular-price {
-        font-weight: bold;
-      }
-      .newsletter-form__field-wrapper {
-        display: flex;
-        gap: 1rem;
-      }
-      .newsletter-form__field-wrapper .field {
-        flex: 1;
-      }
-      @media screen and (max-width: 749px) {
-        .popup-modal {
-          max-width: 95vw;
-        }
-        .popup-modal--image .popup-modal__container,
-        .popup-modal--image-second .popup-modal__container {
-          flex-direction: column;
-        }
-        .popup-modal__image {
-          flex: 0 0 auto;
-          max-height: 30vh;
-        }
-      }
-    </style>
+    {%- comment -%}
+      Etapa 3: el bloque <style> que estaba aqui (unos 10 KB en cada pagina) ahora es assets/sq-utilidades.css.
+      Va en el mismo lugar de la cascada y sigue bloqueando el pintado, como cuando venia escrito en el HTML.
+    {%- endcomment -%}
+    {{ 'sq-utilidades.css' | asset_url | stylesheet_tag }}
 
     {% render 'head-variables' %}
 
@@ -678,6 +326,32 @@
       <script src="{{ 'terms-checkbox.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
     {% render 'back-to-top' %}
+    {%- unless sq_iconos -%}
+      {%- comment -%}
+        Red de seguridad de los iconos (etapa 3): el head no pidio la fuente porque el contenido de la pagina
+        no trae iconos. Si igual hay uno (en el encabezado, el pie, un panel, o agregado despues por un script),
+        la hoja se pide aqui, una sola vez.
+      {%- endcomment -%}
+      <script>
+        (function () {
+          var url = {{ 'material-symbols.css' | asset_url | json }};
+          function cargar() {
+            if (document.querySelector('link[data-sq-iconos]')) return true;
+            if (!document.querySelector('.material-symbols-outlined')) return false;
+            var hoja = document.createElement('link');
+            hoja.rel = 'stylesheet';
+            hoja.href = url;
+            hoja.setAttribute('data-sq-iconos', '');
+            document.head.appendChild(hoja);
+            return true;
+          }
+          if (cargar()) return;
+          document.addEventListener('DOMContentLoaded', cargar);
+          document.addEventListener('shopify:section:load', cargar);
+          document.addEventListener('cart:item-added', function () { setTimeout(cargar, 0); });
+        })();
+      </script>
+    {%- endunless -%}
 
     {%- if settings.preload_links -%}
       {%- unless request.design_mode -%}

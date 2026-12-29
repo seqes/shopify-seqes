@@ -42,7 +42,9 @@
 						{%- endfor -%}
 					</div>
 					{%- endcapture -%}
-					{{ scrolling_text }}{{ scrolling_text }}{{ scrolling_text }}
+					{%- comment -%}Seqes etapa 5: las dos copias que arman la cinta sin fin quedan fuera de lectores de pantalla y del teclado.{%- endcomment -%}
+					{%- assign scrolling_text_copia = scrolling_text | replace_first: '<div>', '<div aria-hidden="true">' | replace: '<a href=', '<a tabindex="-1" href=' -%}
+					{{ scrolling_text }}{{ scrolling_text_copia }}{{ scrolling_text_copia }}
 				{%- elsif announcement_bar_layout == 'carousel' -%}
 					<slide-show class="carousel" data-autoplay="{{ autoplay }}">
 						{%- for block in section.blocks -%}

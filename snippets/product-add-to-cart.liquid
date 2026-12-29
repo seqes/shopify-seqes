@@ -36,7 +36,7 @@
           {{ block.shopify_attributes }}
         >
 			    <quantity-selector class="quantity">
-						<button class="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}">
+						<button class="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title }}">
 							{% render 'svg-icons' with 'minus' %}
 						</button>
 			      <input
@@ -51,9 +51,9 @@
 	            {% endif %}
 							step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
 							form="{{ product_form_id }}"
-							aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}"
+							aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title }}"
 						>
-						<button class="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title | escape }}">{% render 'svg-icons' with 'plus' %}</button>
+						<button class="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title }}">{% render 'svg-icons' with 'plus' %}</button>
 			    </quantity-selector>
 				</div>
 				{%- endif -%}

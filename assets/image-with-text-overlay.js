@@ -10,6 +10,11 @@ if (!customElements.get('image-with-text-overlay')) {
 
       this.tl = false;
       this.splittext = false;
+      this.observers = [];
+    }
+    stopObservers() {
+      this.observers.forEach(function (observer) { observer.disconnect(); });
+      this.observers = [];
     }
     connectedCallback() {
       if (document.body.classList.contains('animations-true') && typeof gsap !== 'undefined') {
@@ -17,8 +22,15 @@ if (!customElements.get('image-with-text-overlay')) {
       }
     }
     disconnectedCallback() {
+      this.stopObservers();
       if (document.body.classList.contains('animations-true') && typeof gsap !== 'undefined') {
-        if (this.tl) this.tl.kill();
+        if (this.tl) {
+          // Fuera de la portada el texto solo esta oculto por la animacion preparada: antes de soltarla
+          // se lleva a su estado final, asi el texto queda visible si la seccion se quita y vuelve
+          // (por ejemplo, al reordenar en el editor de temas).
+          if (!this.classList.contains('image-with-text-overlay--first')) this.tl.progress(1);
+          this.tl.kill();
+        }
         if (this.splittext) this.splittext.revert();
       }
     }
@@ -30,7 +42,19 @@ if (!customElements.get('image-with-text-overlay')) {
         ? window.SeqesFontsReady(1500)
         : (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve());
 
+      // La primera seccion de la pagina (portada) conserva su entrada de siempre: nace oculta por CSS
+      // y se muestra al cargar. En las demas el texto nace visible y la animacion es un extra:
+      // solo se prepara si toda la seccion esta bajo la pantalla y el navegador puede avisar cuando entra.
+      const isFirst = section.classList.contains('image-with-text-overlay--first');
+
       fontsReady.then(function () {
+        if (!isFirst) {
+          const start = section.getBoundingClientRect();
+          if (start.top < window.innerHeight || typeof IntersectionObserver === 'undefined') {
+            return;
+          }
+        }
+
         let button_offset = 0;
 
         section.splittext = new SplitText(section.querySelectorAll('.image-with-text-overlay--heading, p:not(.subheading)'), {
@@ -90,6 +114,29 @@ if (!customElements.get('image-with-text-overlay')) {
           });
         }
 
+        if (!isFirst) {
+          // El aviso lo da el navegador mirando la posicion real de la seccion en cada momento, asi no
+          // depende de posiciones calculadas al cargar (que quedan viejas si la pagina cambia de alto
+          // mientras cargan imagenes o carruseles, y dejaban el texto sin aparecer).
+          // Se muestra cuando el borde superior cruza la mitad de la pantalla (igual que antes) o cuando
+          // la seccion completa ya esta a la vista.
+          const reveal = function (entries) {
+            for (let i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                section.stopObservers();
+                if (section.tl) section.tl.play();
+                return;
+              }
+            }
+          };
+          section.observers = [
+            new IntersectionObserver(reveal, { rootMargin: '0px 0px -50% 0px', threshold: 0 }),
+            new IntersectionObserver(reveal, { threshold: 0.99 })
+          ];
+          section.observers.forEach(function (observer) { observer.observe(section); });
+          return;
+        }
+
         if (typeof ScrollTrigger !== 'undefined') {
           ScrollTrigger.create({
             trigger: section,
@@ -113,15 +160,17 @@ if (!customElements.get('image-with-text-overlay')) {
         }, 2500);
       });
 
-      setTimeout(function () {
-        section.querySelectorAll('.image-with-text-overlay--heading, .rte p, .subheading, .button').forEach(function (el) {
-          const cs = getComputedStyle(el);
-          if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
-            el.style.visibility = 'visible';
-            el.style.opacity = '';
-          }
-        });
-      }, 3000);
+      if (isFirst) {
+        setTimeout(function () {
+          section.querySelectorAll('.image-with-text-overlay--heading, .rte p, .subheading, .button').forEach(function (el) {
+            const cs = getComputedStyle(el);
+            if (cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+              el.style.visibility = 'visible';
+              el.style.opacity = '';
+            }
+          });
+        }, 3000);
+      }
 
       if (section.querySelector('.thb-parallax-image')) {
         gsap.fromTo(section.querySelectorAll('.thb-parallax-image'), {

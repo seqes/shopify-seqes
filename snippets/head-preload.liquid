@@ -25,3 +25,23 @@
   window.lazySizesConfig.loadMode = 1;
   window.lazySizesConfig.loadHidden = false;
 </script>
+{%- comment -%}
+  Etapa 3 (velocidad): fotos que llenan su caja recortandose (object-fit: cover) en la foto con texto encima y en
+  las columnas. La carga diferida elige el archivo segun el ANCHO de la caja; cuando la caja es mas alta que la
+  foto, la foto se agranda para cubrir el alto y haria falta un archivo mas ancho que el que se eligio. Aqui se
+  corrige ese calculo: se pide el ancho que la foto necesita para cubrir el alto de la caja. Solo sube el valor,
+  nunca lo baja, y solo mira esas dos secciones.
+{%- endcomment -%}
+<script>
+  document.addEventListener('lazybeforesizes', function (e) {
+    var img = e.target;
+    if (!img || !e.detail || !img.closest) return;
+    if (!img.closest('.image-with-text-overlay, .multicolumn__image--inner')) return;
+    var ancho = parseInt(img.getAttribute('width'), 10);
+    var alto = parseInt(img.getAttribute('height'), 10);
+    var altoCaja = img.offsetHeight;
+    if (!ancho || !alto || !altoCaja) return;
+    var necesario = Math.ceil((altoCaja * ancho) / alto);
+    if (necesario > e.detail.width) e.detail.width = necesario;
+  });
+</script>

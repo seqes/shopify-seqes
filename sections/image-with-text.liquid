@@ -84,9 +84,10 @@
 							{%- when 'subheading' -%}
 								<p class="subheading" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
 							{%- when 'heading' -%}
-								<h3 class="{{ block.settings.heading_size }}" {{ block.shopify_attributes }}>{{ block.settings.text | newline_to_br }}</h3>
+								<h2 class="{{ block.settings.heading_size }}" {{ block.shopify_attributes }}>{{ block.settings.text | newline_to_br }}</h2>
 							{%- when 'text' -%}
-								<div class="rte description-size--{{ block.settings.description_size }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+								{%- comment -%}Seqes etapa 5: un titulo 1 escrito dentro del texto (por ejemplo en un campo de la pagina) sale como titulo 2 con el mismo aspecto, para que la pagina tenga un solo titulo principal.{%- endcomment -%}
+								<div class="rte description-size--{{ block.settings.description_size }}" {{ block.shopify_attributes }}>{{ block.settings.text | replace: '<h1>', '<h2 class="h1">' | replace: '</h1>', '</h2>' }}</div>
 							{%- when 'button' -%}
 								{% if block.settings.button_text != blank %}
 									<a class="button" href="{{ block.settings.button_link }}" role="button" title="{{ block.settings.button_text | escape }}" {{ block.shopify_attributes }}><span>{{ block.settings.button_text }}</span></a>

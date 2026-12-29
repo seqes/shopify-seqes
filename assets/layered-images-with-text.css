@@ -92,6 +92,7 @@
       max-width: 600px;
       margin: 0 auto; }
     .layered-images-with-text__content p,
+    .layered-images-with-text__content--inner > h2,
     .layered-images-with-text__content h3 {
       color: var(--color-text, --color-body); }
     .layered-images-with-text__content .text-button {

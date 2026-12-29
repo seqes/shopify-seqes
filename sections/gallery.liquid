@@ -52,7 +52,7 @@
                     <p class="subheading">{{ block.settings.subheading }}</p>
                   {% endif %}
                   {% if block.settings.title != blank %}
-                    <h4 class="{{ heading_size }}">{{ block.settings.title }}</h4>
+                    <h2 class="{{ heading_size }}">{{ block.settings.title }}</h2>
                   {% endif %}
                   {% if block.settings.text != blank %}
                     <p>{{ block.settings.text }}</p>
@@ -99,7 +99,7 @@
       <div class="side-panel-inner">
         <div class="side-panel-header">
           <div>
-            <h4>{{ 'general.shop_the_look' | t }}</h4>
+            <h2>{{ 'general.shop_the_look' | t }}</h2>
             <side-panel-close class="side-panel-close" tabindex="0">
               {%- render 'svg-icons' with 'close' -%}
             </side-panel-close>

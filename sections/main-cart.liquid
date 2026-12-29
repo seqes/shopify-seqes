@@ -11,7 +11,7 @@
     <div class="thb-cart-form" id="Cart" data-id="{{ section.id }}">
       {%- if cart != empty -%}
         <form action="{{ routes.cart_url }}" method="post" novalidate>
-          <h4>{{ 'sections.cart.title' | t }}</h4>
+          <h1 class="h4">{{ 'sections.cart.title' | t }}</h1>
           <table class="cart-items no-borders">
             <thead>
               <th class="product-name">{{ 'sections.cart.headings.product' | t }}</th>
@@ -82,7 +82,7 @@
                           <button
                             class="minus"
                             type="button"
-                            aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}"
+                            aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title }}"
                           >
                             {% render 'svg-icons' with 'minus' %}
                           </button>
@@ -98,12 +98,12 @@
                             step="{{ item.variant.quantity_rule.increment }}"
                             class="qty"
                             data-index="{{ item.index | plus: 1 }}"
-                            aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                            aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title }}"
                           >
                           <button
                             class="plus"
                             type="button"
-                            aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}"
+                            aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title }}"
                           >
                             {% render 'svg-icons' with 'plus' %}
                           </button>
@@ -129,7 +129,7 @@
                   </td>
                   <td class="product-quantity">
                     <quantity-selector class="quantity cart-update" data-id="{{ item.key | escape }}">
-                      <button class="minus" type="button">{% render 'svg-icons' with 'minus' %}</button>
+                      <button class="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title }}">{% render 'svg-icons' with 'minus' %}</button>
                       <input
                         type="number"
                         name="updates[]"
@@ -142,9 +142,9 @@
                         step="{{ item.variant.quantity_rule.increment }}"
                         class="qty"
                         data-index="{{ item.index | plus: 1 }}"
-                        aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                        aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title }}"
                       >
-                      <button class="plus" type="button">{% render 'svg-icons' with 'plus' %}</button>
+                      <button class="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title }}">{% render 'svg-icons' with 'plus' %}</button>
                     </quantity-selector>
                     <a
                       href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0"

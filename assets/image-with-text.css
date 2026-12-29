@@ -68,6 +68,7 @@
     .image-with-text__content__image {
       margin-bottom: 30px; }
     .image-with-text__content p,
+    .image-with-text__content--inner > h2,
     .image-with-text__content h3 {
       color: var(--color-text, --color-body); }
     .image-with-text__content .text-button {

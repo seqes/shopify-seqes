@@ -6,12 +6,28 @@
   {%- assign outline_button = false -%}
   {%- assign has_icon_text = section.blocks | where: 'type', 'seqes_icon_text' -%}
   {%- if has_icon_text.size > 0 -%}
-    {%- render 'seqes-icon-text-css' -%}
+    {%- render 'sq-icon-text-css' -%}
   {%- endif -%}
   {% for block in section.blocks %}
     {%- case block.type -%}
       {%- when '@app' -%}
-        {% render block %}
+        {%- comment -%}
+          Etapa 3 (velocidad): el bloque de formulario de Klaviyo trae su propia hoja de estilos, que el
+          navegador espera antes de pintar el resto de la ficha (unos 750 ms en la medicion del 14-dic).
+          El formulario lo dibuja el script de Klaviyo mas tarde, asi que su hoja puede llegar sin frenar:
+          se pide con media="print" y pasa a "all" cuando termina de bajar. Solo se toca la salida de
+          bloques de app que nombran a Klaviyo, y solo el atributo media="all" de su hoja de estilos; si
+          Shopify la entrega de otra forma, el reemplazo no calza y el bloque sale tal cual, como antes.
+          Los demas bloques de app (y Mercado Pago) no se tocan.
+        {%- endcomment -%}
+        {%- capture sq_app_html -%}{% render block %}{%- endcapture -%}
+        {%- assign sq_app_minus = sq_app_html | downcase -%}
+        {%- if sq_app_minus contains 'klaviyo' and sq_app_html contains 'rel="stylesheet"' -%}
+          {%- capture sq_css_sin_frenar -%}media="print" onload="this.media='all'"{%- endcapture -%}
+          {{ sq_app_html | replace: 'media="all"', sq_css_sin_frenar }}
+        {%- else -%}
+          {{ sq_app_html }}
+        {%- endif -%}
       {%- when 'text' -%}
         <p class="product--text {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
           {{- block.settings.text -}}
@@ -48,7 +64,7 @@
         </div>
       {%- when 'seqes_icon_text' -%}
         <div {{ block.shopify_attributes }}>
-          {%- render 'seqes-icon-text',
+          {%- render 'sq-icon-text',
             text: block.settings.text,
             link: block.settings.link,
             link_text: block.settings.link_text,
@@ -253,7 +269,7 @@
           {%- if block.settings.side_panel_1_label != '' -%}
             <button class="side-panel-links--link no-js-hidden" data-id="1">
               {%- if block.settings.side_panel_1_icon contains 'seqes_' -%}
-                {% render 'seqes-icons', icon: block.settings.side_panel_1_icon %}
+                {% render 'sq-icons', icon: block.settings.side_panel_1_icon %}
               {%- else -%}
                 {% render 'svg-icons-inline', icon: block.settings.side_panel_1_icon %}
               {%- endif -%}
@@ -270,7 +286,7 @@
           {%- if block.settings.side_panel_2_label != '' -%}
             <button class="side-panel-links--link no-js-hidden" data-id="2">
               {%- if block.settings.side_panel_2_icon contains 'seqes_' -%}
-                {% render 'seqes-icons', icon: block.settings.side_panel_2_icon %}
+                {% render 'sq-icons', icon: block.settings.side_panel_2_icon %}
               {%- else -%}
                 {% render 'svg-icons-inline', icon: block.settings.side_panel_2_icon %}
               {%- endif -%}
@@ -287,7 +303,7 @@
           {%- if block.settings.side_panel_3_label != '' -%}
             <button class="side-panel-links--link no-js-hidden" data-id="3">
               {%- if block.settings.side_panel_3_icon contains 'seqes_' -%}
-                {% render 'seqes-icons', icon: block.settings.side_panel_3_icon %}
+                {% render 'sq-icons', icon: block.settings.side_panel_3_icon %}
               {%- else -%}
                 {% render 'svg-icons-inline', icon: block.settings.side_panel_3_icon %}
               {%- endif -%}

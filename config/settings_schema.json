@@ -1095,6 +1095,17 @@
     ]
   },
   {
+    "name": "Seqes imagen para compartir",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "sq_imagen_compartir",
+        "label": "Imagen de respaldo para redes y mensajería",
+        "info": "Se usa cuando la página no tiene imagen propia (por ejemplo la portada o el carrito). Ideal 1200 x 630 px. Si queda vacía se usa la imagen de portada de la marca y después el logo."
+      }
+    ]
+  },
+  {
     "name": "Seqes cuotas sin interés",
     "settings": [
       {

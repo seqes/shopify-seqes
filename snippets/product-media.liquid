@@ -47,6 +47,15 @@
         endif
 
         assign alt = media.preview_image.alt | split: '#' | first
+
+        comment
+          Seqes etapa 5: si la foto no tiene texto alternativo en el producto, se usa el nombre del producto
+          para que no quede vacia ante lectores de pantalla y buscadores. Un texto propio por foto sigue siendo mejor.
+        endcomment
+        assign sq_alt_foto = alt
+        if sq_alt_foto == blank
+          assign sq_alt_foto = product.title
+        endif
       -%}
       <div
         class="product-single__media product-single__media-image aspect-ratio aspect-ratio--{{ media_aspect_ratio }}"
@@ -75,7 +84,8 @@
           image: media.preview_image,
           sizes: sizes,
           sizes_attr: sizes_attr,
-          priority: priority
+          priority: priority,
+          alt: sq_alt_foto
         -%}
         {%- if alt != blank and display_captions -%}
           <span class="figcaption">{{ alt }}</span>

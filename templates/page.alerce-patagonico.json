@@ -234,7 +234,7 @@
         "button_pLLpNg": {
           "type": "button",
           "settings": {
-            "button_text": "QUiero saber más de la crema corporal",
+            "button_text": "Quiero saber más de la crema corporal",
             "button_link": "shopify://products/crema-corporal",
             "button_outline": false
           }
@@ -261,6 +261,10 @@
         "disable_top_spacing": true,
         "disable_bottom_spacing": true
       }
+    },
+    "sq_datos_articulo": {
+      "type": "sq-datos-articulo",
+      "settings": {}
     }
   },
   "order": [
@@ -271,6 +275,7 @@
     "image_with_text_CG8i3V",
     "image_with_text_W7YH6i",
     "image_with_text_bxNBJL",
-    "image_with_text_overlay_RkEtYx"
+    "image_with_text_overlay_RkEtYx",
+    "sq_datos_articulo"
   ]
 }

@@ -1,7 +1,8 @@
 {{ 'text-with-icons.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.sq_animar -%}
   {{ 'sq-sellos.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'sq-sellos.js' | asset_url }}" defer="defer"></script>
+  {%- comment -%}type="module": el navegador ejecuta el archivo una sola vez aunque varias secciones lo pidan.{%- endcomment -%}
+  <script type="module" src="{{ 'sq-sellos.js' | asset_url }}"></script>
 {%- endif -%}
 {%- liquid
   assign mobile_swipe = section.settings.mobile_swipe
@@ -34,6 +35,34 @@
     {% for block in section.blocks %}
       <div class="text-with-icons__block {% if block.settings.text != blank %} has-no-content{% endif %}">
         <div class="text-with-icons__icon">
+          {%- if block.settings.image != blank -%}
+            {%- comment -%}
+              Etapa 3 (velocidad): el icono se muestra chico (80 a 150 px), asi que se ofrece en varios anchos y
+              el navegador baja el que calza con el tamano real y la densidad de la pantalla, en vez del archivo
+              original completo. El original queda como la opcion mas grande: nunca se ve menos nitido que antes.
+              width y height siguen siendo los del original (el tamano en pantalla lo decide el CSS, como antes).
+            {%- endcomment -%}
+            {%- liquid
+              assign sq_icono = block.settings.image
+              assign sq_icono_anchos = '100,160,240,320,480' | split: ','
+              assign sq_icono_src = sq_icono | image_url
+              if sq_icono.width > 320
+                assign sq_icono_src = sq_icono | image_url: width: 320
+              endif
+            -%}
+            {%- capture sq_icono_srcset -%}
+              {%- if sq_icono.width != blank -%}
+                {%- for sq_ancho in sq_icono_anchos -%}
+                  {%- assign sq_ancho_num = sq_ancho | plus: 0 -%}
+                  {%- if sq_ancho_num < sq_icono.width -%}
+                    {{- sq_icono | image_url: width: sq_ancho_num }} {{ sq_ancho_num }}w,{{ ' ' -}}
+                  {%- endif -%}
+                {%- endfor -%}
+                {{- sq_icono | image_url }} {{ sq_icono.width }}w
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- assign sq_icono_srcset = sq_icono_srcset | strip -%}
+          {%- endif -%}
           {%- if block.settings.image != blank and section.settings.sq_animar -%}
             {%- comment -%} Seqes: el mismo marcado de los sellos animados de logo-list (dos copias de la misma imagen, una sola descarga). {%- endcomment -%}
             {%- assign sq_archivo = block.settings.image.src | split: '/' | last | split: '?' | first | split: '.' | first -%}
@@ -41,7 +70,11 @@
             <span class="sq-sello" style="{% render 'sq-sello-trazo', archivo: sq_archivo, modo: 'estilo' %}">
               <span class="sq-sello__anillo">
                 <img
-                  data-src="{{ block.settings.image | image_url }}"
+                  data-src="{{ sq_icono_src }}"
+                  {%- if sq_icono_srcset != blank %}
+                  data-srcset="{{ sq_icono_srcset }}"
+                  data-sizes="auto"
+                  {%- endif %}
                   alt="{{ sq_alt }}"
                   width="{{ block.settings.image.width }}"
                   height="{{ block.settings.image.height }}"
@@ -49,7 +82,7 @@
                 />
                 <noscript>
                   <img
-                    src="{{ block.settings.image | image_url }}"
+                    src="{{ sq_icono_src }}"
                     alt="{{ sq_alt }}"
                     width="{{ block.settings.image.width }}"
                     height="{{ block.settings.image.height }}"
@@ -58,7 +91,11 @@
               </span>
               <span class="sq-sello__centro" aria-hidden="true">
                 <img
-                  data-src="{{ block.settings.image | image_url }}"
+                  data-src="{{ sq_icono_src }}"
+                  {%- if sq_icono_srcset != blank %}
+                  data-srcset="{{ sq_icono_srcset }}"
+                  data-sizes="auto"
+                  {%- endif %}
                   alt=""
                   width="{{ block.settings.image.width }}"
                   height="{{ block.settings.image.height }}"
@@ -69,7 +106,11 @@
             </span>
           {%- elsif block.settings.image != blank -%}
             <img
-              data-src="{{ block.settings.image | image_url }}"
+              data-src="{{ sq_icono_src }}"
+              {%- if sq_icono_srcset != blank %}
+              data-srcset="{{ sq_icono_srcset }}"
+              data-sizes="auto"
+              {%- endif %}
               alt="{{ block.settings.image_alt | default: block.settings.image.alt | escape }}"
               width="{{ block.settings.image.width }}"
               height="{{ block.settings.image.height }}"
@@ -77,7 +118,7 @@
             />
             <noscript>
               <img
-                src="{{ block.settings.image | image_url }}"
+                src="{{ sq_icono_src }}"
                 alt="{{ block.settings.image_alt | default: block.settings.image.alt | escape }}"
                 width="{{ block.settings.image.width }}"
                 height="{{ block.settings.image.height }}"
@@ -89,7 +130,7 @@
         </div>
         <div class="text-with-icons__block-content">
           {% if block.settings.heading != blank %}
-            <h6 class="body-font">{{ block.settings.heading }}</h6>
+            <h2 class="h6 body-font">{{ block.settings.heading }}</h2>
           {% endif %}
           {% if block.settings.text != blank %}
             {{ block.settings.text }}

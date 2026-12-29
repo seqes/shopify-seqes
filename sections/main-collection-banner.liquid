@@ -42,7 +42,10 @@
     <div class="small-12 columns">
       {%- if show_collection_image and image -%}
         <div class="collection-banner--image">
+          {%- comment -%} Marcas para que layout/theme.liquid copie esta precarga al head. No borrarlas. {%- endcomment -%}
+          <!--sq-precarga-->
           {%- render 'responsive-preload', image: image, sizes: '0x350,0x700' -%}
+          <!--/sq-precarga-->
           {%- render 'responsive-image', image: image, sizes: '0x350,0x700', priority: 'high' -%}
         </div>
       {%- endif -%}
