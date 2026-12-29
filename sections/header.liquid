@@ -56,7 +56,7 @@
     "@type": "Organization",
     "name": {{ shop.name | json }},
     {% if section.settings.logo %}
-      "logo": {{ section.settings.logo | image_url: width: section.settings.logo.width | prepend: "https:" | json }},
+      "logo": {{ images['Logo_Completo_Blanco_Fondo_Verde.png'] | default: section.settings.logo | image_url: width: 1500 | prepend: "https:" | json }},
     {% endif %}
     {%- assign redes = 'facebook,instagram,tiktok,threads,youtube,twitter,pinterest,linkedin,snapchat,vimeo' | split: ',' -%}
     {%- capture same_as -%}
