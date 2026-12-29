@@ -128,14 +128,14 @@
       .featured-product-card .product-cart-item {
         display: none; } }
 
-@keyframes sq-fpc-force-visible {
+@keyframes seqes-fpc-force-visible {
   to { visibility: visible; opacity: 1; } }
-@keyframes sq-fpc-force-subheading {
+@keyframes seqes-fpc-force-subheading {
   to { opacity: 0.6; } }
 .animations-true .featured-product-card--content .featured-product-card--heading,
 .animations-true .featured-product-card--content .rte p {
-  animation: sq-fpc-force-visible 0s 3s forwards; }
+  animation: seqes-fpc-force-visible 0s 3s forwards; }
 .animations-true .featured-product-card--content .subheading {
-  animation: sq-fpc-force-subheading 0s 3s forwards; }
+  animation: seqes-fpc-force-subheading 0s 3s forwards; }
 .animations-true .featured-product-card--content .button {
-  animation: sq-fpc-force-visible 0s 3s forwards; }
+  animation: seqes-fpc-force-visible 0s 3s forwards; }

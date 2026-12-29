@@ -32,8 +32,7 @@ if (!customElements.get('back-to-top')) {
 			window.scrollTo({
 				top: 0,
 				left: 0,
-				// Etapa 5: sin animacion si el sistema pide reducir movimiento
-				behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? "auto" : "smooth"
+				behavior: "smooth"
 			});
 		}
 	}

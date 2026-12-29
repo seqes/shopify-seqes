@@ -1,8 +1,7 @@
 {{ 'logo-list.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.sq_animar -%}
   {{ 'sq-sellos.css' | asset_url | stylesheet_tag }}
-  {%- comment -%}type="module": el navegador ejecuta el archivo una sola vez aunque varias secciones lo pidan.{%- endcomment -%}
-  <script type="module" src="{{ 'sq-sellos.js' | asset_url }}"></script>
+  <script src="{{ 'sq-sellos.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 {% liquid
   assign section_heading = section.settings.heading

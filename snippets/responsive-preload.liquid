@@ -1,7 +1,6 @@
 {%- comment -%}
   Solo se precargan imagenes de primer pliegue (LCP): deben apuntar a la
   misma URL que el <img priority="high"> de responsive-image.
-  fetchpriority="high": sin eso el navegador pide la precarga de una imagen con prioridad baja.
 {%- endcomment -%}
 {%- assign image_sizes = sizes | split: ',' -%}
 {%- capture srcset -%}
@@ -36,7 +35,6 @@
 <link
   rel="preload"
   as="image"
-  fetchpriority="high"
   href="{{- src -}}"
   imagesrcset="{{ srcset | slice: 0, l | strip_newlines }}"
   imagesizes="{{ sizes_attr | default: '100vw' }}"

@@ -52,8 +52,7 @@
       "wechat": "WeChat",
       "whatsapp": "WhatsApp"
     },
-    "copied_to_clipboard": "Copiado al portapapeles",
-    "copy_link": "Copiar enlace"
+    "copied_to_clipboard": "Copiado al portapapeles"
   },
   "search": {
     "heading": "Resultados de búsqueda",
@@ -81,14 +80,7 @@
     "story_viewer": "Visor de historias",
     "vendor": "Marca",
     "star_reviews_info": "Calificado con {{ rating_value }} de {{ rating_max }}",
-    "total_reviews": "Total de reseñas",
-    "before_after_slider": "Comparar antes y después",
-    "previous": "Anterior",
-    "next": "Siguiente",
-    "review_slide": "Reseña {{ number }}",
-    "lightbox_close": "Cerrar (Esc)",
-    "lightbox_previous": "Anterior (flecha izquierda)",
-    "lightbox_next": "Siguiente (flecha derecha)"
+    "total_reviews": "Total de reseñas"
   },
   "blogs": {
     "blog": {
@@ -151,9 +143,9 @@
       "shipping_policy_html": "",
       "quantity": {
         "label": "Quantity",
-        "input_label": "Cantidad de {{ product }}",
-        "increase": "Aumentar la cantidad de {{ product }}",
-        "decrease": "Reducir la cantidad de {{ product }}"
+        "input_label": "Quantity for {{ product }}",
+        "increase": "Increase quantity for {{ product }}",
+        "decrease": "Decrease quantity for {{ product }}"
       },
       "inventory": {
         "only_x_left": "{{ quantity }} en stock",
