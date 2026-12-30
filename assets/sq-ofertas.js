@@ -59,9 +59,34 @@
       opts.body = JSON.stringify(body);
     }
     return fetch(url, opts).then(function (r) {
-      return r.json().then(function (d) {
-        if (!r.ok) throw d;
-        return d;
+      return r.json().then(
+        function (d) {
+          if (!r.ok) {
+            if (d && typeof d === 'object') d.sqStatus = r.status;
+            throw d;
+          }
+          return d;
+        },
+        function (e) {
+          if (!r.ok) throw { sqStatus: r.status };
+          throw e;
+        }
+      );
+    });
+  }
+
+  /* Como json(), pero ante un 429 (Shopify pide bajar el ritmo) reintenta con espera creciente. Solo para leer el
+     carrito y poner códigos: un 429 no aplica el cambio, así que repetirlo no duplica nada. */
+  var ESPERAS_429 = [500, 1000, 2000];
+  function jsonReintento(url, body, intento) {
+    intento = intento || 0;
+    return json(url, body).catch(function (err) {
+      var es429 = err && (err.status === 429 || err.sqStatus === 429);
+      if (!es429 || intento >= ESPERAS_429.length) throw err;
+      return new Promise(function (ok) {
+        setTimeout(ok, ESPERAS_429[intento]);
+      }).then(function () {
+        return jsonReintento(url, body, intento + 1);
       });
     });
   }
@@ -69,9 +94,18 @@
   /* Cola: regalo y complemento se agregan uno después del otro (leer el carrito y agregar en paralelo
      podría pisar un cambio con otro). */
   var cola = Promise.resolve();
+  var enCurso = 0; /* tareas en la cola: "Pagar" espera a que terminen (ver esperarAntesDePagar) */
   function enCola(fn) {
+    enCurso++;
     var r = cola.then(fn);
-    cola = r.catch(function () {});
+    cola = r.then(
+      function () {
+        enCurso--;
+      },
+      function () {
+        enCurso--;
+      }
+    );
     return r;
   }
 
@@ -207,7 +241,130 @@
       body.attributes = {};
       body.attributes[ATTR_CODIGOS] = JSON.stringify(mapa);
     }
-    return json(rutas().update, body);
+    return jsonReintento(rutas().update, body);
+  }
+
+  /* Mapa pendiente (Rai, 2026-12-30). El mapa y el código se ponían recién con cart:item-added: si el cliente
+     cambiaba de página antes, el carrito quedaba sin mapa y pagaba sin descuento. Ahora, al enviar la ficha, el
+     mapa del producto se guarda en sessionStorage; se aplica en la misma página o al cargar la siguiente (y al
+     abrir el carrito o tocar "Pagar") y se borra cuando queda puesto con el producto ya en el carrito (si la otra
+     página carga antes de que Shopify termine de agregar, se vuelve a intentar después). Vence a los 10 minutos.
+     Si sessionStorage está bloqueado, queda en memoria: sirve en la misma página, no al cambiar de página.
+     Formato guardado: {producto: {m: "2:COD,3:COD", t: fecha}}; al carrito va solo m, como siempre. */
+  var VENCE_PENDIENTE = 10 * 60 * 1000;
+  var CLAVE_PENDIENTE = 'sq_codigos_pendiente';
+  var pendienteMem = {};
+
+  function leerPendiente() {
+    try {
+      var s = window.sessionStorage.getItem(CLAVE_PENDIENTE);
+      if (s) {
+        var o = JSON.parse(s);
+        if (o && typeof o === 'object') return o;
+      }
+    } catch (e) {}
+    var copia = {};
+    Object.keys(pendienteMem).forEach(function (k) {
+      copia[k] = pendienteMem[k];
+    });
+    return copia;
+  }
+
+  function escribirPendiente(p) {
+    pendienteMem = p;
+    try {
+      if (Object.keys(p).length) window.sessionStorage.setItem(CLAVE_PENDIENTE, JSON.stringify(p));
+      else window.sessionStorage.removeItem(CLAVE_PENDIENTE);
+    } catch (e) {}
+  }
+
+  function guardarPendiente(extra) {
+    var p = leerPendiente();
+    var ahora = Date.now();
+    Object.keys(extra).forEach(function (k) {
+      p[k] = { m: extra[k], t: ahora };
+    });
+    escribirPendiente(p);
+  }
+
+  /* Borra lo que ya quedó puesto con el producto en el carrito, o lo vencido. Si entretanto llegó otro mapa del
+     mismo producto (otra fecha), ese se queda. */
+  function borrarPendiente(hecho, cart) {
+    var p = leerPendiente();
+    var hay = {};
+    (cart.items || []).forEach(function (it) {
+      var pr = it.properties || {};
+      if (!pr[PROP_REGALO] && !pr._sq_bundle) hay[it.product_id] = true;
+    });
+    var ahora = Date.now();
+    Object.keys(hecho).forEach(function (k) {
+      if (!p[k] || p[k].t !== hecho[k].t) return;
+      if (hay[k] || !(ahora - p[k].t < VENCE_PENDIENTE)) delete p[k];
+    });
+    escribirPendiente(p);
+  }
+
+  function hayPendiente() {
+    return Object.keys(leerPendiente()).length > 0;
+  }
+
+  /* Pone en el carrito el mapa pendiente (más extra, si viene) y el código que corresponde. true si cambió algo.
+     Si falla, el pendiente se queda para el próximo intento. */
+  function aplicarPendiente(extra) {
+    var p = leerPendiente();
+    var mapas = {};
+    Object.keys(p).forEach(function (k) {
+      if (p[k] && typeof p[k].m === 'string') mapas[k] = p[k].m;
+    });
+    Object.keys(extra || {}).forEach(function (k) {
+      mapas[k] = extra[k];
+    });
+    if (!Object.keys(mapas).length) {
+      escribirPendiente({});
+      return Promise.resolve(false);
+    }
+    var carrito;
+    return jsonReintento(rutas().cart)
+      .then(function (cart) {
+        carrito = cart;
+        return ajustarCodigos(cart, mapas);
+      })
+      .then(function (r) {
+        borrarPendiente(p, r || carrito);
+        return !!r;
+      });
+  }
+
+  /* Pendiente de hace pocos segundos y sin el producto aún en el carrito: el agregado puede estar terminando. */
+  var RECIENTE = 15000;
+  function hayPendienteReciente() {
+    var p = leerPendiente();
+    var ahora = Date.now();
+    return Object.keys(p).some(function (k) {
+      return p[k] && ahora - p[k].t < RECIENTE;
+    });
+  }
+
+  /* Aplica el pendiente en la cola. Si sigue pendiente y es reciente, reintenta cada segundo (hasta 6 veces).
+     La promesa termina cuando ya no hay nada que esperar. */
+  function aplicarPendienteEnCola(intento) {
+    intento = typeof intento === 'number' ? intento : 0;
+    if (!hayPendiente()) return Promise.resolve(false);
+    return enCola(function () {
+      return aplicarPendiente(null);
+    })
+      .catch(function () {
+        return false;
+      })
+      .then(function (cambio) {
+        if (cambio) refrescarCarrito();
+        if (intento >= 6 || !hayPendienteReciente()) return cambio;
+        return new Promise(function (ok) {
+          setTimeout(ok, 1000);
+        }).then(function () {
+          return aplicarPendienteEnCola(intento + 1);
+        });
+      });
   }
 
   /* Agrega el regalo si el carrito tiene al menos `desde` unidades del producto y aún no lo tiene. */
@@ -321,6 +478,11 @@
                  cliente llega a 3 en varias veces (2 y después 1). */
               self.pendienteRegalo = !!self.dataset.regalo;
               self.pendienteCodigos = !!self.mapaCodigos();
+              if (self.pendienteCodigos) {
+                var extra = {};
+                extra[self.dataset.producto] = self.mapaCodigos();
+                guardarPendiente(extra);
+              }
             }
           },
           true
@@ -385,16 +547,9 @@
       if (!mapa) return Promise.resolve(false);
       var extra = {};
       extra[this.dataset.producto] = mapa;
-      return json(rutas().cart)
-        .then(function (cart) {
-          return ajustarCodigos(cart, extra);
-        })
-        .then(function (r) {
-          return !!r;
-        })
-        .catch(function () {
-          return false;
-        });
+      return aplicarPendiente(extra).catch(function () {
+        return false;
+      });
     }
 
     seleccionado() {
@@ -728,5 +883,49 @@
   document.addEventListener('cart:item-added', function () {
     if (!document.querySelector('sq-ofertas[data-modo="ficha"]')) enCola(revisarRegalos);
   });
-  if (/\/cart\/?$/.test(window.location.pathname)) revisarRegalos();
+  /* Mapa pendiente de otra página: se pone al cargar, al volver con "atrás" (la página sale de la caché sin
+     recargar) y al abrir el carrito lateral. */
+  aplicarPendienteEnCola();
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) aplicarPendienteEnCola();
+  });
+  document.addEventListener('cart-drawer:open', function () {
+    aplicarPendienteEnCola();
+  });
+  if (/\/cart\/?$/.test(window.location.pathname)) enCola(revisarRegalos);
+
+  /* "Pagar" (carrito lateral y página del carrito) espera a que el código quede puesto, con un tope: pasado el
+     tope se va al pago igual, para no dejar a nadie sin poder pagar. */
+  var TOPE_PAGO = 5000;
+  document.addEventListener(
+    'submit',
+    function (e) {
+      var form = e.target;
+      if (!form || form.dataset.sqPagoListo) return;
+      var boton = e.submitter || (form.querySelector && form.querySelector('[name="checkout"]'));
+      if (!boton || boton.name !== 'checkout') return;
+      if (!enCurso && !hayPendiente()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      boton.classList.add('loading');
+      boton.setAttribute('aria-disabled', 'true');
+      var listo = false;
+      var seguir = function () {
+        if (listo) return;
+        listo = true;
+        form.dataset.sqPagoListo = '1';
+        var h = document.createElement('input');
+        h.type = 'hidden';
+        h.name = 'checkout';
+        h.value = boton.value || '1';
+        form.appendChild(h);
+        HTMLFormElement.prototype.submit.call(form);
+      };
+      setTimeout(seguir, TOPE_PAGO);
+      aplicarPendienteEnCola().then(function () {
+        return cola;
+      }).then(seguir, seguir);
+    },
+    true
+  );
 })();

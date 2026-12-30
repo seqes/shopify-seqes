@@ -1,7 +1,8 @@
-/* Botones de compra Seqes (2026-12-04): "Agregar al carrito" (ficha y barra fija), "Pagar" y "Ver carrito" del carrito lateral.
+/* Botones de compra Seqes (2026-12-04): "Agregar al carrito" (ficha y barra fija), "Pagar" y "Ver carrito" del carrito lateral, y "Pagar pedido" de la página del carrito.
    Fondo verde Seqes y letra blanca; al pasar el mouse toman el tono de la cinta de las ofertas (verde suave, letra petróleo). Paleta: vault/company/raw/seqes/identidad-visual.md */
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]),
 .cart-drawer .checkout-button.button,
+.thb-cart-form .checkout-button.button,
 .cart-drawer .view-cart-button {
   --sq-verde: var(--outline-button-label, #6dc6ae);
   --sq-petroleo: #0a363c;
@@ -12,24 +13,28 @@
 }
 
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):before,
-.cart-drawer .checkout-button.button:before {
+.cart-drawer .checkout-button.button:before,
+.thb-cart-form .checkout-button.button:before {
   background: var(--sq-cinta);
 }
 
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus,
-.cart-drawer .checkout-button.button:focus {
+.cart-drawer .checkout-button.button:focus,
+.thb-cart-form .checkout-button.button:focus {
   color: #fff;
 }
 
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus-visible,
 .cart-drawer .checkout-button.button:focus-visible,
+.thb-cart-form .checkout-button.button:focus-visible,
 .cart-drawer .view-cart-button:focus-visible {
   color: var(--sq-petroleo);
 }
 
 @media screen and (hover: hover) {
   .single-add-to-cart-button.button:not(.sold-out):not([disabled]):hover,
-  .cart-drawer .checkout-button.button:hover {
+  .cart-drawer .checkout-button.button:hover,
+  .thb-cart-form .checkout-button.button:hover {
     background: var(--sq-verde);
     border-color: var(--sq-verde);
     color: var(--sq-petroleo);
@@ -38,7 +43,8 @@
 
 /* El tema pinta el foco igual que el hover; tras un clic el botón quedaba "en hover". Solo el foco por teclado lo pinta. */
 .single-add-to-cart-button.button:not(.sold-out):not([disabled]):focus:not(:focus-visible):not(:hover):before,
-.cart-drawer .checkout-button.button:focus:not(:focus-visible):not(:hover):before {
+.cart-drawer .checkout-button.button:focus:not(:focus-visible):not(:hover):before,
+.thb-cart-form .checkout-button.button:focus:not(:focus-visible):not(:hover):before {
   transform: rotate3d(0, 0, 1, 6deg) translate3d(-1.2em, 110%, 0);
 }
 

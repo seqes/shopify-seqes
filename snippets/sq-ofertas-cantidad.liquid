@@ -237,6 +237,11 @@
           if n > 1 and desc_total > 0
             assign con_desc = true
           endif
+          # Sin descuento válido en este nivel (código vencido, inactivo...), el texto explicativo no se muestra:
+          # su {unidad} saldría en 0 % o negativo.
+          if n > 1 and con_desc == false
+            assign beneficio = ''
+          endif
         -%}
         <label class="sq-of__opt{% if con_desc %} sq-of__opt--tape{% endif %}{% if n == inicial %} is-selected{% endif %}{% if etiqueta != blank %} sq-of__opt--cinta{% endif %}{% if imagen != blank %} sq-of__opt--foto{% endif %}">
           {%- if etiqueta != blank -%}
