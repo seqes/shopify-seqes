@@ -18,6 +18,10 @@ Git tags:
 
 Security, dead-code cleanup, performance polish, accessibility, tooling, documentation, and CI on top of the deep performance optimization.
 
+### Phase 20 - Preguntas en la coleccion Crema corporal (2026-12-30)
+
+- Seccion nueva `sections/sq-preguntas-coleccion.liquid`: preguntas y respuestas al pie de una sola coleccion, puesta en `templates/collection.json`. La plantilla la comparten todas las colecciones, asi que la seccion solo se dibuja en la del ajuste "Identificador de la coleccion" (`crema-corporal`). El precio sale del producto, no esta escrito a mano. Prueba de texto T2 de la medicion semanal.
+
 ### Phase 19 - Redes sociales desde Marca (2026-11-24)
 
 - Las redes sociales se leen de Configuracion > Marca (`shop.brand.metafields.social_links`), el unico lugar donde se editan. Usan esa fuente `snippets/social-links.liquid` (pie y pagina de contrasena), el `sameAs` del JSON-LD `Organization` en `sections/header.liquid` y `twitter:site` en `snippets/social-meta-tags.liquid`.

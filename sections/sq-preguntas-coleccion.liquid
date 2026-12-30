@@ -1,0 +1,98 @@
+{%- comment -%}
+  Seqes: preguntas y respuestas al pie de UNA coleccion.
+  La plantilla collection.json la comparten todas las colecciones, por eso la seccion solo se
+  dibuja en la coleccion cuyo identificador (handle) coincide con el ajuste "coleccion".
+  En la respuesta, [precio] se cambia por el precio actual del primer producto de la coleccion.
+{%- endcomment -%}
+{%- if collection.handle == section.settings.coleccion and section.blocks.size > 0 -%}
+  {{- 'collapsible-content.css' | asset_url | stylesheet_tag -}}
+  {%- assign sq_precio = collection.products.first.price | money -%}
+  <style>
+    .sq-preguntas .sq-pregunta { font: inherit; letter-spacing: inherit; line-height: 1.3; text-transform: inherit; color: inherit; margin: 0; }
+  </style>
+  <div class="collapsible-content sq-preguntas heading-uppercase-{{ section.settings.mayusculas }} section-spacing">
+    <div class="row">
+      <div class="small-12 columns">
+        {% render 'section-header', section_heading: section.settings.titulo, section_heading_left: false %}
+        <div class="collapsible-content__inner">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.pregunta != blank -%}
+              <collapsible-row class="accordion" {{ block.shopify_attributes }}>
+                <details id="Details-{{ block.id }}-{{ section.id }}" {% if block.settings.abierta %}open{% endif %}>
+                  <summary>
+                    <h3 class="sq-pregunta">{{ block.settings.pregunta | escape }}</h3>
+                    <span></span>
+                  </summary>
+                  <div class="collapsible__content accordion__content rte" id="Accordion-{{ block.id }}-{{ section.id }}">
+                    {{ block.settings.respuesta | replace: '[precio]', sq_precio }}
+                  </div>
+                </details>
+              </collapsible-row>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Preguntas de colección",
+  "class": "section-collapsible-content",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "coleccion",
+      "label": "Identificador de la colección",
+      "info": "Lo que va en el enlace después de /collections/. La sección solo aparece en esa colección.",
+      "default": "crema-corporal"
+    },
+    {
+      "type": "text",
+      "id": "titulo",
+      "label": "Título",
+      "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "mayusculas",
+      "label": "Preguntas en mayúsculas",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "pregunta",
+          "label": "Pregunta"
+        },
+        {
+          "type": "richtext",
+          "id": "respuesta",
+          "label": "Respuesta",
+          "info": "Escribe [precio] para mostrar el precio actual del primer producto de la colección."
+        },
+        {
+          "type": "checkbox",
+          "id": "abierta",
+          "label": "Abierta al entrar",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Preguntas de colección",
+      "blocks": [{ "type": "pregunta" }]
+    }
+  ]
+}
+{% endschema %}

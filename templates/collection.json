@@ -36,6 +36,45 @@
         "sidebar_size": "small"
       }
     },
+    "sq_preguntas": {
+      "type": "sq-preguntas-coleccion",
+      "blocks": {
+        "marcas": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Qué marcas de crema corporal para niños hay en Chile?",
+            "respuesta": "<p>En las farmacias vas a encontrar sobre todo marcas importadas, como Mustela, Eucerin o ISDIN, y algunas nacionales, como Simond's. Seqes es una marca chilena más chica: hace una sola crema corporal, pensada para bebés y niños menores de 6 años con piel seca o sensible.</p>",
+            "abierta": true
+          }
+        },
+        "elegir": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿En qué fijarse al elegir?",
+            "respuesta": "<ul><li>Que diga para qué edad es y tenga registro del ISP.</li><li>Que no lleve perfume si la piel es sensible.</li><li>Que muestre la lista completa de ingredientes.</li></ul>",
+            "abierta": false
+          }
+        },
+        "precio": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cuánto cuesta la crema Seqes?",
+            "respuesta": "<p>[precio] el envase de 250 ml, con despacho a todo Chile.</p>",
+            "abierta": false
+          }
+        }
+      },
+      "block_order": [
+        "marcas",
+        "elegir",
+        "precio"
+      ],
+      "settings": {
+        "coleccion": "crema-corporal",
+        "titulo": "Preguntas frecuentes",
+        "mayusculas": true
+      }
+    },
     "166367228131c52c01": {
       "type": "spacer",
       "settings": {
@@ -49,6 +88,7 @@
   "order": [
     "main-collection-banner",
     "product-grid",
+    "sq_preguntas",
     "166367228131c52c01"
   ]
 }
