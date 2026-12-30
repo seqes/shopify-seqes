@@ -103,16 +103,19 @@
     {%- endif %}
 
     {%- comment -%} Titulo en una sola linea: cada tag recorta el salto de linea que lo rodea {%- endcomment -%}
+    {%- comment -%} Vista de prueba: quitar antes del merge a main (sq-textos-propuestos) {%- endcomment -%}
+    {%- capture sq_prueba_titulo -%}{%- render 'sq-textos-propuestos', campo: 'google_titulo', product: product, collection: collection -%}{%- endcapture -%}
+    {%- capture sq_prueba_desc -%}{%- render 'sq-textos-propuestos', campo: 'google_descripcion', product: product, collection: collection -%}{%- endcapture -%}
     <title>
-      {{- page_title -}}
+      {{- sq_prueba_titulo | default: page_title -}}
       {%- if current_tags -%}
         {%- assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
       {%- endif -%}
       {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless page_title contains shop.name or sq_prueba_titulo != blank %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {%- assign meta_description = page_description | default: shop.description -%}
+    {%- assign meta_description = sq_prueba_desc | default: page_description | default: shop.description -%}
     {% if meta_description != blank %}
       <meta name="description" content="{{ meta_description | strip_html | strip_newlines | truncate: 155 | escape }}">
     {% endif %}

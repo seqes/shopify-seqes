@@ -16,6 +16,9 @@
     assign image = section.settings.image
   endif
 -%}
+{%- comment -%} Vista de prueba: quitar antes del merge a main (sq-textos-propuestos) {%- endcomment -%}
+{%- capture sq_prueba_titulo -%}{%- render 'sq-textos-propuestos', campo: 'coleccion_titulo', collection: collection -%}{%- endcapture -%}
+{%- assign title = sq_prueba_titulo | default: title -%}
 {%- if template == 'search' -%}
   {%- liquid
     assign show_collection_image = false

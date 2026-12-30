@@ -123,16 +123,20 @@
           assign seo_text_read_more = block.settings.seo_text_read_more
           assign seo_text_read_less = block.settings.seo_text_read_less
         -%}
+        {%- comment -%} Vista de prueba: quitar antes del merge a main (sq-textos-propuestos) {%- endcomment -%}
+        {%- capture sq_prueba_ficha -%}{%- render 'sq-textos-propuestos', campo: 'ficha', product: product -%}{%- endcapture -%}
+        {%- assign sq_ficha = sq_prueba_ficha | default: product.description -%}
         <div {{ block.shopify_attributes }}>
           {%- render 'text-max-height',
             no_bg: true,
-            content: product.description,
+            content: sq_ficha,
             custom_liquid: seo_text_custom_liquid,
             read_more: seo_text_read_more,
             read_less: seo_text_read_less,
             max_height: seo_text_max_height,
             extra_class: 'product-short-description'
           -%}
+          {%- render 'sq-textos-propuestos', campo: 'google_tarjeta', product: product -%}
         </div>
       {%- when 'inventory_level' -%}
         {% render 'product-inventory-notice', product: product, section: section, block: block %}

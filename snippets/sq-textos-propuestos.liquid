@@ -1,0 +1,31 @@
+{%- comment -%}
+  SOLO VISTA DE PRUEBA. Quitar antes del merge a main (revertir el commit que trae este archivo).
+  El titulo y la descripcion para Google, la descripcion del producto y el titulo de la coleccion son
+  datos de la tienda: los comparten todos los temas. Para revisarlos sin tocar la web en vivo, este
+  archivo los muestra encima, y solo si el tema NO esta publicado (theme.role distinto de main).
+  Uso: render con campo = google_titulo, google_descripcion, ficha, coleccion_titulo o google_tarjeta.
+  Devuelve vacio cuando no corresponde, y entonces se usa el dato de la tienda.
+{%- endcomment -%}
+{%- if theme.role != 'main' -%}
+  {%- assign sq_g_titulo = 'Crema para bebé de piel sensible, sin perfume | Seqes Chile' -%}
+  {%- assign sq_g_desc = 'Crema corporal para bebés y niños con piel seca o sensible. Sin perfume ni parabenos, más de 95% de origen natural. Hecha en Chile, 250 ml.' -%}
+  {%- if request.page_type == 'product' and product.handle == 'crema-corporal' -%}
+    {%- case campo -%}
+      {%- when 'google_titulo' -%}
+        {{- sq_g_titulo -}}
+      {%- when 'google_descripcion' -%}
+        {{- sq_g_desc -}}
+      {%- when 'ficha' -%}
+        <p>Crema corporal para bebés y niños con piel seca o sensible, de uso diario. Hidrata y deja la piel suave, sin perfume, colorantes ni parabenos. Más del 95% de sus ingredientes son de origen natural (norma ISO 16128): lleva manteca de karité, aceite de almendras dulces y extracto de células de alerce chileno. Está testeada dermatológicamente, tiene un estudio hipoalergénico del Instituto Orlandi con 50 voluntarios y registro del ISP para menores de 6 años (3816C-1/26). Hecha en Chile.</p>
+      {%- when 'google_tarjeta' -%}
+        <div style="max-width:600px;margin:16px auto;padding:14px 16px;border:1px dashed #888;background:#fff;color:#222;font-family:Arial,sans-serif;text-align:left;line-height:1.4">
+          <p style="margin:0 0 8px;font-size:12px;color:#666">Solo en esta vista de prueba: así saldría en Google</p>
+          <p style="margin:0;font-size:12px;color:#444">seqes.cl › products › crema-corporal</p>
+          <p style="margin:2px 0;font-size:18px;color:#1a0dab">{{ sq_g_titulo }}</p>
+          <p style="margin:0;font-size:14px;color:#444">{{ sq_g_desc }}</p>
+        </div>
+    {%- endcase -%}
+  {%- elsif request.page_type == 'collection' and collection.handle == 'crema-corporal' and campo == 'coleccion_titulo' -%}
+    {{- 'Crema corporal para bebés y niños' -}}
+  {%- endif -%}
+{%- endif -%}
